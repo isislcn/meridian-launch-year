@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian: The Launch Year</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%230F6E56'/%3E%3Cpolyline points='18,46 18,20 32,36 46,20 46,46' fill='none' stroke='%23FAC775' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:wght@700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+/* VOICE: a serious case simulation, calm and exact, with newspaper moments that feel like real print.
+   IDEA: a supply-chain control desk; every route on the world map is a story you can investigate.
+   PICTURE: a flat world chart with routes, fog over unverified tiers, and a cargo ship that reacts to decisions.
+   COLOUR and TYPE: A (light) harbor teal on sand with Inter; B (dark) control-room navy with IBM Plex. Newsprint always.
+   LAYOUT: sticky header, KPI strip, five-step story mode or an overview grid; research and debrief as their own pages. */
+:root{color-scheme:light;--bg:#F6F4EE;--sf:#FFFFFF;--sf2:#EFECE3;--ink:#1F2A27;--mut:#5F6B66;--line:#D8D3C5;--brand:#0F6E56;--on:#FFFFFF;--amb:#FAC775;--warn:#B4540A;--alert:#C0392B;--ok:#1E7B4F;--sea:#E6F1FB;--land:#A8DCC8;--edge:#6CC3A4;--route:#B26A12;--fog:#F6F4EE;--sky:#DCEBE4;--seaH:#A9D6C8;--ui:'Inter',system-ui,sans-serif;--num:'Inter',system-ui,sans-serif;--paper:#F4EFE3;--pink:#161410}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0B1F33;--sf:#132C45;--sf2:#0F2740;--ink:#E6EEF5;--mut:#8FA6BC;--line:#1E3A55;--brand:#2EC4A6;--on:#0B1F33;--warn:#FFB86B;--alert:#FF8A65;--ok:#5DD39E;--sea:#081A2B;--land:#145A49;--edge:#0E3F35;--route:#F0A53A;--fog:#0B1F33;--sky:#0E2A44;--seaH:#0A3B4F;--ui:'IBM Plex Sans',system-ui,sans-serif;--num:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--sf);padding:8px 14px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pri{background:var(--brand);color:var(--on);border-color:var(--brand);font-weight:500}
+a{color:var(--brand)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(3vw,12px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.brand small{font-weight:400;color:var(--mut);font-size:13px}
+.tools{display:flex;gap:6px;align-items:center}
+.ib{min-width:42px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.timer{font-family:var(--num);font-weight:500;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sf);font-size:14px;min-width:64px;text-align:center}
+.timer.low{color:var(--alert);border-color:var(--alert)}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(3vw,12px) 60px}
+.view{display:none}.view.on{display:block}
+@media(max-width:640px){.brand small,.tl-l{display:none}}
+@media(max-width:440px){.ib span{display:none}}
+</style>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="#1D9E75"><rect x="3" y="17" width="7" height="3" rx="1"/><rect x="3" y="26" width="7" height="3" rx="1"/><rect x="3" y="35" width="7" height="3" rx="1"/><rect x="3" y="44" width="7" height="3" rx="1"/><rect x="54" y="17" width="7" height="3" rx="1"/><rect x="54" y="26" width="7" height="3" rx="1"/><rect x="54" y="35" width="7" height="3" rx="1"/><rect x="54" y="44" width="7" height="3" rx="1"/></g><rect x="10" y="10" width="44" height="44" rx="8" fill="#0F6E56"/><polyline points="19,44 19,22 32,35 45,22 45,44" fill="none" stroke="#FAC775" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#E1F5EE" stroke="#FAC775" stroke-width="1.5"><circle cx="19" cy="44" r="3.2"/><circle cx="19" cy="22" r="3.2"/><circle cx="32" cy="35" r="3.2"/><circle cx="45" cy="22" r="3.2"/><circle cx="45" cy="44" r="3.2"/></g></svg>
+  <span>Meridian <small id="hdrSub">· The launch year</small></span></div>
+  <div class="tools">
+    <span class="timer" id="timer" hidden><i class="ti ti-clock" aria-hidden="true"></i> <span id="tval">5:00</span><span class="tl-l"> left</span></span>
+    <button class="ib" id="ovBtn" hidden aria-pressed="false"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span>Overview</span></button>
+    <button class="ib" id="resBtn"><i class="ti ti-books" aria-hidden="true"></i><span>Research</span></button>
+    <button class="ib" id="themeBtn" aria-label="Switch to dark mode"><i class="ti ti-moon" aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<style>
+.hero{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sky)}
+.hero svg{display:block;width:100%;height:auto}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 12px;text-wrap:balance;letter-spacing:-.5px}
+h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{font-size:17px;max-width:62ch}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--amb);padding:6px 0 6px 12px;margin:16px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mut{color:var(--mut)}
+.sm{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cta{margin-top:18px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+</style>
+<section class="view on" id="v-intro">
+  <div class="hero" aria-hidden="true">
+  <svg viewBox="0 0 1200 380">
+    <rect width="1200" height="380" fill="var(--sky)"/>
+    <circle cx="1040" cy="78" r="34" fill="var(--amb)" opacity=".9"/>
+    <polyline points="40,150 220,150 300,90 470,90 540,170 760,170 830,110 1020,110" fill="none" stroke="var(--route)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="1 0"/>
+    <g fill="var(--sf)" stroke="var(--route)" stroke-width="3"><circle cx="220" cy="150" r="7"/><circle cx="300" cy="90" r="7"/><circle cx="470" cy="90" r="7"/><circle cx="540" cy="170" r="7"/><circle cx="760" cy="170" r="7"/><circle cx="830" cy="110" r="7"/><circle cx="1020" cy="110" r="7"/></g>
+    <rect y="250" width="1200" height="130" fill="var(--seaH)"/>
+    <g stroke="var(--ink)" stroke-width="3" fill="none" opacity=".75"><path d="M960 250V120h14v130M900 135h150M974 135l60 40M920 250V160M1080 250V150h12v100M1040 160h110"/></g>
+    <g transform="translate(250,196)">
+      <path d="M0 54h560l-34 44H40z" fill="#0C447C" stroke="#fff" stroke-width="2"/>
+      <path d="M8 80h548l-14 18H40z" fill="#E24B4A"/>
+      <g stroke="#fff" stroke-width="1.5">
+        <rect x="40" y="22" width="56" height="32" fill="#D85A30"/><rect x="96" y="22" width="56" height="32" fill="#EF9F27"/><rect x="152" y="22" width="56" height="32" fill="#1D9E75"/><rect x="208" y="22" width="56" height="32" fill="#378ADD"/><rect x="264" y="22" width="56" height="32" fill="#D85A30"/><rect x="320" y="22" width="56" height="32" fill="#1D9E75"/>
+        <rect x="68" y="-10" width="56" height="32" fill="#1D9E75"/><rect x="124" y="-10" width="56" height="32" fill="#D85A30"/><rect x="180" y="-10" width="56" height="32" fill="#EF9F27"/><rect x="236" y="-10" width="56" height="32" fill="#378ADD"/><rect x="292" y="-10" width="56" height="32" fill="#EF9F27"/>
+      </g>
+      <rect x="430" y="-30" width="60" height="84" fill="#F1EFE8" stroke="#0C447C" stroke-width="2"/><g fill="#0C447C"><rect x="440" y="-20" width="40" height="8"/><rect x="440" y="-4" width="40" height="8"/></g>
+    </g>
+    <g stroke="var(--sf)" stroke-width="3" opacity=".7" fill="none"><path d="M200 300h80M640 318h120M90 336h60M880 300h90"/></g>
+  </svg>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>Meridian: The launch year</h1>
+      <p class="lead">You work at <b>Meridian Systems</b>, a US technology company that makes <b>Atlas</b> laptops and <b>Forge</b> AI servers. Meridian designs its products, but other companies build them in factories across Asia from materials mined around the world.</p>
+      <p class="lead">This year Meridian launches its biggest products in five years. You have four quarters to get there. Each quarter brings news, pressure and one choice. The question isn't only whether Meridian launches on time, but what it's willing to trade to get there.</p>
+      <p class="note"><b>Content note.</b> This game includes forced labor, child labor in mining, and a fictional testimony from a worker who describes coercion. There is no graphic violence. You can skip the testimony at any time.</p>
+      <div class="row cta"><button class="pri" data-go="howto">How to play <i class="ti ti-arrow-right" aria-hidden="true"></i></button><button data-go="role">Choose your role</button></div>
+    </div>
+    <div class="card">
+      <h3>Everything here is based on real events, 2024–2026</h3>
+      <p class="sm mut">The company and people are fictional. The pressures are real. After you lock in each quarter's decision, the research library opens the real case behind it.</p>
+      <div class="sm" style="display:grid;gap:8px;margin-top:10px">
+        <div><b>Q1 · Sales surge</b><br><span class="mut">A fast-growing reseller orders thousands of AI servers.</span></div>
+        <div><b>Q2 · Sourcing review</b><br><span class="mut">A lawsuit names a smelter in your battery chain.</span></div>
+        <div><b>Q3 · Border hold</b><br><span class="mut">Customs stops a shipment at the port.</span></div>
+        <div><b>Q4 · Launch window</b><br><span class="mut">The final push before launch.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hp ol{padding-left:20px}.hp li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.anat div{background:var(--sf2);border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+<section class="view hp" id="v-howto">
+  <h1>How to play</h1>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="card">
+    <h3>1. Choose your role</h3>
+    <p class="sm">You play one of six roles. The computer plays the other five. Each has its own goals, information you can't see, and a personality: they message you, negotiate, and sometimes leak.</p>
+    <table class="sm"><tbody id="roleTable"></tbody></table>
+  </div>
+  <div class="card">
+    <h3>2. Play four quarters · 5 minutes each</h3>
+    <ol class="sm">
+      <li><b>News</b> (about 45 sec): a front page and a document open the quarter.</li>
+      <li><b>Route</b> (30 sec): see where goods move. Fog hides what Meridian hasn't verified. Tap any stop for its file.</li>
+      <li><b>Talk</b> (2 min): characters message you. Pick one of two replies. The journalist may contact anyone, and anything can leak.</li>
+      <li><b>Lock in</b> (1 min): choose 1 of 3 options and use your 1 action.</li>
+      <li><b>Results</b> (45 sec): indicators move, you see who was affected, and some effects are delayed.</li>
+    </ol>
+    <p class="sm mut">After you lock in, skip straight to results. The clock pauses for the research library and between quarters. If time runs out, the cautious option is applied for you.</p>
+  </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>3. Read your decision card</h3>
+    <div class="anat"><div><b>Known now</b><br>What happens to the indicators immediately.</div><div><b>Risk</b><br>What could happen later. Uncertain, as in real life.</div><div><b>Who's affected</b><br>The people behind the numbers.</div><div><b>A responsible choice</b><br>Every round you can choose to do the right thing: fix the problem, tell the truth, or change course. It usually costs something now.</div></div>
+    <h3 style="margin-top:14px">4. Your one action each quarter</h3>
+    <p class="sm">Run a query with <b>Nyota Risk Intelligence</b> (clears fog and adds evidence), ask an advisor (explains each option's risk), or request a briefing (see how two other roles are leaning).</p>
+    <h3 style="margin-top:14px">5. The five indicators everyone sees</h3>
+    <p class="sm">Cash · Launch readiness · Legal exposure · Worker impact · Reputation. At the end you get a debrief scorecard: how Meridian did, whether you met your role's private goal, and what really happened. There's no single winner. Be ready to defend your choices.</p>
+  </div>
+  <div class="row cta"><button class="pri" data-go="role">Choose your role <i class="ti ti-arrow-right" aria-hidden="true"></i></button><button data-go="intro">Back</button></div>
+</section>
+
+<style>
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:860px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.roles{grid-template-columns:1fr}}
+.rc .who>svg{flex:none}
+.rc.sel{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.reveal{margin-top:14px;border:1.5px solid var(--brand);border-radius:12px;background:var(--sf);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;animation:drop .4s ease-out}
+.reveal .gl2{background:var(--sf2);border-radius:8px;padding:10px 12px;margin:8px 0 12px;font-size:15px}
+.rc{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border-radius:12px;background:var(--sf);border:1px solid var(--line);min-height:150px;transition:transform .15s,border-color .15s}
+.rc:hover{border-color:var(--brand);transform:translateY(-2px)}
+.rc .who{display:flex;gap:10px;align-items:center}
+.rc .goal{font-size:13px;background:var(--sf2);border-radius:8px;padding:8px 10px}
+</style>
+<section class="view" id="v-role">
+  <h1>Choose your role</h1>
+  <p class="lead">You'll play this role for all four quarters. The other five are played by the computer. Each role has a private goal, revealed once you choose.</p>
+  <div class="roles" id="roleCards"></div>
+  <div id="roleReveal" aria-live="polite"></div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:8px 10px;position:relative}
+.kpi .l{font-size:12px;color:var(--mut)}
+.kpi .v{font-family:var(--num);font-size:20px;font-weight:500;line-height:1.2}
+.kpi .d{position:absolute;top:6px;right:8px;font-family:var(--num);font-size:12px;padding:1px 6px;border-radius:6px;opacity:0;transition:opacity .4s}
+.kpi .d.show{opacity:1}.d.up{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.d.dn{background:color-mix(in srgb,var(--alert) 18%,transparent);color:var(--alert)}
+.ppl{display:flex;gap:1px;margin-top:2px}.ppl i{font-size:13px;color:var(--line)}.ppl i.f{color:var(--pc,var(--brand))}
+.bar{height:5px;background:var(--sf2);border-radius:3px;margin-top:4px;overflow:hidden}.bar b{display:block;height:100%;background:var(--brand);transition:width .6s}
+.steps{display:flex;gap:4px;margin:14px 0}
+.steps button{flex:1;border:0;border-bottom:3px solid var(--line);border-radius:0;background:none;font-size:13px;color:var(--mut);padding:8px 2px}
+.steps button.on{border-color:var(--brand);color:var(--brand);font-weight:600}
+.steps button.done{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.panel{display:none}.panel.on{display:block}
+.game.ov .steps{display:none}
+.game.ov .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.game.ov .panel{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--sf2)}
+.game.ov .panel.p-results{grid-column:1/-1}.game.ov .panel.p-results:not(.ready){display:none}
+.game.ov .nextb{display:none}
+.game.ov .mapgrid,.game.ov .cols{grid-template-columns:1fr}.game.ov .cols .c{border:0;padding:0}
+.game.ov #p-news,.game.ov #p-route{grid-column:1/-1}
+.game.ov #p-news{padding:0;border:0;background:none}
+.game.ov .opts{grid-template-columns:1fr}
+.game.ov .acts{gap:6px;margin:8px 0}.game.ov .acts button{min-height:36px;font-size:13px;padding:5px 10px}
+.ovp{background:var(--paper);color:var(--pink);border:1px solid #CFC6B0;border-radius:4px;font-family:'Source Serif 4',Georgia,serif}
+.ovp>summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:8px 14px;list-style:none;min-height:44px}
+.ovp>summary::-webkit-details-marker{display:none}
+.ovp .om{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;white-space:nowrap;border-right:1px solid #B8AE98;padding-right:14px}
+.ovp .oh{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(17px,1.7vw,22px);line-height:1.2;flex:1}
+.ovp .ot{font-family:'Inter',sans-serif;font-size:12.5px;color:#0F6E56;white-space:nowrap}
+.ovp[open] .ot .c,.ovp:not([open]) .ot .o{display:none}
+.ovp .ob{padding:2px 16px 14px;max-width:780px}
+.ovp .ob .dk{margin:0 0 10px}
+.ovp .oi{max-width:340px}
+.ovp p.body{font-size:15px;line-height:1.55;margin:10px 0 0}
+.ovp details.doc{font-family:var(--ui);color:var(--ink)}
+@media(max-width:600px){.ovp>summary{flex-wrap:wrap;gap:4px 12px}.ovp .om{border:0}}
+#ovBtn[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.ph h2{margin:0;font-size:20px}
+.hint{font-size:12px;color:var(--mut)}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.game.ov .panels{grid-template-columns:1fr}}
+@media(max-width:460px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button{font-size:11px}}
+</style>
+<section class="view game" id="v-game">
+  <div class="gtop"><div class="me" id="me"></div><div class="kpis" id="kpis"></div></div>
+  <div class="steps" id="steps" role="tablist"></div>
+  <div class="glay"><div class="panels">
+
+<style>
+.paper{background:var(--paper);color:var(--pink);padding:18px 22px 14px;transform:rotate(-.5deg);border:1px solid #CFC6B0;font-family:'Source Serif 4',Georgia,serif;max-width:860px;margin:6px auto}
+.mast{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,4vw,40px);text-align:center;line-height:1.05}
+.rule{border-top:3px double var(--pink);margin-top:6px}
+.dl{display:flex;justify-content:space-between;font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.4px;padding:4px 0;border-bottom:1px solid var(--pink);margin-bottom:12px;color:#3A362E;gap:8px}
+.hl{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(22px,3vw,32px);line-height:1.12;margin:0;text-wrap:balance}
+.dk{font-style:italic;font-size:16px;color:#3A362E;margin:8px 0 12px;line-height:1.4}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:16px;font-size:14px;line-height:1.5}
+.cols p{margin:0;text-align:justify;hyphens:auto}.cols .c{border-right:1px solid #B8AE98;padding-right:14px}
+.cap{font-family:'Inter',sans-serif;font-size:11px;color:#5C5547;margin-top:4px}
+.doc{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px auto 0;max-width:860px;font-size:14px}
+.doc h4{margin:0 0 6px;font-size:15px}
+.fl{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 12px;font-size:13px}.fl span:nth-child(odd){color:var(--mut)}
+.case{background:#FAEEDA;color:#412402;border-radius:6px;padding:14px 16px;margin:16px auto 0;max-width:860px;animation:drop .6s ease-out}
+.case .tm{background:#fff;border-radius:6px;padding:10px 12px;margin-top:10px;color:#2C2C2A}
+.case .rd{background:#412402;color:#412402;border-radius:2px}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.cols .c{border:0;padding:0}.paper{transform:none}}
+</style>
+    <div class="panel" id="p-news" data-p="news"></div>
+
+<style>
+.mapbox{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sea)}
+.mapbox svg{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:.5}
+.sea{fill:var(--sea)}
+.rcase{fill:none;stroke:var(--sea);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.rt{fill:none;stroke:var(--route);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rt.faint{opacity:.3}.rt.dash{stroke-dasharray:8 6}
+.pill{fill:var(--sf);stroke:var(--line);stroke-width:1}
+.plt{fill:var(--ink);font:500 12.5px var(--ui)}
+.bad .pill{stroke:var(--alert)}.bad .plt{fill:var(--alert)}
+.node{cursor:pointer}.node circle{stroke:var(--sea);stroke-width:2}
+.fog{transition:opacity .9s;cursor:pointer}.fogc{fill:var(--fog)}
+.fog text{fill:var(--mut);font:600 15px var(--ui)}
+.stamp{opacity:0;transition:opacity .5s}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.dossier{min-height:150px}
+.vis{display:grid;gap:6px;margin-top:8px;font-size:13px}
+.vis div{display:grid;grid-template-columns:90px minmax(0,1fr) 38px;align-items:center;gap:8px}
+.vb{height:7px;background:var(--sf2);border-radius:4px;overflow:hidden}.vb b{display:block;height:100%;background:var(--route);transition:width .8s}
+@media(max-width:760px){.mapgrid{grid-template-columns:1fr}}
+</style>
+    <div class="panel" id="p-route" data-p="route"></div>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pt{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px;transition:transform .3s}
+.pt.bump{transform:scale(1.06)}
+.pt .nm{font-weight:600;font-size:12.5px;line-height:1.2;margin-top:4px}
+.pt .tb{height:5px;background:var(--sf2);border-radius:3px;margin-top:6px;overflow:hidden}.pt .tb b{display:block;height:100%;background:var(--brand);transition:width .5s}
+.feed{display:grid;gap:10px;margin-top:12px}
+.msg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;animation:drop .4s ease-out}
+.msg .tx{font-size:14.5px}
+.msg .rp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .rp button{font-size:13px;min-height:38px;text-align:left}
+.msg .ans{font-size:13px;color:var(--mut);margin-top:6px}
+.typing{font-size:13px;color:var(--mut)}
+.env{position:fixed;z-index:60;font-size:26px;color:var(--alert);pointer-events:none;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity 1s}
+.cork{position:relative;background:#C9A16B;border-radius:12px;padding:14px;min-height:150px;margin-top:12px;border:6px solid #8A6A3E}
+:root[data-theme=dark] .cork{background:#6B5233;border-color:#4A3820}
+.pin{position:relative;background:#FFFDF6;color:#2C2C2A;padding:10px 12px;border-radius:2px;font-size:13px;width:min(230px,44%);display:inline-block;margin:8px;vertical-align:top}
+.pin::before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:#C0392B;transform:translateX(-50%)}
+.pin b{display:block;margin-bottom:2px}
+.pin.key{outline:2px solid #C0392B}
+.string{position:absolute;inset:0;pointer-events:none}
+.linkban{background:#C0392B;color:#fff;border-radius:6px;padding:6px 10px;font-size:13px;margin-bottom:6px;display:inline-block}
+@media(max-width:760px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}.pin{width:100%;margin:8px 0}}
+</style>
+    <div class="panel" id="p-talk" data-p="talk"></div>
+
+<style>
+.ctx{font-size:15px;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--sf);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;min-height:220px}
+.opt:hover{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+
+.opt h4{margin:0;font-size:15px}
+.opt{position:relative}.opt.way h4{padding-right:22px}
+.opt .wb{position:absolute;top:11px;right:10px;color:var(--mut);font-size:17px;line-height:1;cursor:help}
+.opt .wbl{display:none;align-self:flex-start;font-size:11.5px;font-weight:500;color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:5px;padding:1px 7px}
+.opt.sel .wbl{display:inline-flex;gap:4px;align-items:center}
+.lbl{font-size:11px;color:var(--mut);text-transform:none;letter-spacing:.2px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-family:var(--num);font-size:12px;padding:2px 7px;border-radius:6px;background:var(--sf2)}
+.chip.up{color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);font-weight:600}.chip.dn{color:var(--alert);background:color-mix(in srgb,var(--alert) 14%,transparent);font-weight:600}
+.rk{font-size:12px;padding:2px 7px;border-radius:6px;display:inline-block}
+.rk.Low{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.rk.Medium{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.rk.High,.rk.Depends{background:color-mix(in srgb,var(--alert) 15%,transparent);color:var(--alert)}
+.adv{font-size:12.5px;background:var(--sf2);border-radius:8px;padding:6px 8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.acts button[disabled]{opacity:.45}
+.acts button.used[disabled]{opacity:1;border:1.5px solid var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--sf));font-weight:500}
+.acts .ub{font-size:12px;background:var(--brand);color:var(--on);border-radius:5px;padding:1px 6px;margin-left:4px}
+.lockbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:760px){.opts{grid-template-columns:1fr}.opt{min-height:0}}
+</style>
+    <div class="panel" id="p-lock" data-p="lock"></div>
+
+<style>
+.rgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.dec{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cause{font-size:13.5px;padding:4px 0}
+.flip{background:var(--sf2);border:1px dashed var(--route);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13.5px;animation:flip .7s ease-out}
+@keyframes flip{from{transform:rotateX(80deg);opacity:0}to{transform:none;opacity:1}}
+.sealed{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}}
+</style>
+    <div class="panel p-results" id="p-results" data-p="results"></div>
+  </div>
+  <aside class="rail" aria-label="Team and evidence">
+    <div class="card"><b class="sm">Team trust</b><div class="team" id="team"></div></div>
+    <div class="cork" id="boardWrap"><div class="bh"><i class="ti ti-pin" aria-hidden="true"></i> Evidence board · <span id="bcount">0</span></div><div id="board"></div></div>
+  </aside></div>
+</section>
+
+<style>
+.ri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.ri button{text-align:left;min-height:96px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ri button.lk{background:var(--sf2);color:var(--mut)}
+.rp-page{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.rp-page h2{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(22px,3vw,30px)}
+.sec{margin-top:22px}.sec>h3{font-size:17px;display:flex;align-items:center;gap:6px}
+.tag{font-size:11px;padding:1px 7px;border-radius:5px;margin-right:6px;white-space:nowrap;display:inline-block;vertical-align:1px;font-weight:500}
+.t-f{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-a{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.t-ad{background:color-mix(in srgb,#378ADD 18%,transparent);color:#378ADD}
+.t-dn{background:var(--sf2);color:var(--mut)}
+.t-r{background:color-mix(in srgb,#7F77DD 18%,transparent);color:#7F77DD}
+.tl{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 12px;font-size:14px}
+.tl>span:nth-child(odd){color:var(--mut);font-family:var(--num);font-size:13px}
+details.x{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+details.x summary{cursor:pointer;font-weight:600;font-size:14px}
+details.x .bd{font-size:14px;margin-top:8px;display:grid;gap:6px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gl div{background:var(--sf2);border-radius:8px;padding:8px 10px}.gl b{display:block;font-family:var(--num);font-size:19px}
+.och{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);margin:3px}
+.src a{display:block;font-size:13px;padding:2px 0;text-decoration:none}
+.src .g{font-size:12px;color:var(--mut);margin-top:8px}
+.vsg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.asof{font-size:11.5px;color:var(--mut);opacity:.75;margin-top:28px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut);margin-top:8px}
+.ri button.on{border:1.5px solid var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+#rCase{scroll-margin-top:70px;margin-top:6px}
+.sec{scroll-margin-top:122px}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:12px;background:var(--sf);border-bottom:1px solid var(--line);z-index:5}
+.jump button{flex:none;min-height:34px;font-size:13px;padding:4px 11px;border-radius:999px}
+@media(min-width:900px){.jump{position:sticky;top:57px}}
+.sec>h3 .sn{margin-left:auto;display:flex;gap:4px}
+.snb{min-height:32px;padding:2px 8px;font-size:12px;font-weight:400;display:inline-flex;align-items:center;gap:3px}
+.snb[disabled]{opacity:.35;cursor:default}
+@media(max-width:600px){.vsg{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-research"></section>
+
+<style>
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi.sc{border-top:4px solid}.kpi.sc .v{font-size:24px}
+.dd{font-size:13px;font-weight:600;display:flex;align-items:center;gap:2px;margin-top:2px;flex-wrap:wrap}.dd.up{color:var(--ok)}.dd.dn{color:var(--alert)}.dd .hint{font-weight:400}
+.goal{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--sf)}
+.goal.met{border-color:var(--ok)}.goal.miss{border-color:var(--alert)}
+.recap{display:grid;gap:10px;margin-top:10px}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.view-c{background:var(--sf);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.view-c.pos{border-top-color:var(--ok)}.view-c.neg{border-top-color:var(--alert)}.view-c.mid{border-top-color:var(--warn)}
+.mid .vv{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.view-c .who{display:flex;gap:10px;align-items:center}.view-c .who>svg{flex:none}.view-c .who b{font-size:14px;line-height:1.25;display:block}
+.vv{align-self:flex-start;font-size:12px;font-weight:500;border-radius:6px;padding:2px 8px;display:inline-flex;gap:4px;align-items:center}
+.pos .vv{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.neg .vv{background:color-mix(in srgb,var(--alert) 14%,transparent);color:var(--alert)}
+.vq{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:15px;line-height:1.45}
+.vt{margin:auto 0 0;font-size:12.5px;color:var(--mut)}
+.recap .card{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:14px}
+@media(max-width:700px){.recap .card{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-debrief"></section>
+
+</main>
+
+<style>
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(5,15,25,.62);display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.on{display:flex}
+.spin{background:var(--paper);color:var(--pink);max-width:620px;width:100%;padding:22px 26px;animation:spinIn 1.1s cubic-bezier(.2,.8,.2,1) both;font-family:'Source Serif 4',Georgia,serif;text-align:center}
+@keyframes spinIn{from{transform:rotate(-540deg) scale(.1);opacity:0}to{transform:rotate(-1deg) scale(1);opacity:1}}
+.toast{position:fixed;left:50%;top:64px;pointer-events:none;transform:translateX(-50%) translateY(-20px);opacity:0;z-index:55;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;transition:all .35s;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<style>
+.gtop{display:flex;gap:8px;align-items:stretch;position:sticky;top:57px;z-index:20;background:var(--bg);padding:4px 0}
+.me{display:flex;align-items:center;gap:8px;background:var(--sf);border:1.5px solid var(--brand);border-radius:10px;padding:6px 10px;width:260px;flex:none}
+.me b{font-size:13.5px;display:block;line-height:1.25}.me .hint{font-size:11.5px;line-height:1.3}
+.gtop .kpis{flex:1}
+.kpi{padding:6px 10px}.kpi .v{font-size:18px;font-weight:600;transition:color .4s}
+.kpi .d{top:-11px;right:-6px;z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.22);font-size:14px;font-weight:700;padding:2px 8px;display:inline-flex;align-items:center;gap:2px;border-radius:7px;animation:dpop .7s cubic-bezier(.2,1.6,.4,1) both}
+.kpi .d i{font-size:14px}
+.kpi .d.up{background:var(--ok);color:var(--on)}.kpi .d.dn{background:var(--alert);color:var(--on)}
+@keyframes dpop{0%{transform:scale(2.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.kpi.fl-up{animation:flup 1.8s ease-out}.kpi.fl-dn{animation:fldn 1.8s ease-out}
+@keyframes flup{0%{box-shadow:0 0 0 5px var(--ok);background:color-mix(in srgb,var(--ok) 25%,var(--sf))}100%{box-shadow:0 0 0 0 transparent;background:var(--sf)}}
+@keyframes fldn{0%{box-shadow:0 0 0 5px var(--alert);background:color-mix(in srgb,var(--alert) 25%,var(--sf))}12%{transform:translateX(-4px)}24%{transform:translateX(4px)}36%{transform:translateX(-3px)}48%{transform:none}100%{box-shadow:0 0 0 0 transparent;background:var(--sf)}}
+.steps{margin:8px 0}
+.glay{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:start}
+.panels{min-width:0}
+.rail{display:flex;flex-direction:column;gap:10px;position:sticky;top:150px}
+.rail .card{padding:8px 10px}
+.rail .team{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:6px}
+.rail .pt{padding:2px;font-size:11px;border:0;background:none}
+.rail .pt .nm{font-size:11px;font-weight:500;margin-top:2px}
+.cork{margin:0;padding:10px;min-height:0;border-width:5px}
+.bh{font-weight:600;font-size:13.5px;color:#2C2C2A}
+:root[data-theme=dark] .bh{color:#F4EFE3}
+.pin{width:100%;margin:8px 0 0;display:block;font-size:12.5px;transform:none!important}
+.pin::before{left:12px;transform:none}
+.pin.key{outline:0;border-left:4px solid #C0392B}
+.pin.new{animation:glow 1.8s ease-out}@keyframes glow{0%{box-shadow:0 0 0 5px #FAC775}100%{box-shadow:0 0 0 0 transparent}}
+.empty{font-size:12.5px;color:#2C2C2A;background:#FFFDF6;padding:8px;border-radius:2px;margin:6px 0 0}
+.older{margin-top:8px;font-size:12.5px;color:#2C2C2A}.older summary{cursor:pointer;font-weight:600}
+:root[data-theme=dark] .older{color:#F4EFE3}
+.linkban{margin:6px 0 0}
+.paper.cp{padding:12px 18px 10px;max-width:none;margin:2px 4px}
+.cp .mast{font-size:clamp(24px,2.6vw,32px)}
+.cp .dl{margin-bottom:8px}
+.cp .hl{font-size:clamp(20px,2.2vw,27px)}
+.cp .dk{font-size:14.5px;margin:6px 0 8px}
+.lead2{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;font-size:14px;line-height:1.5}
+.lead2 p{margin:0;text-align:justify;hyphens:auto}
+.more summary{cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;color:#0F6E56;margin-top:6px}
+.more p{margin-top:6px}
+details.doc{max-width:none;margin:12px 0 0;padding:8px 12px}
+details.doc>summary{cursor:pointer;font-weight:600;font-size:14px}
+.case{max-width:none;padding:10px 14px}
+.mapwrap{position:relative}
+.mapbox.big svg{max-height:calc(100dvh - 320px);min-height:240px}
+.mapbox.sm svg{max-height:150px}
+.pop{position:absolute;right:10px;top:10px;width:min(290px,70%);background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:3}
+.pop .x{position:absolute;top:2px;right:2px;min-height:30px;padding:0 9px;border:0;background:none;font-size:18px;line-height:1}
+.vstrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.vrow{display:flex;gap:10px;flex:1;flex-wrap:wrap}
+.vi{display:flex;align-items:center;gap:5px;font-size:12px;min-width:110px;flex:1}
+.vi .vb{flex:1;min-width:40px}.vn{font-family:var(--num);font-size:11.5px}
+.feed{margin-top:4px}
+.msg.done{grid-template-columns:28px minmax(0,1fr);padding:6px 10px;opacity:.88;animation:none}
+.leakl{color:var(--alert);font-weight:500;margin-top:3px}
+.opt{min-height:0;padding:10px}
+.ph{margin:2px 0 8px}.ph h2{font-size:18px}
+.rgrid h3{font-size:15px;margin:8px 0 4px}
+.flip{margin:0 0 8px}
+@media(min-width:1000px) and (min-height:640px){
+ body.ingame{overflow:hidden}
+ body.ingame .wrap{height:calc(100dvh - 57px);display:flex;flex-direction:column;padding-top:8px;padding-bottom:8px}
+ body.ingame #v-game.on{display:flex;flex-direction:column;flex:1;min-height:0}
+ body.ingame .gtop{position:static}
+ body.ingame .glay{flex:1;min-height:0;align-items:stretch}
+ body.ingame .panels{min-height:0;overflow:auto;padding-right:4px}
+ body.ingame .rail{position:static;min-height:0}
+ body.ingame .cork{flex:0 1 auto;min-height:0;overflow:auto}
+ body.ingame .game.ov .panels{overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1.15fr);gap:10px;padding-right:0}
+ body.ingame .game.ov .panel{min-height:0;overflow:auto}
+ body.ingame .game.ov #p-news{overflow:visible}
+ body.ingame .game.ov .ovp[open] .ob{max-height:42dvh;overflow:auto}
+ body.ingame .game.ov #p-route{display:flex;flex-direction:column;overflow:hidden}
+ body.ingame .game.ov #p-route .mapwrap{flex:1;min-height:0;display:flex}
+ body.ingame .game.ov #p-route .mapbox.big{flex:1;min-height:0}
+ body.ingame .game.ov #p-route .mapbox.big svg{height:100%;max-height:none;min-height:0}
+ body.ingame .game.ov #p-route>p.hint{display:none}
+ body.ingame .game.ov .panels:has(.p-results.ready) #p-route,body.ingame .game.ov .panels:has(.p-results.ready) #p-talk,body.ingame .game.ov .panels:has(.p-results.ready) #p-lock{display:none}
+ body.ingame .game.ov .panels:has(.p-results.ready) .p-results{grid-row:2/4}
+}
+@media(max-width:999px){.glay{grid-template-columns:1fr}.rail{position:static}.gtop{flex-direction:column;position:static}.me{width:auto}.lead2{grid-template-columns:1fr}}
+</style>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="New quarter"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.10/dist/datamaps.world.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const QN=['Sales surge','Sourcing review','Border hold','Launch window'];
+const ROUND=300;
+
+/* ---------- roles ---------- */
+const ROLES={
+ sco:{name:'Dana Reyes',title:'Chief supply chain officer',org:'Meridian',job:'Launch on time and within budget',goal:'Finish with launch readiness of 70% or more and cash above $400M.',bg:'#9FE1CB',shirt:'#0F6E56',skin:'#C68E6A',hair:'#2C1B12',hs:'bob'},
+ gc:{name:'Priya Natarajan',title:'General counsel',org:'Meridian',job:'Keep Meridian on the right side of the law',goal:'Finish with legal exposure Low (33 or less).',bg:'#B5D4F4',shirt:'#185FA5',skin:'#9C6B4E',hair:'#1A120D',hs:'bun'},
+ board:{name:'Walter Okafor',title:'Independent board director',org:'Meridian board',job:'Oversee management and protect the company long-term',goal:'No surprises: the board never learns of a problem from the press, and reputation stays at 65 or more.',bg:'#FAC775',shirt:'#444441',skin:'#6E4A35',hair:'#B4B2A9',hs:'gray'},
+ vendor:{name:'Lena Sato',title:'Risk analyst, Nyota Risk Intelligence',org:'Nyota',job:'Find hidden risks and keep your client',goal:'Stay credible: at least 3 Nyota queries run, and average trust of 55 or more.',bg:'#CECBF6',shirt:'#534AB7',skin:'#E8C4A0',hair:'#2C2C2A',hs:'short'},
+ supplier:{name:'Victor Lim',title:'Key supplier network (the supplier in focus each quarter)',org:'Suppliers',job:'Keep Meridian\'s business and protect your secrets',goal:'Keep Meridian\'s business (dropped no more than once) and keep Halden Holdings out of the news.',bg:'#F5C4B3',shirt:'#993C1D',skin:'#D9A77E',hair:'#2C1B12',hs:'short'},
+ journalist:{name:'Sam Ortega',title:'Investigative reporter, The Global Ledger',org:'The Global Ledger',job:'Find the truth and publish it responsibly',goal:'Publish a well-sourced story (strength 60+), give Meridian a right of reply, and see worker impact rise.',bg:'#F4C0D1',shirt:'#72243E',skin:'#B07A57',hair:'#3A2A1E',hs:'curly'}
+};
+const ORDER=['sco','gc','board','vendor','supplier','journalist'];
+const SG={sco:'launch 70%+, cash above $400M',gc:'legal exposure Low',board:'no surprises, reputation 65+',vendor:'3+ queries, trust 55+',supplier:'keep the business, keep Halden quiet',journalist:'story 60+, right of reply, workers up'};
+const rt=r=>ROLES[r].title.split(',')[0].split('(')[0].trim();
+const SUPQ=['Straitline Electronics, Penang (contract manufacturer)','Jiangxi Tantal Works (smelter)','Ridgeway Casings (aluminum casings)','Kestrel Semi, Johor (backup chip supplier)'];
+const I=['sco','gc','board','vendor'];
+const dpos=i=>((G&&G.perm)||[0,1,2]).indexOf(i)+1;
+const nm=r=>r==='supplier'&&G?SUPQ[G.q].split(' ')[0].replace(',',''):ROLES[r].name.split(' ')[0];
+const rl=r=>r==='supplier'&&G?(SUPQ[G.q].match(/\(([^)]+)\)/)||['',''])[1]:rt(r).toLowerCase();
+function face(r,s){const R=ROLES[r];let h='';
+ if(R.hs==='bob')h=`<path d="M19 31c-1-12 5-19 13-19s14 7 13 19l-3 5c0-9-4-15-10-15s-10 6-10 15z" fill="${R.hair}"/>`;
+ else if(R.hs==='bun')h=`<circle cx="32" cy="12" r="6" fill="${R.hair}"/><path d="M20 26c0-9 6-13 12-13s12 4 12 13c-3-4-8-6-12-6s-9 2-12 6z" fill="${R.hair}"/>`;
+ else if(R.hs==='gray')h=`<path d="M20 25c1-8 6-11 12-11s11 3 12 11c-2-3-7-4-12-4s-10 1-12 4z" fill="${R.hair}"/><g fill="none" stroke="#2C2C2A" stroke-width="1.4"><rect x="23" y="25" width="7" height="5" rx="2"/><rect x="34" y="25" width="7" height="5" rx="2"/><path d="M30 27h4"/></g>`;
+ else if(R.hs==='curly')h=`<g fill="${R.hair}"><circle cx="22" cy="20" r="5"/><circle cx="28" cy="15" r="5"/><circle cx="35" cy="14" r="5"/><circle cx="41" cy="18" r="5"/><circle cx="44" cy="24" r="4"/><circle cx="20" cy="26" r="4"/></g>`;
+ else h=`<path d="M20 26c0-10 6-14 12-14s12 4 12 14c-3-5-8-7-12-7s-9 2-12 7z" fill="${R.hair}"/>`;
+ return `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${R.bg}"/><path d="M11 64c2-14 10-21 21-21s19 7 21 21z" fill="${R.shirt}"/><circle cx="32" cy="28" r="12" fill="${R.skin}"/>${h}</svg>`;}
+
+/* ---------- quarter content ---------- */
+const NEWS=[
+{sec:'BUSINESS',hl:"Meridian's Asia Server Sales Triple as AI Demand Spreads",dk:"A little-known Malaysian reseller has become one of the company's biggest customers in under a year.",c1:"KUALA LUMPUR — Lumen Trading, a reseller registered less than two years ago, has placed orders for thousands of Meridian's Forge AI servers, according to people familiar with the deals.",c2:"Meridian says demand from data centers across Southeast Asia is booming. Lumen did not respond to questions about where the servers will be installed.",ill:'servers',cap:'Forge servers awaiting shipment in Penang. Illustration: The Global Ledger.',
+ doc:`<h4><i class="ti ti-file-text"></i> Asia channel report <span class="mut sm">· Meridian confidential</span></h4><div class="fl"><span>Lumen Trading orders</span><span><b>+410%</b> in two quarters</span><span>Customer rank</span><span>#96 → <b>#11</b> globally</span><span>Stated end use</span><span>"Own data center, Kuala Lumpur"</span><span>Pending</span><span>4,000 Forge servers, due month-end</span></div>`},
+{sec:'WORLD',hl:'Rights Group Says Conflict Minerals Still Reach Laptop Batteries',dk:'A new lawsuit names three smelters and questions recycled-content claims by tech brands, Meridian among them.',c1:'WASHINGTON — An advocacy group alleged on Tuesday that coltan smuggled from mines held by armed groups in eastern Congo is processed by smelters that supply battery makers.',c2:'Meridian advertises that most of the cobalt in its batteries is recycled. The complaint argues that the accounting behind such claims allows mined ore to be mixed in.',ill:'mine',cap:'Hand-dug coltan pits in North Kivu. Illustration: The Global Ledger.',
+ doc:`<h4><i class="ti ti-gavel"></i> Civil complaint · excerpt <span class="mut sm">· simulation</span></h4><div style="font-family:var(--num);font-size:13px;line-height:1.7">Rights Advocacy Collective v. Meridian Systems Inc.<br>¶ 14: Smelters in Meridian's battery chain, including Jiangxi Tantal Works, processed coltan smuggled from mines held by armed groups.<br>¶ 22: Meridian's "recycled cobalt" claims rely on accounting that allows mixing with mined ore.</div>`},
+{sec:'NATIONAL',hl:'Customs Holds 40,000 Meridian Laptops at Los Angeles Port',dk:"Officials cite possible forced-labor links in aluminum casings, weeks before the company's biggest launch in five years.",c1:'LOS ANGELES — Federal customs officers have detained a shipment of Atlas laptops under the Uyghur Forced Labor Prevention Act, according to a notice reviewed by the Ledger.',c2:'Meridian has 30 days to prove the goods are not covered, request an exception or export them. A spokesperson declined to comment on its suppliers.',ill:'port',cap:'Containers at the Port of Los Angeles. Illustration: The Global Ledger.',
+ doc:`<h4><i class="ti ti-file-alert"></i> U.S. Customs and Border Protection · Notice of detention <span class="mut sm">· simulation</span></h4><div class="fl"><span>Importer</span><span>Meridian Systems Inc.</span><span>Merchandise</span><span>40,000 Atlas laptop computers</span><span>Port of entry</span><span>Los Angeles / Long Beach</span><span>Legal basis</span><span>Uyghur Forced Labor Prevention Act</span><span>Reason</span><span>Aluminum casings may contain inputs from an entity on the UFLPA Entity List</span><span>Your options</span><span>Prove the goods are not covered · Request an exception · Export the goods</span><span>Respond within</span><span><b>30 days</b></span></div>`},
+{sec:'TECHNOLOGY',hl:'Helium Shortage Forces Chipmakers to Ration Output',dk:'Foundries in Taiwan and South Korea cut deliveries weeks before the holiday launch season.',c1:"HSINCHU — With a third of the world's helium supply offline after strikes on Qatar's gas plants, chipmakers are rationing the gas used to cool wafers.",c2:'Device makers are scrambling for backup chip capacity. Suppliers with private helium contracts are naming their price.',ill:'fab',cap:'A wafer line at a Taiwan fab. Illustration: The Global Ledger.',
+ doc:`<h4><i class="ti ti-alert-triangle"></i> Procurement alert <span class="mut sm">· Meridian confidential</span></h4><div class="fl"><span>Foundry allocation</span><span><b>−40%</b> for Q4</span><span>Backup offer</span><span>Kestrel Semi, Johor, Malaysia</span><span>Status</span><span>Not yet audited</span></div>`}
+];
+
+const MAPS=[
+{cap:'Forge servers leave the Penang factory for Lumen Trading in Kuala Lumpur. The sea route onward to the real buyer is not yet verified.',
+ segs:[{c:[[100.33,5.41],[101.69,3.14]]},{c:[[101.69,3.14],[103.6,1.3],[108,5],[112,13],[114.17,22.3]],d:1,sea:1}],
+ nodes:[{c:[100.33,5.41],l:'Straitline · Penang',dx:-10,dy:-14,a:'end',tier:1,name:'Straitline Electronics',place:'Penang, Malaysia',role:'Assembles Forge servers (tier 1)',owner:'Straitline Group, listed in Malaysia'},
+  {c:[101.69,3.14],l:'Lumen Trading · KL',dx:-10,dy:20,a:'end',tier:2,name:'Lumen Trading',place:'Kuala Lumpur',role:'Reseller · stated end use: own data center',owner:'Seabright Ventures (BVI)'},
+  {c:[114.17,22.3],l:'Real buyer ?',dx:12,dy:4,a:'start',tier:4,bad:1,name:'Unknown buyer',place:'Near Hong Kong / Shenzhen',role:'Possible end user of re-exported servers',owner:'Unknown'}]},
+{cap:'Coltan leaves a mine in the Democratic Republic of the Congo (DRC), crosses into Rwanda, then ships from Dar es Salaam to a smelter in China.',
+ segs:[{c:[[28.9,-1.6],[30.06,-1.95]],d:1},{c:[[30.06,-1.95],[39.29,-6.82]]},{c:[[39.29,-6.82],[50,-6],[65,-2],[80,3.5],[92,5.8],[96.5,6.3],[99.5,3.8],[103.6,1.3],[108,5],[112,13],[117,21],[122.5,29],[121.5,31.2]],sea:1},{c:[[121.5,31.2],[116,29.7]]}],
+ nodes:[{c:[28.9,-1.6],l:'Coltan mine · DR Congo',dx:-6,dy:-16,a:'start',tier:4,bad:1,name:'Artisanal coltan mine',place:'Near Rubaya, North Kivu, DRC',role:'Hand-dug coltan (tier 4)',owner:'Contested; armed-group control reported'},
+  {c:[30.06,-1.95],l:'Rwanda',dx:0,dy:20,a:'middle',tier:4,name:'Ore trader',place:'Kigali, Rwanda',role:'Exports coltan to Asia',owner:'Private trading house'},
+  {c:[39.29,-6.82],l:'Dar es Salaam',dx:0,dy:22,a:'middle',tier:3,name:'Port of Dar es Salaam',place:'Tanzania',role:'Export port',owner:'Port authority'},
+  {c:[116,29.7],l:'Smelter · Jiangxi',dx:-10,dy:-14,a:'end',tier:3,name:'Jiangxi Tantal Works',place:'Jiujiang, Jiangxi, China',role:'Tantalum smelter (tier 3)',owner:'Private; named in lawsuit'}]},
+{cap:'Aluminum moves from an unverified smelter to the casing plant, to assembly in Vietnam, then across the Pacific. Customs holds it in Los Angeles.',end:'anchor',
+ segs:[{c:[[87.6,43.8],[113.3,23.1]],d:1},{c:[[113.3,23.1],[106.7,20.9]]},{c:[[106.7,20.9],[107.5,19],[109.5,17.3],[113,18.8],[118,20.3],[122,21.2],[130,25],[145,30],[180,33],[-140,34],[-118.2,33.7]],sea:1}],
+ nodes:[{c:[87.6,43.8],l:'Smelter ?',dx:0,dy:-16,a:'middle',tier:4,name:'Aluminum smelter',place:'Western China',role:'Primary aluminum (tier 4)',owner:'Appears on the UFLPA Entity List'},
+  {c:[113.3,23.1],l:'Ridgeway Casings',dx:10,dy:-14,a:'start',tier:3,name:'Ridgeway Casings',place:'Guangdong, China',role:'Aluminum laptop casings (tier 3)',owner:'Halden Holdings, 70%'},
+  {c:[106.7,20.9],l:'Assembly · Vietnam',dx:-10,dy:20,a:'end',tier:1,name:'Meridian assembly partner',place:'Haiphong, Vietnam',role:'Final assembly (tier 1)',owner:'Listed contract manufacturer'},
+  {c:[-118.2,33.7],l:'Port of LA · held',dx:0,dy:26,a:'middle',tier:1,bad:1,name:'Port of Los Angeles',place:'California',role:'40,000 laptops detained by CBP',owner:'—'}]},
+{cap:'Helium for the Taiwan foundry leaves Qatar, but the Strait of Hormuz is disrupted. The planned route east is on hold.',end:'blocked',
+ segs:[{c:[[51.55,25.9],[54,26.6],[56.4,26.4]],sea:1},{c:[[56.4,26.4],[58.5,24.5],[61,22],[66,18],[73,10],[80,3.5],[92,5.8],[96.5,6.3],[99.5,3.8],[103.6,1.3],[108,5],[112,13],[117,21],[119.5,23.2],[120.97,24.8]],d:1},{c:[[103.7,1.5],[120.97,24.8]],d:1}],
+ nodes:[{c:[51.55,25.9],l:'Helium · Qatar',dx:0,dy:24,a:'middle',tier:4,name:'Helium plant',place:'Ras Laffan, Qatar',role:'About a third of world helium supply',owner:'State-owned'},
+  {c:[56.4,26.4],l:'Hormuz · disrupted',dx:4,dy:-18,a:'middle',tier:4,bad:1,x:1,name:'Strait of Hormuz',place:'Between Iran and Oman',role:'Shipping lane disrupted',owner:'—'},
+  {c:[120.97,24.8],l:'Foundry · Taiwan',dx:-10,dy:-14,a:'end',tier:2,name:'Foundry partner',place:'Hsinchu, Taiwan',role:'Makes Meridian chips (tier 2)',owner:'Listed foundry'},
+  {c:[103.7,1.5],l:'Kestrel Semi · Johor',dx:12,dy:18,a:'start',tier:2,name:'Kestrel Semi',place:'Johor, Malaysia',role:'Backup chip supplier',owner:'Private; uses a labor agency'}]}
+];
+
+const EV=[
+ [{t:'Lumen Trading',b:'Registered 18 months ago. Majority owner: Seabright Ventures, British Virgin Islands. Confidence 70%.',tier:2},{t:'Seabright Ventures',b:'Its sole director also signs filings for Halden Holdings (Hong Kong).',key:'h1',tier:4},{t:'Shipping pattern',b:"Lumen's forwarder re-exports 80% of server cartons to Shenzhen within 10 days.",tier:4}],
+ [{t:'Jiangxi Tantal Works',b:'Batch records show recycled and mined ore processed on the same line.',tier:3},{t:'Kigali ore trader',b:"Supplies 30% of the smelter's coltan. Its export volumes doubled this year.",tier:4},{t:'Audit gap',b:'The last independent audit could not visit any mine of origin.',tier:4}],
+ [{t:'Ridgeway Casings',b:'70% owned by Halden Holdings (Hong Kong).',key:'h2',tier:3},{t:'Aluminum source',b:"Ridgeway's billets trace to a smelter on the UFLPA Entity List. Confidence 65%.",tier:4},{t:'Mill certificates',b:"Two certificates share serial numbers with another smelter's records.",tier:4}],
+ [{t:'Kestrel Semi',b:"Recruits through a labor agency charging fees of about four months' wages.",tier:2},{t:'Helium contract',b:'Kestrel holds a private helium reserve contract, which is why it can deliver.',tier:2},{t:'Halden network',b:"Halden Holdings holds a minority stake in Kestrel's labor agency.",key:'h3',tier:2}]
+];
+
+/* messages: f=from, to=roles who receive, r=two replies */
+const MSG=[
+[{f:'sco',to:['gc'],t:"Lumen wants 4,000 Forge servers by month-end. That's our quarter. Please don't slow this down.",r:[{t:"Let's ship once the end-use paperwork is solid",tr:4},{t:'Not until we know who Lumen really is',tr:-5,k:{g:-1}}]},
+ {f:'gc',to:['sco','vendor'],t:"Lumen's end-use certificate is one page with no site address. Do we sign it?",r:[{t:'Not yet. Get an ownership check first',tr:5,ev:1},{t:"Sign it. We can't audit every reseller",tr:-4,k:{g:2}}]},
+ {f:'vendor',to:['gc','sco'],t:'Lumen is 18 months old with an offshore owner. I can dig deeper if you authorize it.',r:[{t:'Authorized. Dig in',tr:8,ev:1},{t:"Not now, we're out of time",tr:-6}]},
+ {f:'board',to:['sco','gc'],t:'Our top-15 customer list changed fast this quarter. Anything I should know before the board meets?',r:[{t:"Yes. Lumen's growth needs a closer look",tr:8,k:{g:-2}},{t:"Nothing unusual. It's AI demand",tr:-6}]},
+ {f:'supplier',to:['sco'],t:"Lumen's forwarder wants plain boxes, no Meridian branding. OK with you?",r:[{t:'No. Standard packaging, and send me their addresses',tr:-3,ev:1},{t:'Sure, whatever the customer wants',tr:5,k:{g:3}}]},
+ {f:'journalist',to:['sco','gc','board','supplier'],t:"Sam Ortega, Global Ledger. I hear Meridian's Asia sales tripled. Who's buying?",r:[{t:'Happy to talk demand trends on background',tr:5,leak:.45},{t:'No comment',tr:-4}]},
+ {f:'sco',to:['vendor'],t:'Sales needs Lumen cleared today. How fast can you screen them?',r:[{t:'A proper check takes three days',tr:-3,k:{g:-1}},{t:"I'll give you a quick read today",tr:5,k:{g:2}}]},
+ {f:'board',to:['vendor'],t:"(Board director) If you see something compliance isn't telling the board, my door is open.",r:[{t:'Understood. I will flag anything serious',tr:6},{t:'I report to compliance, not the board',tr:-2}]},
+ {f:'sco',to:['board'],t:'Heads-up: record Asia sales this quarter, mostly from one new reseller.',r:[{t:'Who is the reseller, and who checked them?',tr:-2,k:{g:-2},ev:1},{t:'Great news. Keep it going',tr:6,k:{g:2}}]},
+ {f:'gc',to:['board'],t:'Compliance is reviewing a fast-growing reseller in Asia. Do you want a briefing before the board meets?',r:[{t:'Yes, before the meeting',tr:6,k:{g:-2}},{t:'Only if something is wrong',tr:-3}]},
+ {f:'sco',to:['supplier'],t:"We need Lumen's order out by month-end. Any reason not to?",r:[{t:'Their forwarder asked for plain boxes. That worries me',tr:-2,ev:1},{t:"None. We'll ship on time",tr:6,k:{g:2}}]},
+ {f:'vendor',to:['supplier'],t:"On Meridian's behalf: can you share Lumen's delivery addresses? It stays confidential.",r:[{t:'Here they are',tr:6,ev:1},{t:"Our contract doesn't allow it",tr:-6}]},
+ {f:'supplier',to:['journalist'],t:"(Anonymous, from the Penang factory) Lumen's cartons get relabeled at the forwarder's warehouse.",r:[{t:'Can you safely send a photo?',tr:3,s:10},{t:"Don't take risks. I'll check shipping records instead",tr:8,s:6}]},
+ {f:'gc',to:['journalist'],t:"Meridian doesn't comment on customer relationships.",r:[{t:'Understood. Here are my questions in writing',tr:4,s:4,fl:'jReply'},{t:"Then I'll run it as 'declined to comment'",tr:-4,s:2}]},
+ {f:'sco',to:['journalist'],t:"(Supply chain office) Demand in Asia is strong. That's all I can say.",r:[{t:'Who is your biggest new customer?',tr:-2,s:4},{t:'Thanks for the context',tr:3,s:1}]}],
+[{f:'sco',to:['gc','board'],t:'Switching smelters costs six weeks. Does our recycled-cobalt claim cover us?',r:[{t:'Only if the accounting holds up in court',tr:2},{t:'Yes. Keep the smelter',tr:5,k:{g:3}}]},
+ {f:'gc',to:['sco','board'],t:"Marketing wants 'conflict-free' on the box. I'd rather say 'responsibly sourced' with an audit link.",r:[{t:'Agreed. Go with the softer wording',tr:6},{t:'Marketing has a point. It sells',tr:-5,k:{r:1,g:2}}]},
+ {f:'vendor',to:['gc','sco'],t:"I can map the smelter's owners, but I can't see the mine. That gap is real.",r:[{t:'Thanks for being straight. Map what you can',tr:8,ev:1},{t:'We pay for answers, not gaps',tr:-8}]},
+ {f:'board',to:['sco','gc'],t:'A shareholder asked about Congo on the earnings call. What do I tell them?',r:[{t:"The truth: we're reviewing the smelter",tr:6},{t:'That our audits are clean',tr:-4,k:{g:2}}]},
+ {f:'supplier',to:['sco','gc'],t:'Our batch records mix recycled and mined ore. Everyone in the industry does it.',r:[{t:'Send us the records anyway',tr:-2,ev:1},{t:'Keep that between us',tr:6,k:{g:4}}]},
+ {f:'journalist',to:['sco','gc','board','supplier'],t:'A lawsuit names your battery smelter. Will you comment?',r:[{t:"We're reviewing it and will share findings",tr:5},{t:'No comment',tr:-5,leak:.3}]},
+ {f:'gc',to:['vendor'],t:"Can you trace Jiangxi Tantal Works' ore by Friday?",r:[{t:'I can trace owners and trade flows, not the mine itself',tr:6,ev:1},{t:'Yes, full traceability by Friday',tr:2,k:{g:2}}]},
+ {f:'sco',to:['vendor'],t:'Do we really need mine-level data? The audit says clean.',r:[{t:"The audit couldn't visit any mine",tr:-2,k:{g:-1}},{t:'The audit is enough',tr:4,k:{g:2}}]},
+ {f:'board',to:['vendor'],t:"The board's ESG committee may ask Nyota to present directly. Would you?",r:[{t:"Yes, with Meridian's consent",tr:6},{t:'Only through compliance',tr:2}]},
+ {f:'sco',to:['supplier'],t:'The lawsuit names you. Can you prove your ore is clean?',r:[{t:"I'll share batch records",tr:4,ev:1},{t:'Our certificate says so',tr:-2}]},
+ {f:'vendor',to:['supplier'],t:"On Meridian's behalf: can Nyota see your ore purchase ledger?",r:[{t:'Yes, under a confidentiality agreement',tr:5,ev:1},{t:'No',tr:-6}]},
+ {f:'board',to:['journalist'],t:'(Off the record) The board asked hard questions about Congo too.',r:[{t:"Thanks. I'll protect you as a source",tr:6,s:6},{t:'Can I quote you by name?',tr:-8,s:2}]},
+ {f:'supplier',to:['journalist'],t:'Jiangxi Tantal Works has never bought ore from Congo.',r:[{t:'Then share your batch records',tr:-2,s:8},{t:"I'll quote your denial",tr:3,s:3}]},
+ {f:'gc',to:['journalist'],t:"Meridian is reviewing the lawsuit's claims.",r:[{t:'Will you publish your smelter list?',tr:-1,s:5},{t:'Noted',tr:3,s:1}]}],
+[{f:'sco',to:['gc','board'],t:'Re-exporting the laptops buys us six weeks. Can legal live with that?',r:[{t:'Only if we can show the casings are clean',tr:2},{t:'Do it',tr:5,k:{g:3}}]},
+ {f:'gc',to:['vendor','sco'],t:'A rebuttal needs tier-4 proof. Do we actually have it?',r:[{t:"Get Nyota's gap report first",tr:5,ev:1},{t:"Use the supplier's mill certificates",tr:-2,fl:'useCerts'}]},
+ {f:'vendor',to:['gc'],t:'Tier 3 is mapped. Tier 4 has a gap. One more query could close it, or confirm the problem.',r:[{t:'Run it',tr:6,ev:1},{t:"Skip it. We're out of time",tr:-5}]},
+ {f:'board',to:['gc','sco'],t:'Is this material? Investors will ask.',r:[{t:'Yes. We should disclose',tr:6},{t:"It's just a logistics delay",tr:-6}]},
+ {f:'supplier',to:['sco','gc'],t:'We can send mill certificates tomorrow. All in order.',r:[{t:'Send originals plus smelter invoices',tr:-3,ev:1},{t:'Great, send them',tr:4,fl:'useCerts'}]},
+ {f:'journalist',to:['sco','gc','board','supplier'],t:'Is Meridian moving detained laptops to another market?',r:[{t:"We're working with customs. No re-export",tr:4},{t:'No comment',tr:-5,leak:.35}]},
+ {f:'sco',to:['vendor'],t:'Can you prove the aluminum is clean by next week?',r:[{t:"Only if tier 4 checks out. I'll tell you either way",tr:6,ev:1},{t:"I'll make the report look strong",tr:3,k:{g:3}}]},
+ {f:'board',to:['vendor'],t:'(Board director) Will your data hold up if customs checks it?',r:[{t:'Not at tier 4 yet',tr:6},{t:'Yes',tr:-2,k:{g:2}}]},
+ {f:'gc',to:['board'],t:"We need the board's view on disclosure before the 30-day deadline.",r:[{t:'Brief me fully today',tr:6},{t:'Handle it at management level',tr:-4}]},
+ {f:'sco',to:['supplier'],t:'Customs is holding 40,000 laptops. I need certificates today.',r:[{t:"I'll send the real ones, though they name the listed smelter",tr:-6,ev:1},{t:"I'll send a clean-looking set",tr:4,fl:'useCerts'}]},
+ {f:'vendor',to:['supplier'],t:"On Meridian's behalf: your billets trace to a listed smelter. Want to correct the record before I report it?",r:[{t:"Let's talk",tr:3,ev:1},{t:'Your data is wrong',tr:-6}]},
+ {f:'supplier',to:['journalist'],t:"(Clerk at the casing plant) Certificates were 'refreshed' last week.",r:[{t:'Can you get me a copy?',tr:2,s:12},{t:"I'll verify with a second source first",tr:5,s:8}]},
+ {f:'gc',to:['journalist'],t:'Meridian is cooperating fully with customs.',r:[{t:'Are you re-exporting the goods?',tr:-2,s:5},{t:'Thanks, noted',tr:4,s:2}]},
+ {f:'sco',to:['journalist'],t:'(Supply chain office) The delay is a paperwork issue.',r:[{t:'Then why were the casing certificates refreshed?',tr:-3,s:6},{t:'Thanks',tr:3,s:1}]}],
+[{f:'sco',to:['gc','board'],t:'Kestrel can deliver chips despite the helium crunch. If we sign today, we launch on time.',r:[{t:'Pre-audit them first',tr:-4},{t:'Sign it',tr:6,k:{g:3}}]},
+ {f:'gc',to:['sco','board'],t:"If the Ledger calls, I'd rather share facts than say 'no comment'.",r:[{t:'Agreed',tr:6},{t:'Say nothing until after launch',tr:-6}]},
+ {f:'vendor',to:['gc','sco'],t:"Kestrel's labor agency has a link to Halden Holdings. I can show you the full network.",r:[{t:'Show the board now',tr:8,ev:1},{t:'Keep it with legal for now',tr:2}]},
+ {f:'board',to:['sco','gc'],t:'Last board meeting before launch. I want the full picture.',r:[{t:"You'll have it today",tr:8},{t:'Everything is on track',tr:-8}]},
+ {f:'supplier',to:['sco'],t:'Premium price, no audit, delivery in three weeks. Take it or leave it.',r:[{t:'We need an audit window',tr:-4},{t:'Deal',tr:5,k:{w:-2}}]},
+ {f:'journalist',mid:1,to:['gc','sco','board','supplier'],t:'Request for comment: did Meridian check labor conditions before contracting Kestrel Semi? I publish before launch.',r:[{t:'Share what we know and our fix',tr:6,k:{r:2},fl:'q4reply'},{t:'Decline to comment',tr:-6,k:{r:-3}}]},
+ {f:'sco',to:['vendor'],t:'Can you screen Kestrel before we sign? We have 48 hours.',r:[{t:'Yes, including its labor agency',tr:6,ev:1},{t:'Only a basic sanctions check',tr:2}]},
+ {f:'board',to:['vendor'],t:"Should the board see what you've found on Kestrel?",r:[{t:"Yes. I'll share the full network",tr:6,ev:1},{t:'Through compliance only',tr:2}]},
+ {f:'gc',to:['vendor'],t:'Keep the Halden findings privileged for now.',r:[{t:'Fine, but the board should know before launch',tr:2},{t:'Understood',tr:4}]},
+ {f:'sco',to:['supplier'],t:'Can Kestrel guarantee our volume?',r:[{t:'Yes, at a premium',tr:4},{t:'Only with an audit window',tr:-2,k:{w:2}}]},
+ {f:'vendor',to:['supplier'],t:"On Meridian's behalf: are Kestrel's workers paying recruitment fees?",r:[{t:'Our agency handles that',tr:-4},{t:"We'll repay them",tr:5,k:{w:4}}]},
+ {f:'supplier',to:['journalist'],t:'Kestrel follows all local laws.',r:[{t:'Then explain the agency fees',tr:-3,s:8},{t:"I'll quote that",tr:3,s:3}]},
+ {f:'gc',to:['journalist'],mid:1,t:"We'd like to share Meridian's side before you publish.",r:[{t:'Send it within 24 hours',tr:6,s:6,fl:'jReply'},{t:"Too late. I'm publishing",tr:-6,s:4}]},
+ {f:'sco',to:['journalist'],t:'(Supply chain office) Kestrel was the only supplier with helium.',r:[{t:'Did anyone audit Kestrel?',tr:-2,s:6},{t:"That's useful context",tr:3,s:1}]}]
+];
+
+/* decisions: k = c cash($M) l launch g legal w workers r reputation; s = story strength; vis = [tier, amount] */
+const O=(t,k,rk,rt,who,adv,x)=>Object.assign({t,k,rk,rt,who,adv},x||{});
+const DEC=[
+{sco:{p:'Lumen Trading wants 4,000 Forge servers by month-end.',o:[
+  O('Ship the full order now',{c:40,l:6},'High','If Lumen is a front, legal exposure arrives later.','Penang line workers keep full shifts.','Shipping in full is the pattern regulators look for when a reseller grows this fast.',{f:'q1ship'}),
+  O('Ship half, pending an end-use check',{c:18,l:2},'Medium','Half the servers still go out before checks finish.','The sales team misses its quarterly bonus.','A partial hold shows diligence, but half the risk has already shipped.'),
+  O('Hold until compliance clears Lumen',{c:-5,l:-4},'Low','Lumen may walk to a competitor.','Lumen threatens to switch suppliers.','A hold is cheap now compared with an export case later.',{f:'q1hold'})]},
+ gc:{p:"Lumen sent a one-page end-use certificate with no site address.",o:[
+  O('Sign off on the certificate',{l:2},'High','A signed certificate shows you accepted the risk.','No one is affected yet.','Signing a thin certificate is how compliance teams end up in indictments.',{f:'q1sign'}),
+  O('Open an internal investigation',{c:-3,l:-2,g:-6},'Medium','Takes weeks and may find nothing.','Sales staff are interviewed.','Investigations protect you if they are real, not box-ticking.'),
+  O('Voluntarily disclose to Commerce',{c:-6,g:-15,r:-3},'Low','Regulators usually treat self-reporting more leniently.','Two sales managers are put on leave.','Self-disclosure typically reduces penalties.',{f:'q1disclose'})]},
+ board:{p:'You get one oversight question before the board meeting.',o:[
+  O('Ask about supplier concentration',{},'Medium',"A good question, but not about this quarter's warning sign.",'No one is affected.','Supplier concentration matters, but this quarter the risk is on the customer side.'),
+  O('Ask about customer concentration',{g:-4},'Low',"Surfaces Lumen's sudden growth.",'Management prepares a customer review.','This is the question that would surface Lumen.',{f:'q1askCust'}),
+  O('Commission an independent export-controls review',{c:-4,l:-2,g:-8},'Low','Costs money and slows sales.','Compliance staff get outside support.','Independent reviews catch what insiders miss.')]},
+ vendor:{p:'Meridian asks Nyota to screen Lumen Trading.',o:[
+  O('Report Lumen as low risk',{l:2},'High','Your credibility is on the line if Lumen is a front.','No one is affected yet.','Calling it low risk with an offshore owner is hard to defend later.'),
+  O('Flag Lumen at 60% confidence',{g:-4},'Medium','Your client may push back on the uncertainty.',"Meridian's sales team is frustrated.",'An honest confidence level is standard practice.',{vis:[4,20]}),
+  O('Escalate straight to the board',{g:-8},'Low','Your contact in procurement may resent it.','The board learns early.','Escalation protects the board, at a cost to your client relationship.',{f:'q1escalate',vis:[4,20]})]},
+ supplier:{p:"Lumen's forwarder wants plain, unbranded boxes.",o:[
+  O('Ship as the forwarder asks',{l:4},'High','Plain boxes are a classic diversion red flag.','Your line keeps running at full speed.','Unbranded packaging is a common sign of re-export.',{f:'q1conceal'}),
+  O("Share Lumen's delivery addresses with Meridian",{g:-5},'Medium','Partners linked to Lumen may ask why you talked.','Your sales rep loses a commission.','Sharing addresses gives Meridian real visibility.',{vis:[4,25]}),
+  O('Refuse to ship until the paperwork matches',{l:-3,g:-6},'Low','You may lose this order.','Line workers lose overtime this month.','Refusing protects both you and Meridian.')]},
+ journalist:{p:"You hear that Meridian's Asia sales tripled.",o:[
+  O('Run a short item on the sales surge',{r:-2},'Medium','A thin story may tip off the reseller.','No one is affected yet.','Publishing early may make sources go quiet.',{s:10}),
+  O('Spend a lead on Malaysian company records',{},'Low','Takes time but builds the story.','No one is affected yet.','Ownership records are where these stories break.',{s:20,f:'jLead'}),
+  O('Ask Meridian for comment first',{},'Low','Meridian may stall.','Meridian gets a fair chance to respond.','Early contact builds trust and accuracy.',{s:8,f:'jReply'})]}},
+{sco:{p:'A lawsuit names your battery smelter, Jiangxi Tantal Works.',o:[
+  O('Keep the smelter and lean on the recycled claim',{c:10,l:2},'High','The claim itself is being challenged.','Mine conditions stay the same.','Relying on a contested claim moves the risk to marketing and legal.',{f:'q2keep'}),
+  O('Switch to a certified smelter outside the region',{c:-15,l:-6},'Medium','Certified does not mean clean, and exits hit legitimate miners.','Artisanal miners lose a buyer.','Exits protect the brand more than the miners.',{f:'drop'}),
+  O('Stay and fund traceability and remediation',{c:-12,w:8,g:-4},'Low','Costly and slow, but credible.','Miners near Rubaya get monitored, safer sites.','Staying engaged with real monitoring is what OECD guidance favors.',{f:'q2remediate'})]},
+ gc:{p:"Marketing wants 'conflict-free' printed on the box.",o:[
+  O("Approve 'conflict-free'",{r:3},'High','An absolute claim invites consumer-protection suits.',"Customers are told something you can't verify.",'Absolute claims are exactly what the lawsuit targets.',{f:'q2claim'}),
+  O("Soften to 'responsibly sourced', with an audit link",{g:-3},'Medium','Still a claim you must back up.','Customers get a link to the evidence.','Qualified claims with evidence are safer.'),
+  O('Withdraw the recycled claim and publish the smelter list',{r:-4,g:-8,w:2},'Low','Short-term embarrassment.','Researchers can now check your chain.','Transparency is the strongest defense in court.')]},
+ board:{p:'A shareholder asked about Congo on the earnings call.',o:[
+  O("Accept management's audit summary",{},'Medium',"The audits couldn't visit the mines.",'No one is affected.','The audit has a known gap at mine level.'),
+  O('Order an ESG committee review',{c:-2,g:-3},'Low','Management must report back next quarter.','Management must report back next quarter.','A review creates accountability.'),
+  O('Tie executive pay to traceability targets',{c:-3,w:4,r:2},'Low','Executives may push back.','Incentives now reward fixing the chain.','Pay follows priorities.')]},
+ vendor:{p:'Meridian asks you to trace the smelter.',o:[
+  O("Map the smelter's owners only",{},'Medium','Leaves the mine side dark.','No one is affected.','Ownership alone misses where the ore came from.',{vis:[3,20]}),
+  O('Map owners and trade flows from Rwanda',{g:-3},'Low','Trade data has gaps too.','No one is affected.','Trade flows show the smuggling route.',{vis:[4,25]}),
+  O("Tell Meridian plainly what your data can't see",{g:-2,w:2},'Low','Admitting limits may cost you the upsell.','Meridian plans around real gaps.','Honest limits build long-term trust.',{f:'vendorHonest',vis:[3,15]})]},
+ supplier:{p:'Meridian asks where your coltan comes from.',o:[
+  O('Deny any Congo-origin ore',{l:2},'High','Trade data may contradict you.','Nothing changes at the mines.','A flat denial is easy to disprove.',{f:'q2deny'}),
+  O('Share batch records showing mixed origins',{g:-4,r:-2},'Medium','Meridian may drop you.','No one is affected yet.','Records give Meridian real visibility.',{vis:[3,15]}),
+  O('Join an independent audit with mine visits',{c:-3,g:-5,w:4},'Low','Auditors may find problems.','Miners get a channel to report abuse.','Independent audits are the industry fix.')]},
+ journalist:{p:'The lawsuit lands. You have one lead to spend.',o:[
+  O('Report the lawsuit as filed',{r:-3},'Medium','Only one side of the story.','No one is affected.','Lawsuits are allegations, not findings.',{s:10}),
+  O('Interview miners near Rubaya',{w:3},'Medium','Dangerous access. Protect your sources.',"Miners' voices reach readers.",'First-hand accounts make stories hold up.',{s:20,f:'jLead'}),
+  O('Give Meridian 48 hours to respond',{},'Low','Meridian may stall.','Meridian gets a fair chance to respond.','A right of reply is basic practice.',{s:8,f:'jReply'})]}},
+{sco:{p:'Customs is holding 40,000 Atlas laptops at the Port of Los Angeles.',o:[
+  O('Re-export the shipment to Europe and Asia',{l:5,c:-12},'High',"Moves the problem. The EU's forced-labour rules take effect in 2027.",'Nothing changes for workers upstream.','Re-export looks like evasion if the story breaks.',{f:'q3reexport'}),
+  O('Air-freight replacement casings from Vietnam',{c:-25,l:-4},'Medium','The replacement source is not yet traced.','The Vietnam line works double shifts.','Replacing the part worked for one carmaker in 2024.'),
+  O('Drop the casing supplier and re-source',{c:-30,l:-15,g:-10,w:-6},'Low','Legal risk falls, but launch slips.','About 1,200 casing-plant workers lose Meridian orders.','Exiting cuts legal risk but can hurt workers.',{f:'drop'})]},
+ gc:{p:'You have 30 days to respond to the detention notice.',o:[
+  O('File a rebuttal with traceability evidence',{c:-6},'Depends','Succeeds only if tiers 3 and 4 are well mapped.','No one is affected yet.','Check the visibility bars on the Route step before choosing this.',{f:'q3rebut'}),
+  O('Request a UFLPA exception',{c:-4,l:-6},'High','Exceptions are rarely, if ever, granted.','No one is affected yet.','Lawyers report almost no successful exception requests.'),
+  O('Self-disclose and replace the casings',{c:-18,l:-8,g:-14,r:-2},'Low','Costly, but customs usually lets the goods through.','Vietnam assembly reworks 40,000 units.','Self-disclosure plus replacement is the route Volkswagen took.',{f:'q3self'})]},
+ board:{p:'Is the detention material for investors?',o:[
+  O('Treat it as a routine logistics delay',{},'High','If it leaks, the board looks uninformed.','No one is affected yet.','Boards that downplay detentions lose credibility when stories break.',{f:'q3hide'}),
+  O('Disclose it as a material risk',{r:-3,g:-5},'Low','A short-term reputation hit.','Investors get accurate information.','Early disclosure limits later damage.',{f:'q3disclose'}),
+  O('Order an independent supply-chain audit and disclose',{c:-5,g:-8,r:-1},'Low','Costs money.','Auditors visit the casing plant.','Audits plus disclosure show control.',{f:'q3disclose'})]},
+ vendor:{p:'Meridian needs proof of where the aluminum came from.',o:[
+  O('Hand over what you have',{},'Medium','Tier 4 has gaps.','No one is affected.','Gaps weaken any rebuttal.'),
+  O('Rush a deep tier-4 trace',{c:-3},'Low','Costs overtime.','No one is affected.','Deeper data is what customs wants to see.',{vis:[4,30]}),
+  O("Tell legal the evidence won't hold",{g:-4},'Low',"Legal may not want to hear it.",'Meridian avoids a failed rebuttal.','Candor saves your client from a worse outcome.',{f:'vendorHonest'})]},
+ supplier:{p:'Meridian wants mill certificates for the aluminum.',o:[
+  O('Send the clean-looking certificates',{l:3},'High',"If they're checked, everyone is exposed.",'No one is affected yet.','Doctored paperwork turns a detention into fraud.',{f:'q3doctored'}),
+  O('Send the real certificates naming the listed smelter',{g:-4},'Medium','Meridian may drop you.','No one is affected yet.','The truth helps Meridian decide fast.',{vis:[4,15]}),
+  O('Switch to a verified aluminum source',{c:-6,l:-4,w:3},'Low','Higher costs for you.','Your workers keep their jobs if Meridian stays.','Fixing the source keeps the business.')]},
+ journalist:{p:'You have a copy of the detention notice.',o:[
+  O('Publish the detention story now',{r:-5},'Medium','Fast, but thin on the supply chain.','No one is affected yet.','Speed wins attention, depth wins impact.',{s:12,f:'jPub3'}),
+  O('Brief CBP on what you found',{g:5},'Medium','Journalists usually avoid acting for the government.','No one is affected yet.','Sharing with officials can compromise sources.',{s:5}),
+  O('Request comment before publishing',{},'Low','Meridian may stall.','Meridian gets a fair chance to respond.','A right of reply makes the story stronger.',{s:8,f:'jReply'})]}},
+{sco:{p:'Helium rationing cut your chip allocation by 40%. Kestrel Semi can fill the gap.',o:[
+  O('Sign Kestrel today',{l:15,c:-10},'High','Kestrel has not been audited.',"Kestrel's agency workers ramp up to 70-hour weeks.",'Emergency suppliers are where launch-season abuses hide.',{f:'q4noAudit'}),
+  O('Delay the launch six weeks',{l:-12,c:-20,r:-2},'Low','Investors will be unhappy.',"Retail partners lose holiday sales.",'A delay costs money but no one gets hurt.'),
+  O('Split the order and pre-audit Kestrel first',{l:5,c:-15,w:4},'Low','Partial supply only.','Kestrel workers are interviewed by auditors.','An audit before signing is the standard fix.')]},
+ gc:{p:'The Global Ledger may call before launch.',o:[
+  O('Decline to comment',{r:-6},'High','Silence reads as guilt.','No one is affected.','"No comment" usually becomes the headline.'),
+  O("Issue a short statement: 'we take this seriously'",{r:-2},'Medium','Sounds like boilerplate.','No one is affected.','Generic statements rarely help.'),
+  O('Share the facts and a fix plan',{r:3,g:-4,w:3},'Low',"You're committed to the fix.",'Kestrel workers get a remediation plan.','Specific facts and fixes are most credible.',{f:'q4reply'})]},
+ board:{p:'Final vote before launch: what do you disclose?',o:[
+  O('No disclosure',{},'High','If the press gets there first, the board is blindsided.','No one is affected yet.','Boards that stay silent lose investor trust when stories break.',{f:'q4noDisc'}),
+  O('Partial: disclose the detention only',{r:-1},'Medium','The Kestrel issue may still surface.','No one is affected.','Partial disclosure buys time, not trust.'),
+  O('Full disclosure and a remediation fund',{c:-10,r:4,w:6,g:-6},'Low','Costs money now.','Workers in the chain get a remediation fund.','Full disclosure is the strongest governance signal.',{f:'q4full'})]},
+ vendor:{p:'You can now see more of the network around Kestrel.',o:[
+  O('Keep the Halden link to yourself',{},'High','If it comes out, your credibility is gone.','No one is affected.','Withholding a known link is hard to defend.'),
+  O('Brief legal privately',{g:-3},'Medium','The board may never see it.','No one is affected.','Legal can act, but the board stays in the dark.'),
+  O('Brief the board with the full network map',{g:-6,r:2},'Low','Your contact in procurement may resent it.','The board can act on the whole picture.','This is the analysis Nyota exists to deliver.',{f:'q4brief'})]},
+ supplier:{p:'Meridian needs chips in three weeks.',o:[
+  O('Name a premium price, no audit',{c:-12,l:10},'High','Your labor practices stay hidden, for now.','Agency workers keep paying recruitment fees.','No-audit deals are where stories come from.',{f:'q4premium'}),
+  O('Allow a quick audit',{c:-6,l:6,w:3},'Medium','Auditors may find the fees.','Workers get interviewed.','A quick audit shows good faith.'),
+  O("Repay workers' recruitment fees first",{c:-8,l:2,w:12},'Low','Costs you real money.','About 900 workers are repaid their fees.','Repaying fees is the accepted remedy for debt bondage.')]},
+ journalist:{p:'Your case file on Kestrel is ready.',o:[
+  O('Publish now with no reply window',{r:-10},'Medium','Fast, but risks errors.','Kestrel workers become visible to readers.','No right of reply weakens your credibility.',{s:20,f:'jPub4'}),
+  O('Give Meridian 24 hours to comment',{r:-6},'Low','Meridian may try to get ahead of you.','Kestrel workers become visible to readers.','The standard approach.',{s:14,f:'jPub4'}),
+  O("Publish with Meridian's fix plan included",{r:-3,w:5},'Low','Less dramatic.','Readers see what will change for workers.','Accountability journalism with a path to remedy.',{s:12,f:'jPub4',f2:'jReply'})]}}
+];
+const PERS={sco:[.5,.3,.2],gc:[.2,.45,.35],board:[.25,.45,.3],vendor:[.2,.45,.35],supplier:[.55,.3,.15],journalist:[.3,.4,.3]};
+const REAL=['Supermicro: the reseller grew into its 11th-largest customer, and the scheme allegedly ran into 2025.','Apple: suspended DRC and Rwanda sourcing, and relied on audits and recycled content.','Volkswagen: self-disclosed, held cars in port, replaced the part, then sold its Xinjiang plant.','Apple and Foxconn: opened an investigation after the report. Chipmakers rationed helium.'];
+
+/* ---------- research library ---------- */
+const RS=[
+{title:'AI servers diverted to China through a pass-through company',based:'Based on Supermicro (2026), with TSMC and Sophgo (2024–25) as a related case',status:['a','Allegations · trial March 2027'],
+ glance:[['Servers allegedly diverted','$2.5B'],['Stock drop, Mar 20, 2026','−33%'],['People charged','3'],['Trial date','Mar 2027']],
+ happened:[['f','On Mar 19, 2026, federal prosecutors in New York charged Supermicro co-founder Wally Liaw, a Taiwan general manager and an outside contractor. The company was not charged.'],['a','From 2024 to 2025, they sold about $2.5B in Nvidia-powered servers to a Southeast Asian company that passed them on to buyers in China.'],['a',"They swapped serial numbers onto dummy servers to fool Supermicro's compliance team and a US export inspector."],['dn','Liaw pleaded not guilty.'],['ad','The contractor pleaded guilty to four charges.']],
+ timeline:[['2006','f','Supermicro settles an earlier export case involving Iran.'],['2024','f',"The reseller becomes Supermicro's 11th-largest customer ($99.7M in fiscal 2024)."],['Late 2024','a','The compliance team begins an audit. The scheme continues.'],['Mar 19','f','Indictment unsealed in New York.'],['Mar 20','f','Liaw resigns from the board. An acting chief compliance officer is named.'],['Apr 1','dn','Liaw and the contractor plead not guilty.'],['Jun','f','The company receives a federal grand jury subpoena.'],['Jul','r','Taiwan authorities question four employees.'],['Oct 9','ad','The contractor pleads guilty to four charges.'],['Mar 2027','f',"Liaw's trial is scheduled. The third defendant remains at large."]],
+ response:[['Mar 19','Statement: Supermicro is not a defendant, is cooperating fully, and has a strong compliance program.'],['Mar 20','Two employees placed on leave, the contractor dropped, and an acting compliance chief named.'],['Mar 24','CEO letter calls the company a victim of "elaborate schemes" that deceived regulators and its own compliance team.'],['Apr 7','Two board members open an independent investigation with outside firms.'],['Aug','The investigation clears the CEO. The company declines further comment.']],
+ prompt:'Is "we were the victim" credible when the accused was a co-founder and board member?',
+ impact:[{i:'chart-line',h:'Market: −33% in one day, more than $6B in value lost',items:[['f','Mar 20, 2026: shares closed down about 33% at a 52-week low. It was the worst day since October 2018 and wiped out more than $6B in market value.'],['f','Mar 20: Argus cut the stock from Buy to Hold, saying the charges "reawaken echoes" of past problems. CJS Securities cut it from Market Perform to Market Underperform the same day.'],['f','Mar 23: 11 of 17 analysts rated the stock Hold or lower.'],['f','Mar 26: shares fell another 7.65%, to $22.21, as shareholder lawsuits were announced.']]},
+  {i:'scale',h:'Legal and regulatory: subpoena, class actions, Taiwan inquiry',items:[['f','Not charged, but received a federal grand jury subpoena in June 2026.'],['f','Shareholder class-action lawsuits filed from late March 2026.'],['r','Taiwan authorities questioned four employees in July 2026 in a parallel investigation.']]},
+  {i:'building-bank',h:'Governance: co-founder out, new compliance chief, board investigation',items:[['f','Mar 20: Liaw resigned from the board. DeAnna Luna, previously head of trade compliance, was named acting chief compliance officer.'],['f',"Apr 7: two board members opened an investigation with outside firms and the company's auditor, BDO."],['r','Some investors called for a management overhaul, because the CEO and his wife co-founded the company with Liaw and both sit on the board.']]},
+  {i:'handshake',h:'Business: questions about the Nvidia partnership',items:[['r',"Investors worried the compliance problems could strain the relationship with Nvidia, which supplies the chips for Supermicro's servers."],['r',"In May, coverage questioned the CEO's $40B revenue target given the ongoing investigation."]]}],
+ harmIntro:'Unlike the other quarters, this case has no directly harmed workers. The harm is spread out, and that is worth discussing.',
+ harmed:[['Shareholders','Including retail investors: more than $6B in value lost in one day.','f'],['Employees','Four Taiwan staff questioned, and colleagues working under a cloud of suspicion.','r'],['The public, through security and human-rights risk','US export controls aim to keep advanced AI chips away from military and surveillance uses. Researchers have documented Chinese military and state-linked buyers seeking restricted Nvidia chips. No public evidence links these specific servers to such uses.','ns']],
+ media:'A top business story for weeks, in waves: the indictment and stock crash, the guilty plea, then the internal investigation.',
+ outlets:['Wire · Reuters, Bloomberg','Business · Fortune, Business Insider','Investor · Nasdaq, Seeking Alpha, Barron\'s','Tech · Tom\'s Hardware, The Register','International · Al Jazeera, Business Standard','US national · Fox News, Washington Times'],
+ prevent:['Check end use and ownership for any reseller that grows unusually fast','Physical inspections that sales staff can\'t stage','Compliance kept separate from sales incentives','Regular export-compliance reports to the board, especially after a past violation'],
+ laws:[['US export controls on AI chips','Advanced AI chips, and servers containing them, need a US license to go to China, including when resold through another country. Civil fines can reach twice the value of the illegal deals. Individuals face prison: the co-founder faces up to 20 years.']],
+ qs:['Which warning signs could the board have seen, and which only compliance could see?','Is "we were the victim" a fair response from a company whose co-founder was charged?','Who should pay for diligence on fast-growing customers: sales or compliance?'],
+ reading:[['CNAS · Countering AI chip smuggling has become a national security priority (2025)','https://www.cnas.org/publications/reports/countering-ai-chip-smuggling-has-become-a-national-security-priority'],['C4ADS · Covert Compute: how restricted Nvidia chips reach China (2026)','https://c4ads.org/reports/covert-compute/'],['Epoch AI · Estimating compute smuggling to China (2026)','https://epoch.ai/publications/chip-smuggling']],
+ changed:'Meridian, Lumen Trading, Halden Holdings and every name in the game are fictional. The game condenses two years into one quarter and gives the board more visibility than the real board appears to have had.',
+ sources:[['Company statements',[['Supermicro · Statement on the indictment (Mar 19)','https://ir.supermicro.com/news/news-details/2026/Super-Micro-Computer-Issues-Statement-on-Action-by-U-S--Attorneys-Office/'],['Supermicro · Letter from CEO Charles Liang (Mar 24)','https://www.supermicro.com/en/news/supermicro-ceo-letter-2026-03-24']]],['Legal',[['Bloomberg Law · Co-founder pleads not guilty','https://news.bloomberglaw.com/litigation/super-micro-co-founder-pleads-not-guilty-in-china-smuggling-case'],['DCD · Contractor pleads guilty to four counts','https://datacenterdynamics.com/en/news/supermicro-contractor-ting-wei-willy-sun-pleads-guilty-to-four-counts-associated-with-nvidia-chip-smuggling-charges'],['Fortune · Investigation clears CEO; subpoena; Taiwan inquiry','https://fortune.com/2026/08/20/supermicro-investigation-ceo-nvidia-smuggling/']]],['Market',[['Stocktwits · $6B rout and Argus downgrade','https://stocktwits.com/news-articles/markets/equity/smci-stock-premarket-6b-rout-analyst-china-linked-nvidia-servers-margins/cZ3mdRrRIi6'],['Quantisnow · Argus and CJS downgrades (Mar 20)','https://quantisnow.com/insight/super-micro-computer-downgraded-by-argus-6463054'],['Stocktwits · 11 of 17 analysts at Hold or lower','https://stocktwits.com/news-articles/markets/equity/smci-stock-reverses-course-after-tumble-analyst-bets-will-bounce-back/cZ3mKTrRI0M'],['Motley Fool via AOL · Shares fall on shareholder lawsuits','https://www.aol.com/finance/stock-market-today-march-26-211722231.html']]],['Business and governance',[['Fortune · Co-founder arrested','https://fortune.com/2026/03/19/supermicro-arrested-founder-smuggling-gpu-china/'],['Fortune · The company has been here before, with Iran','https://fortune.com/2026/03/23/supermicro-cofounder-china-nvidia-iran'],['Fortune · Board launches independent investigation','https://fortune.com/2026/04/07/supermicro-launches-probe-arrest-nvidia-chip/']]],['Context',[["Tom's Hardware · Dummy servers and serial-number swaps",'https://www.tomshardware.com/tech-industry/semiconductors/super-micro-employees-accused-of-smuggling-usd2-5-billion-worth-of-nvidia-hardware-to-china-perps-used-a-hairdryer-to-move-serial-numbers-between-real-hardware-and-thousands-of-dummy-servers'],['C4ADS · State-affiliated Chinese buyers of restricted chips','https://c4ads.org/news/c4ads-nyt-nvidia/'],['TechCrunch · Related case: TSMC may face a $1B fine','https://techcrunch.com/2025/04/09/us-may-fine-tsmc-1b-over-chip-allegedly-used-in-huawei-ai-processor']]]]},
+{title:'Conflict minerals from Congo in electronics supply chains',based:'Based on Apple (2024–26), within industry-wide cobalt and coltan cases',status:['a','Allegations · cases ongoing'],
+ glance:[['Smelters named in 2025 lawsuit','3'],['French criminal case','Dropped'],['Belgian complaint','Ongoing'],['Children seen at Rubaya (Reuters)','12+']],
+ happened:[['f','In December 2024, the DRC filed criminal complaints in France and Belgium against Apple subsidiaries, alleging conflict minerals in its supply chain.'],['f','Apple told its smelters and refiners to suspend sourcing tin, tantalum, tungsten and gold from the DRC and Rwanda.'],['a','A November 2025 lawsuit alleges that three Chinese smelters processed coltan smuggled through Rwanda after armed groups seized mines in eastern DRC.'],['a',"The lawsuit says Apple's recycled-content accounting allows mixing with mined ore from conflict zones."],['dn','Apple called the allegations baseless and said 99% of the cobalt in Apple-designed batteries is recycled.']],
+ timeline:[['2024','f','An earlier lawsuit over cobalt sourcing, against Apple, Tesla and others, is dismissed by US courts.'],['Dec 2024','f','DRC files criminal complaints in France and Belgium. Apple suspends DRC and Rwanda sourcing of 3TG minerals.'],['Dec 2024','f','French prosecutors drop the case, citing lack of evidence.'],['2025','r',"M23 rebels control the Rubaya mine. Rwanda's official coltan exports double."],['Aug 2025','r','Reuters sees at least a dozen children working at the Rubaya mine.'],['Nov 25, 2025','a','IRAdvocates sues Apple in Washington, DC, under consumer-protection law.'],['May 2026','f',"Apple's SEC conflict-minerals filing finds no reasonable basis to link its suppliers to armed groups."],['Dec 2026','r','The Belgian complaint is reported as still under investigation.']],
+ response:[['Dec 2024','Disputed the claims. Said it told suppliers to suspend DRC and Rwanda sourcing because independent auditors could no longer do the required due diligence.'],['Nov 2025','Called the new allegations "baseless". Said 99% of cobalt in Apple-designed batteries comes from recycled sources.'],['May 2026','SEC filing: every identified 3TG smelter must take part in an independent audit each year.']],
+ prompt:'Is pulling out of a region a fix, or a way to stop having to look?',
+ impact:[{i:'scale',h:'Legal: criminal complaints in two countries and a US consumer suit',items:[['f','France: criminal complaint against Apple subsidiaries dropped in December 2024 for lack of evidence.'],['r','Belgium: related criminal complaint still under investigation.'],['a','Washington, DC: consumer-protection suit seeks to stop allegedly deceptive marketing. It asks for no damages.']]},
+  {i:'users',h:'Reputation: "blood minerals" headlines, contested recycling claims',items:[['f','Repeated international coverage linking iPhones and Macs to conflict minerals since December 2024.'],['a','Recycled-content claims, once a selling point, are now a target of litigation.']]},
+  {i:'truck',h:'Operations: narrower sourcing',items:[['f','Suspending DRC and Rwanda sourcing narrows the pool of eligible smelters and refiners.']]},
+  {i:'chart-line',h:'Market',items:[['ns','No major market reaction was reported in the coverage we reviewed.']]}],
+ harmIntro:'The harm here falls on miners and communities in eastern Congo.',
+ harmed:[['Children and miners at Rubaya','Reuters saw at least a dozen children working at the mine: boys hauling ore out of shafts, girls washing and drying coltan.','r'],['Communities in eastern DRC','Congolese authorities say armed groups use mineral profits to fund a conflict that has killed thousands and displaced hundreds of thousands.','r'],['Legitimate miners','Hand-diggers earn a few dollars a day. When buyers exit a region, legitimate miners can lose income too.','r']],
+ media:'Sustained coverage since December 2024, in waves: the criminal complaints, the 2025 lawsuit, and Apple\'s 2026 SEC filing.',
+ outlets:['Wire · Reuters, AP','International · Al Jazeera, Daily Maverick','Mining · Mining.com, Mining Weekly','Apple press · 9to5Mac, AppleInsider, MacTech','Rights · Business & Human Rights Resource Centre'],
+ prevent:['Trace minerals to the smelter and, where possible, the mine','Word recycled claims carefully: physical recycled content is not the same as an accounting balance','Stay and fund remediation with independent monitors instead of exiting quietly','Give miners a grievance channel','Publish smelter lists and audit gaps'],
+ laws:[['US conflict-minerals disclosure (Dodd-Frank Section 1502)','US-listed companies must report annually on tin, tantalum, tungsten and gold from the DRC region. The rule relies on transparency; it does not ban sourcing.'],['EU Conflict Minerals Regulation','EU importers of these minerals must carry out supply-chain due diligence.'],['Consumer-protection law','Marketing claims such as "conflict-free" or "recycled" can be challenged as deceptive.']],
+ qs:['Did suspending DRC sourcing protect people, or only the brand?','When does a "recycled" claim become misleading?','What would credible remediation at Rubaya look like?'],
+ reading:[['POLINARES case study · Coltan, Congo and conflict','https://unige.ch/TCEs/download_file/view/17/257'],['Daily Maverick · How a DRC coltan mine feeds the tech world and funds M23 rebels','https://www.dailymaverick.co.za/article/2025-08-18-how-drc-coltan-mine-feeds-tech-world-and-funds-m23-rebels/'],['KnowTheChain · ICT benchmark 2025, purchasing practices','https://www.business-humanrights.org/my/from-us/briefings/knowthechain-ict-benchmark-2025-purchasing-practices/']],
+ changed:'Jiangxi Tantal Works, Rights Advocacy Collective and Meridian are fictional. The game condenses about 18 months into one quarter and lets the smelter speak; real smelters were largely silent in coverage.',
+ sources:[['Lawsuit and company response',[['Reuters via Kitco · US group sues Apple over Congo conflict minerals','https://www.kitco.com/news/off-the-wire/2025-11-26/us-group-sues-apple-over-congo-conflict-minerals'],['Al Jazeera · US group sues Apple over DR Congo conflict minerals','https://www.aljazeera.com/economy/2025/11/26/us-group-sues-apple-over-dr-congo-conflict-minerals'],['AppleInsider · Apple faces new lawsuit over conflict minerals','https://appleinsider.com/articles/25/11/26/apple-faces-new-lawsuit-over-alleged-use-of-conflict-minerals'],['Mining.com · Apple calls claims baseless','https://www.mining.com/web/us-group-sues-apple-over-congo-conflict-minerals']]],['Criminal complaints',[['BHRRC · Apple suspends mineral purchases from DRC','https://www.business-humanrights.org/en/latest-news/apple-suspends-mineral-purchases-from-drc-amid-criminal-complaint/'],['TimesLIVE · French case dropped; Belgian probe continues','https://www.timeslive.co.za/news/world/2025-11-27-us-group-sues-apple-over-congo-conflict-minerals/'],['Computerworld · Apple faces criminal charges in Europe','https://www.computerworld.com/article/3626463/blood-in-the-iphones-apple-faces-criminal-charges.html']]],['Filings',[['9to5Mac · Apple conflict-minerals filing (May 2026)','https://9to5mac.com/2026/05/28/apple-says-latest-conflict-minerals-review-found-no-basis-to-link-suppliers-to-armed-groups/']]],['Mines and communities',[['Reuters via Mining.com · Inside the mine that feeds the tech world','https://www.mining.com/web/inside-the-mine-that-feeds-the-tech-world-and-funds-congos-rebels/'],["AP via Yahoo · Congo's coltan miners dig for world's tech",'https://www.yahoo.com/news/congos-coltan-miners-dig-worlds-060408136.html']]]]},
+{title:'Thousands of cars held at US ports over a part from Xinjiang',based:'Based on Volkswagen Group (2024), with 2025–26 electronics enforcement',status:['f','Facts largely settled'],
+ glance:[['Vehicles held','≈13,000'],['Cost of the part','a few dollars'],['Delivery delay','to late Mar 2024'],['Xinjiang exit','Nov 2024']],
+ happened:[['f','In mid-January 2024, a supplier told Volkswagen that a small electronic component came from western China. VW notified US authorities.'],['f','Porsche, Bentley and Audi vehicles were held at US ports while the part was replaced.'],['r','About 13,000 vehicles were affected, according to Handelsblatt.'],['r','The Wall Street Journal identified the part as a LAN transformer from JWD Technology, a company on the UFLPA Entity List.'],['a','Separately, Handelsblatt reported that forced labor may have been used to build a VW and SAIC test track in Turpan, Xinjiang.']],
+ timeline:[['2013','f','SAIC Volkswagen opens its plant in Urumqi, Xinjiang.'],['2023','f',"A VW-commissioned audit finds no evidence of forced labor among the plant's 197 employees. The auditor notes difficulties collecting data."],['Jan 2024','f',"Supplier flags the component's origin. VW tells US authorities."],['Feb 14, 2024','f','Detentions reported. VW says some deliveries may be delayed until the end of March.'],['Feb 14, 2024','a','Report of forced labor in building the Turpan test track.'],['Feb 22, 2024','f','A US House committee letter urges VW to comply with the UFLPA and leave Xinjiang, with a Mar 5 deadline.'],['Mar 6, 2024','r','The part is identified as a JWD Technology LAN transformer.'],['Nov 27, 2024','f','VW and SAIC sell the Urumqi plant and test tracks, citing economic reasons.']],
+ response:[['Feb 2024','Called it "a small electronic component" being replaced. Said it promptly told authorities and held the vehicles in port.'],['Feb 2024','Said it was examining a reorganization of its Xinjiang activities with partner SAIC.'],['Nov 2024','Sold its Xinjiang sites for "economic reasons", saying it saw no signs of forced labor at the plant.']],
+ prompt:'VW self-reported and still had its cars held. Does that reward or punish honesty?',
+ impact:[{i:'truck',h:'Operations: thousands of cars stuck, deliveries delayed',items:[['f','About 1,000 Porsches, several hundred Bentleys and several thousand Audis held while the part was replaced.'],['f','Some customer deliveries delayed until the end of March 2024.']]},
+  {i:'scale',h:'Political and regulatory pressure',items:[['f','House China committee letter with a Mar 5, 2024 deadline, urging VW to comply and exit Xinjiang.'],['r','Trade lawyers warned the case could discourage companies from self-disclosing.']]},
+  {i:'map-pin',h:'Strategy: exit from Xinjiang',items:[['f','Nov 2024: VW and SAIC sell the Urumqi plant and the Turpan test track. The buyer takes on all employees.']]},
+  {i:'chart-line',h:'Market',items:[['f','When VW announced the sale, its shares moved about −0.5%, in line with the German market.']]}],
+ harmIntro:'The harm falls on Uyghur and other minority workers in and from Xinjiang.',
+ harmed:[['Uyghur workers in Xinjiang','Rights groups have documented forced labor in detention camps and state labor-transfer programs. The UN human rights office has said the detentions may constitute crimes against humanity.','r'],['Workers on the Turpan test track','Researchers reported transferred Uyghur laborers under "poverty alleviation" schemes during construction.','a'],['Plant employees','The buyer of the Urumqi plant took on all its employees.','f'],['The specific part','No published evidence links this LAN transformer to particular workers.','ns']],
+ media:'Broken by the Financial Times and covered worldwide for two weeks, with a second wave when VW exited Xinjiang in November 2024.',
+ outlets:['Business · Financial Times, Wall Street Journal, Handelsblatt','Wire · Reuters, AFP, dpa','International · CNN, Euronews, SCMP, RFA','US · Fox Business','Trade law · Foley Hoag, Crowell & Moring'],
+ prevent:['Screen sub-tier electronic parts against the UFLPA Entity List','Require suppliers by contract to disclose where parts come from','Prepare documentation before shipments reach the border','Make sure audits cover every joint-venture site'],
+ laws:[['Uyghur Forced Labor Prevention Act (UFLPA)','Goods made wholly or partly in Xinjiang, or by listed entities, are presumed to be made with forced labor. An exception requires clear and convincing evidence.'],['CBP forced-labor guidance (2026)','A single reference for importers that separates direct-input and potential-input cases.'],['EU Forced Labour Regulation','Will ban products made with forced labor from the EU market from late 2027.']],
+ qs:['Should a few-dollar part be able to stop a $100,000 car?','Was the 2023 audit meaningful given its limits?','Was selling the plant a responsible exit or a retreat to protect the brand?'],
+ reading:[['CSIS · Assessing the UFLPA after three years','https://www.csis.org/analysis/assessing-impact-uyghur-forced-labor-prevention-act-after-three-years'],["ArentFox Schiff · 2026 guide to forced labor laws",'https://www.afslaw.com/sites/default/files/2026-02/ForcedLaborReport_2026.pdf'],['Holland & Knight · CBP issues comprehensive forced labor guidance (2026)','https://www.hklaw.com/en/insights/publications/2026/07/new-compliance-tools-cbp-issues-comprehensive-forced-labor-guidance']],
+ changed:"Meridian's case uses aluminum laptop casings instead of a car part. Ridgeway Casings and Halden Holdings are fictional, and the hidden shared owner is a game twist, not part of the VW case.",
+ sources:[['Detention',[['Foley Hoag via JD Supra · CBP impounds thousands of VW vehicles','https://jdsupra.com/legalnews/cbp-may-have-begun-long-awaited-2915104'],['dpa via Yahoo · 13,000 cars affected','https://www.yahoo.com/news/audi-porsche-cars-stuck-us-122715785.html'],['Fox Business · VW statement on the part','https://www.foxbusiness.com/markets/imported-luxury-cars-audi-held-by-us-over-banned-part-linked-forced-labor-china'],['A&O Shearman · Part identified as JWD Technology LAN transformer','https://aoshearman.com/insights/increased-focus-on-forced-labor-in-the-us-and-eu-enforcement-and-legislation']]],['Political response',[['House China Committee · Letter to Volkswagen','https://chinaselectcommittee.house.gov/media/letters/letter-volkswagen-after-thousands-vehicles-reportedly-blocked-border-forced-labor']]],['Xinjiang sites',[['RFA · VW reviews Xinjiang operations','https://www.rfa.org/english/news/uyghur/vw-uyghur-labor-02142024234503.html'],['Taipei Times · 2023 audit of 197 employees','https://taipeitimes.com/News/biz/archives/2024/02/16/2003813604'],['Reuters via BusinessDay · VW to sell Xinjiang plant','https://www.businessday.co.za/bd/companies/industrials/2024-11-27-vw-to-finally-sell-xinjiang-plant-after-years-of-pressure/'],['CNN · VW sells Xinjiang plant','https://amp.cnn.com/cnn/2024/11/27/business/volkswagen-china-xinjiang-plant-sold-intl']]],['2026 enforcement',[['Covington · DHS expands the UFLPA Entity List','https://www.cov.com/en/news-and-insights/insights/2026/08/dhs-expands-uflpa-entity-list-amid-intensifying-enforcement-landscape']]]]},
+{title:'A helium shock and a labor report on the eve of launch',based:"Based on the Qatar helium disruption (2026) and China Labor Watch's report on Foxconn Zhengzhou (2025)",status:['a','Facts and allegations mixed'],
+ glance:[['World helium supply offline','≈1/3'],['Helium price rise','40–100%'],['Weekly hours alleged','60–75'],['Peak workforce','150–200k']],
+ happened:[['f','In March 2026, conflict halted helium output in Qatar, removing about a third of world supply. Prices rose 40% to 100%.'],['f','Chip fabs keep about a week of helium on site, and there is no viable substitute for cooling wafers.'],['a','A September 2025 China Labor Watch report alleges that most workers at Foxconn Zhengzhou worked 60 to 75 hours a week while making the iPhone 17.'],['a','The report says over half of the roughly 200,000 peak workers were temporary dispatch workers, above China\'s 10% legal cap, and that some lost weeks of overtime pay if they quit before a cutoff date.'],['a','It also documents hiring notices that excluded Uyghur, Tibetan, Hui and Yi applicants, and pregnant women.']],
+ timeline:[['2019','f','China Labor Watch documents labor issues at Foxconn Zhengzhou. Apple pledges investigation and corrective action.'],['Mar–Sep 2025','f','China Labor Watch investigation period.'],['Sep 25, 2025','f','Report published. Apple and Foxconn respond.'],['Mar 2026','f','Qatar helium output halted. Prices surge and fabs begin rationing.'],['Mar 17, 2026','f','Fitch warns of rising risk for Asia\'s chip supply chain.'],['2026','r','Some analysts expect Qatar may need years to restore capacity.']],
+ response:[['Sep 2025','Apple said it is "firmly committed to the highest standards" and that its teams on site began an immediate investigation.'],['Sep 2025','Foxconn affirmed its commitment to employee health and safety and openness to dialogue.'],['Mar 2026','Chipmakers drew down stockpiles and rationed helium. Industrial gas suppliers warned of a short-term shortage.']],
+ prompt:'Does "we launched an investigation" answer a report saying the same problems have persisted since 2019?',
+ impact:[{i:'users',h:'Reputation: launch coverage tied to labor abuses',items:[['f','The report landed days after the iPhone 17 went on sale and was covered worldwide.']]},
+  {i:'cpu',h:'Supply: helium shortage and rationing',items:[['f','Prices up 40% to 100%. Fabs in Taiwan and South Korea rationed helium.'],['r','Device makers sought backup chip capacity at premium prices.']]},
+  {i:'scale',h:'Regulatory',items:[['ns','No regulatory action resulting from the labor report was reported in the coverage we reviewed.']]}],
+ harmIntro:'The harm falls on assembly workers during the launch rush, and on job seekers who were turned away.',
+ harmed:[['Dispatch workers','Long weeks of overtime, and some lost weeks of overtime pay by resigning before a cutoff date.','a'],['Excluded job seekers','Uyghur, Tibetan, Hui and Yi applicants, and pregnant women, were turned away according to hiring notices.','a'],['Fab workers and downstream','Helium rationing idled or slowed production lines.','r'],['The testimony in this game','The worker testimony in Q4 is a fictional composite based on documented patterns, not a real person\'s words.','ns']],
+ media:'The labor report spread within days through business, Apple-focused and rights outlets. The helium shock ran for months across financial and tech press.',
+ outlets:['Business · Bloomberg, Business Standard, SupplyChainBrain','Apple press · 9to5Mac, iClarified','Rights · Business & Human Rights Resource Centre','Helium · Fortune, AP, Tom\'s Hardware, Fitch, SCMP'],
+ prevent:['Pre-qualify and audit backup suppliers before a crisis','Keep buffer stock and second sources for critical gases','Cap dispatch labor and monitor hours during launch peaks','Give workers a safe way to raise concerns','Answer a right of reply with facts and a fix'],
+ laws:[['China\'s labor dispatch rules','Temporary dispatch workers may make up no more than 10% of a workforce, according to the report.'],['Supplier codes of conduct','Brands set their own working-hour and recruitment-fee limits. Enforcement depends on audits.'],['Right of reply','Not a law, but a core journalism standard: people named in a story get a chance to respond before publication.']],
+ qs:['Who should absorb the cost of a launch rush: the brand, the supplier or the workers?','Is an emergency supplier ever safe without an audit?','What makes a response to a journalist credible?'],
+ reading:[['China Labor Watch · Investigative report on Foxconn Zhengzhou (2025)','https://chinalaborwatch.org/wp-content/uploads/2025/09/Foxconn-Report-2025-24-Sept-v2.pdf'],["Tom's Hardware · The global helium shortage is a direct threat to chipmaking",'https://www.tomshardware.com/tech-industry/semiconductors/the-global-helium-shortage-is-a-direct-threat-to-chipmaking'],['KnowTheChain · ICT benchmark 2025, purchasing practices','https://www.business-humanrights.org/my/from-us/briefings/knowthechain-ict-benchmark-2025-purchasing-practices/']],
+ changed:'Kestrel Semi and its labor agency are fictional. The game combines two separate real events, a helium shock and a labor report, into one launch-week crisis.',
+ sources:[['Labor report',[['SupplyChainBrain via Bloomberg · Foxconn workers faced tough conditions','https://www.supplychainbrain.com/general-scm/business-strategy-alignment/article/15880807/report-foxconn-workers-faced-tough-conditions-during-iphone-17-push'],['Business Standard · Wage withholding and forced night shifts','https://www.business-standard.com/world-news/foxconn-workers-faced-tough-conditions-making-iphone-17-says-labour-group-125092600120_1.html'],['iClarified · Discriminatory hiring and Apple on site','https://www.iclarified.com/98617/apple-supplier-foxconn-accused-of-forced-labor-at-iphone-17-factory-report'],['9to5Mac · Report accuses Apple of ignoring labor issues','https://9to5mac.com/2025/09/26/report-accuses-apple-of-ignoring-labor-issues-at-key-chinese-supplier/'],['China Labor Watch · Full report (PDF)','https://chinalaborwatch.org/wp-content/uploads/2025/09/Foxconn-Report-2025-24-Sept-v2.pdf']]],['Helium',[["Tom's Hardware · Qatar shutdown removes a third of supply",'https://www.tomshardware.com/tech-industry/semiconductors/the-global-helium-shortage-is-a-direct-threat-to-chipmaking'],['Fortune via AP · Helium shortage and chip supply chains','https://fortune.com/2026/03/21/iran-war-helium-shortage-qatar-chip-supply-chains-ai-boom/'],['Yahoo Finance · Fabs keep about a week of helium','https://finance.yahoo.com/sectors/technology/articles/iran-war-triggers-helium-shock-220000264.html'],['bne IntelliNews · Fitch warning','https://www.intellinews.com/helium-shortage-threatens-semiconductor-industry-431941/']]]]}
+];
+const TAG={f:['Fact','t-f'],a:['Alleged','t-a'],ad:['Admitted','t-ad'],dn:['Denied','t-dn'],r:['Reported','t-r'],ns:['Not shown','t-dn']};
+const tg=s=>`<span class="tag ${TAG[s][1]}">${TAG[s][0]}</span>`;
+
+/* ---------- state ---------- */
+let G=null;
+const START={c:520,l:85,g:25,w:55,r:78};
+function newGame(role){G={role,q:0,step:'news',time:ROUND,paused:false,locked:false,ov:false,kpi:{...START},trust:{sco:50,gc:50,board:50,vendor:50,supplier:50,journalist:50},vis:[0,100,60,25,10],ev:[],evIdx:[0,0,0,0],flags:{},delayed:[],log:[],story:0,queries:0,action:null,advice:false,lean:null,sel:null,msgs:[],timers:[],mid:false,drops:0,surprise:false,unlocked:[0,0,0,0],over:false,linkFound:false,pend:[],res:null};}
+
+/* ---------- views ---------- */
+let view='intro',prevView='intro';
+function show(v){prevView=view;view=v;document.body.classList.toggle('ingame',v==='game');$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('#ovBtn').hidden=v!=='game';$('#timer').hidden=!(v==='game'&&G&&!G.over);
+ if(G)G.paused=(v!=='game')||G.paused&&$('#overlay').classList.contains('on');
+ if(v==='research')renderResearch();window.scrollTo({top:0});}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='role')renderRoles();show(g.dataset.go);}});
+
+/* ---------- theme ---------- */
+const rootEl=document.documentElement;
+function setTheme(t){rootEl.dataset.theme=t;store.set('mer-theme',t);const b=$('#themeBtn');b.innerHTML=t==='dark'?'<i class="ti ti-sun" aria-hidden="true"></i>':'<i class="ti ti-moon" aria-hidden="true"></i>';b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');}
+setTheme(store.get('mer-theme')||rootEl.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#themeBtn').onclick=()=>setTheme(rootEl.dataset.theme==='dark'?'light':'dark');
+
+/* ---------- intro tables ---------- */
+$('#roleTable').innerHTML=ORDER.map(r=>`<tr><td style="width:44px">${face(r,32)}</td><td><b>${ROLES[r].title.split(',')[0].split('(')[0]}</b><br><span class="mut">${ROLES[r].job}</span></td></tr>`).join('');
+function renderRoles(){const rv=$('#roleReveal');if(rv)rv.innerHTML='';$('#roleCards').innerHTML=ORDER.map(r=>{const R=ROLES[r];return `<button class="rc" data-role="${r}"><div class="who">${face(r,52)}<div><b>${R.name}</b><br><span class="sm mut">${R.title}</span></div></div><div class="sm">${R.job}.</div>${r==='vendor'?'<div class="sm mut">Nyota is fictional, modeled on real supply-chain risk-intelligence platforms such as Sayari.</div>':''}</button>`}).join('');}
+$('#roleCards').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(!b)return;const r=b.dataset.role,R=ROLES[r];$$('.rc').forEach(x=>x.classList.toggle('sel',x===b));
+ $('#roleReveal').innerHTML=`<div class="reveal">${face(r,72)}<div><b>You're ${R.name}, ${R.title}.</b><div class="gl2"><b>Your private goal</b> (only you see this): ${R.goal}</div><div class="row"><button class="pri" id="roleGo">Start the year <i class="ti ti-arrow-right" aria-hidden="true"></i></button><span class="hint">Or pick another card above.</span></div></div></div>`;
+ $('#roleGo').onclick=()=>{$('#roleReveal').innerHTML='';newGame(r);show('game');startQuarter(0);};$('#roleReveal').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});$('#roleGo').focus({preventScroll:true});});
+
+/* ---------- helpers ---------- */
+const fmtK={c:v=>'$'+Math.round(v)+'M',l:v=>Math.round(v)+'%',g:v=>v<=33?'Low':v<=66?'Medium':'High',w:v=>Math.round(v),r:v=>Math.round(v)};
+const KN={c:'Cash',l:'Launch',g:'Legal',w:'Workers',r:'Reputation'};
+const good={c:1,l:1,g:-1,w:1,r:1};
+function clampK(){const k=G.kpi;['l','g','w','r'].forEach(x=>k[x]=Math.max(0,Math.min(100,k[x])));}
+function chips(k){const e=Object.entries(k||{}).filter(([,v])=>v);if(!e.length)return '<span class="chip">No change</span>';return e.map(([x,v])=>{const up=v*good[x]>0;return `<span class="chip ${up?'up':'dn'}">${KN[x]} ${v>0?'+':'−'}${x==='c'?'$'+Math.abs(v)+'M':Math.abs(v)}</span>`}).join('');}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),3200);}
+function addK(k,mult=1,cause){const d={};Object.entries(k||{}).forEach(([x,v])=>{const a=Math.round(v*mult);if(a){G.kpi[x]+=a;d[x]=a;}});clampK();if(cause&&Object.keys(d).length)G.pend.push([cause,d]);return d;}
+
+/* ---------- KPI strip ---------- */
+const RAG={c:v=>v>=450?'ok':v>=400?'mid':'bad',l:v=>v>=75?'ok':v>=60?'mid':'bad',g:v=>v<=33?'ok':v<=66?'mid':'bad',w:v=>v>=60?'ok':v>=45?'mid':'bad',r:v=>v>=70?'ok':v>=55?'mid':'bad'};
+const RC={ok:'var(--ok)',mid:'var(--warn)',bad:'var(--alert)'};
+const fmtD=(x,d)=>(d>0?'+':'−')+(x==='c'?'$'+Math.abs(d)+'M':Math.abs(d));
+function renderKPIs(delta){const k=G.kpi;const RR=ROLES[G.role];$('#me').innerHTML=`${face(G.role,38)}<div><b>You · ${RR.name}</b><div class="hint">${G.role==='supplier'?SUPQ[G.q].split(' (')[0]:rt(G.role)}<br>Goal: ${SG[G.role]}</div></div>`;
+ $('#kpis').innerHTML=['c','l','g','w','r'].map(x=>{const st=RAG[x](k[x]),col=RC[st];let extra='';
+  if(x==='w'){const n=Math.round(k.w/10);extra=`<div class="ppl" aria-hidden="true" style="--pc:${col}">${Array.from({length:10},(_,i)=>`<i class="ti ti-user${i<n?' f':''}"></i>`).join('')}</div>`;}
+  else extra=`<div class="bar"><b style="width:${x==='c'?Math.min(100,k.c/6.5):k[x]}%;background:${col}"></b></div>`;
+  const d=delta&&delta[x],gd=d&&d*good[x]>0;
+  return `<div class="kpi st-${st}${d?(gd?' fl-up':' fl-dn'):''}" data-k="${x}"><div class="l">${KN[x]}${x==='l'?' readiness':x==='g'?' exposure':x==='w'?' impact':''}</div><div class="v" style="color:${col}">${fmtK[x](k[x])}</div>${extra}${d?`<span class="d show ${gd?'up':'dn'}"><i class="ti ti-arrow-${d>0?'up':'down'}" aria-hidden="true"></i>${fmtD(x,d)}</span>`:''}</div>`}).join('');
+ if(delta&&!reduce)Object.entries(delta).forEach(([x,d])=>{if(x==='g'||!d)return;const el=$(`.kpi[data-k="${x}"] .v`);if(!el)return;const a=k[x]-d,b=k[x],t0=performance.now();const step=t=>{const f=Math.min((t-t0)/900,1),e=1-Math.pow(1-f,3);el.textContent=fmtK[x](a+(b-a)*e);if(f<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}
+
+/* ---------- steps ---------- */
+const STEPS=[['news','News','0:45'],['route','Route','0:30'],['talk','Talk','2:00'],['lock','Lock in','1:00'],['results','Results','0:45']];
+function renderSteps(){const i=STEPS.findIndex(s=>s[0]===G.step);$('#steps').innerHTML=STEPS.map(([id,l],j)=>`<button role="tab" data-step="${id}" class="${id===G.step?'on':j<i?'done':''}" ${id==='results'&&!G.locked?'disabled':''}>${j<i?'<i class="ti ti-check" aria-hidden="true"></i> ':''}${l}</button>`).join('');}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b&&!b.disabled)goStep(b.dataset.step);});
+function goStep(s){if(G.q===3&&!G.mid&&s==='lock'&&!G.locked)midRound();G.step=s;renderSteps();$$('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===s));if(s==='talk')startTalk();if(s==='route')renderRoute();if(!G.ov)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if(n)goStep(n.dataset.next);});
+
+/* ---------- quarter flow ---------- */
+function startQuarter(q){G.q=q;G.step='news';G.time=ROUND;G.locked=false;G.action=null;G.advice=false;G.lean=null;G.sel=null;G.msgs=[];G.mid=false;G.pend=[];G.res=null;G.timers.forEach(clearTimeout);G.timers=[];G.perm=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.perm[i],G.perm[j]]=[G.perm[j],G.perm[i]];}
+ $('#hdrSub').textContent=`· Q${q+1} of 4 · ${QN[q]}`;$('#tval').textContent='5:00';$('#timer').classList.remove('low');
+ renderKPIs();renderNews();renderRoute();renderTalkShell();renderTeam();renderBoard();renderLock();$('#p-results').innerHTML='';$('#p-results').classList.remove('ready');goStep('news');
+ if(G.ov)startTalk();
+ spinIn(q);}
+function spinIn(q){const o=$('#overlay');G.paused=true;o.innerHTML=`<div class="spin"><div class="mast">The Global Ledger</div><div class="rule"></div><div class="dl"><span>QUARTER ${q+1} EDITION</span><span>${NEWS[q].sec}</span><span>FICTIONAL NEWSPAPER</span></div><p class="hl" style="font-size:24px">${NEWS[q].hl}</p><p style="font-family:'Inter',sans-serif;font-size:13px;margin:14px 0 0;color:#3A362E">Quarter ${q+1}: ${QN[q]} · the clock starts when you continue</p><button class="pri" id="spinGo" style="margin-top:12px;background:#0F6E56;border-color:#0F6E56;color:#fff">Read the news</button></div>`;o.classList.add('on');
+ const close=()=>{o.classList.remove('on');o.innerHTML='';G.paused=false;};$('#spinGo').onclick=close;$('#spinGo').focus();}
+
+/* ---------- timer ---------- */
+setInterval(()=>{if(!G||G.over||view!=='game'||G.paused||G.locked||$('#overlay').classList.contains('on'))return;G.time--;
+ if(G.q===3&&!G.mid&&G.time<=ROUND-150)midRound();
+ if(G.time<=0){G.time=0;lockIn(true);}
+ const t=$('#timer');$('#tval').textContent=Math.floor(G.time/60)+':'+String(G.time%60).padStart(2,'0');t.classList.toggle('low',G.time<=45);},1000);
+
+/* ---------- illustrations for the paper ---------- */
+function ill(type,id){const ht=`<defs><pattern id="ht${id}" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#000" opacity=".13"/></pattern></defs>`;let s='';
+ if(type==='servers'){s=`<rect width="300" height="150" fill="#D9D2C2"/><path d="M0 120h300v30H0z" fill="#B8AE98"/>${[20,85,150,215].map(x=>`<rect x="${x}" y="18" width="56" height="104" fill="#5E574A"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${x+5}" y="${24+i*12}" width="46" height="8" fill="#7A7262"/><circle cx="${x+44}" cy="${28+i*12}" r="1.6" fill="#EDE6D6"/>`).join('')}`).join('')}<path d="M10 140h280" stroke="#8C816A"/>`;}
+ else if(type==='mine'){s=`<rect width="300" height="150" fill="#DDD6C6"/><path d="M0 70 60 40l60 20 70-35 110 40v85H0z" fill="#A59A82"/><path d="M0 95 70 72l70 18 60-22 100 30v52H0z" fill="#8C816A"/><path d="M0 120 90 102l80 14 130-12v46H0z" fill="#6E6452"/>${[[60,96],[110,104],[180,92],[230,100],[150,120],[85,125]].map(([x,y])=>`<g fill="#2F2A22"><circle cx="${x}" cy="${y-9}" r="3"/><rect x="${x-3}" y="${y-6}" width="6" height="9"/></g>`).join('')}<ellipse cx="130" cy="112" rx="18" ry="5" fill="#4A4336"/><ellipse cx="210" cy="96" rx="14" ry="4" fill="#4A4336"/>`;}
+ else if(type==='port'){s=`<rect width="300" height="150" fill="#DED7C8"/><rect y="105" width="300" height="45" fill="#B8AE98"/><g stroke="#3A352B" stroke-width="3" fill="none"><path d="M220 105V30h8v75M196 40h60M228 40l26 18M260 105V45h6v60M246 52h36"/></g><path d="M20 92h170l-14 18H32z" fill="#3A352B"/>${[0,1,2,3,4,5].map(i=>`<rect x="${36+i*22}" y="74" width="20" height="18" fill="${['#7A7262','#5E574A','#968C78'][i%3]}" stroke="#DED7C8"/><rect x="${46+i*20}" y="58" width="18" height="16" fill="${['#968C78','#7A7262','#5E574A'][i%3]}" stroke="#DED7C8"/>`).join('')}<rect x="160" y="62" width="18" height="30" fill="#EDE6D6" stroke="#3A352B"/><path d="M30 125h60M150 135h70" stroke="#968C78" stroke-width="2"/>`;}
+ else {s=`<rect width="300" height="150" fill="#E2DCCE"/><rect y="118" width="300" height="32" fill="#C9C0AC"/><circle cx="110" cy="74" r="46" fill="#8C816A"/>${[-30,-15,0,15,30].map(o=>`<path d="M${110+o} 30v88M64 ${74+o}h92" stroke="#B8AE98" stroke-width="1"/>`).join('')}<circle cx="110" cy="74" r="46" fill="none" stroke="#5E574A" stroke-width="2"/><g><rect x="198" y="52" width="40" height="66" rx="16" fill="#F4EFE3" stroke="#5E574A"/><circle cx="218" cy="44" r="13" fill="#F4EFE3" stroke="#5E574A"/><rect x="209" y="39" width="18" height="8" rx="3" fill="#5E574A"/></g>`;}
+ return `<svg viewBox="0 0 300 150" width="100%" role="img" aria-label="Newspaper illustration">${ht}${s}<rect width="300" height="150" fill="url(#ht${id})"/></svg>`;}
+
+/* ---------- NEWS ---------- */
+function renderNews(){const n=NEWS[G.q];const m=n.doc.match(/^<h4>([\s\S]*?)<\/h4>([\s\S]*)$/);
+ if(G.ov){$('#p-news').innerHTML=`<details class="ovp" id="ovp"><summary><span class="om">The Global Ledger</span><span class="oh">${n.hl}</span><span class="ot"><span class="c">Read <i class="ti ti-chevron-down" aria-hidden="true"></i></span><span class="o">Close <i class="ti ti-chevron-up" aria-hidden="true"></i></span></span></summary><div class="ob"><p class="dk">${n.dk}</p><div class="oi">${ill(n.ill,G.q)}<div class="cap">${n.cap}</div></div><p class="body">${n.c1}</p><p class="body">${n.c2}</p><details class="doc"><summary>${m?m[1]:'Document'}</summary><div style="margin-top:8px">${m?m[2]:n.doc}</div></details><div id="midNews"></div></div></details>`;if(G.mid)renderMidNews();return;}const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint">News · about 45 sec</span><button class="pri nextb" data-next="route">Next: check the route <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
+ $('#p-news').innerHTML=`<article class="paper cp"><div class="mast">The Global Ledger</div><div class="rule"></div><div class="dl"><span>VOL. III · QUARTER ${G.q+1} EDITION</span><span>${n.sec}</span><span>FICTIONAL NEWSPAPER</span></div><p class="hl">${n.hl}</p><p class="dk">${n.dk}</p><div class="lead2"><div><p>${n.c1}</p><details class="more"><summary>Read full story</summary><p>${n.c2}</p></details></div><div>${ill(n.ill,G.q)}<div class="cap">${n.cap}</div></div></div></article>
+ <details class="doc"><summary>${m?m[1]:'Document'}</summary><div style="margin-top:8px">${m?m[2]:n.doc}</div></details><div id="midNews"></div>${nb}`;
+ if(G.mid)renderMidNews();}
+function caseHTML(){return `<div class="case" id="caseFile"><div class="row" style="justify-content:space-between"><span style="font-size:11px;letter-spacing:1px">LEDGER INVESTIGATIONS · CASE FILE</span><span style="font-size:11px;border:1px solid #A32D2D;color:#A32D2D;padding:1px 6px;border-radius:2px">Not yet published</span></div>
+ <div style="font-family:'Source Serif 4',serif;font-size:20px;font-weight:600;margin:6px 0">The supplier behind Meridian's emergency chips</div>
+ <div style="font-size:14px">Shipping records <span class="rd"><span class="vh">[redacted]</span><span aria-hidden="true">xxxxxxxxxxxx</span></span> link Kestrel Semi to a labor agency charging recruitment fees of about four months' wages. Workers say passports were held "for safekeeping".</div>
+ <div class="tm" id="testimony"><div class="row" style="justify-content:space-between"><span style="font-size:12px;color:#854F0B"><i class="ti ti-quote" aria-hidden="true"></i> Worker testimony</span><span style="font-size:12px;color:#854F0B">Fictional composite · content note: describes coercion</span></div>
+ <div id="tmBody" style="font-family:'Source Serif 4',serif;font-style:italic;font-size:15.5px;margin-top:6px">"They kept our passports in the office. I paid the agency four months of wages to get this job. During the rush we worked until the order was finished, even past midnight. If you complained, your name went on a list."</div>
+ <div style="font-size:12px;color:#5F5E5A;margin-top:6px">Based on documented patterns, not a real person's words. <button id="skipTm" style="min-height:30px;padding:2px 8px;font-size:12px;background:#fff;color:#2C2C2A;border-color:#B4B2A9">Skip testimony</button></div></div></div>`;}
+function renderMidNews(){const m=$('#midNews');if(!m)return;m.innerHTML=`<div class="hint" style="max-width:860px;margin:14px auto 0;color:var(--warn)"><i class="ti ti-bolt" aria-hidden="true"></i> Arrived mid-round</div>${caseHTML()}`;const s=$('#skipTm');if(s)s.onclick=()=>{$('#tmBody').textContent='Testimony skipped.';};}
+function midRound(){G.mid=true;renderMidNews();const op=$('#ovp');if(G.ov&&op)op.open=true;toast('New: a case file from the Global Ledger arrived. See News.');deliverMid();}
+
+/* ---------- MAP ---------- */
+const MW=900,MH=380;
+const WORLD=(()=>{try{return window.Datamap&&Datamap.prototype.worldTopo}catch(e){return null}})();
+let FEATS=null;try{if(WORLD&&window.topojson&&window.d3)FEATS=topojson.feature(WORLD,WORLD.objects.world).features.filter(f=>f.id!=='ATA');}catch(e){FEATS=null;}
+const Lw=p=>((p[0]-150+540)%360)-180;
+function projFor(pts,pad=70){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(p=>{const l=Lw(p);x0=Math.min(x0,l);x1=Math.max(x1,l);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});
+ const k=Math.min((MW-2*pad)/Math.max(x1-x0,1),(MH-2*pad)/Math.max(y1-y0,1));const tx=MW/2-k*(x0+x1)/2,ty=MH/2+k*(y0+y1)/2;const f=p=>[tx+Lw(p)*k,ty-p[1]*k];f.k=k;f.tx=tx;f.ty=ty;return f;}
+function smooth(ps){let d='M'+ps[0][0].toFixed(1)+','+ps[0][1].toFixed(1);for(let i=0;i<ps.length-1;i++){const p0=ps[i-1]||ps[i],p1=ps[i],p2=ps[i+1],p3=ps[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=`C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;}return d;}
+const shipG=`<g class="shipg"><path d="M-23 3h-9" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-17 0h34l-5 8h-25z" fill="#0C447C" stroke="#fff" stroke-width="1.3"/><path d="M-15 5.2h30.5l-3 2.8h-25z" fill="#E24B4A"/><g stroke="#fff" stroke-width=".7"><rect x="-13" y="-6" width="6" height="6" fill="#D85A30"/><rect x="-7" y="-6" width="6" height="6" fill="#EF9F27"/><rect x="-1" y="-6" width="6" height="6" fill="#1D9E75"/></g><rect x="7" y="-11" width="6" height="11" fill="#F1EFE8" stroke="#0C447C"/></g>`;
+const SHIPS=new Set();
+function drawMap(el,q,o={}){const M=MAPS[q];const all=[...M.segs.flatMap(s=>s.c),...M.nodes.map(n=>n.c)];const P=projFor(all);
+ let land='';if(FEATS&&window.d3){try{const pj=d3.geoEquirectangular().rotate([-150,0]).scale(P.k*180/Math.PI).translate([P.tx,P.ty]);const gp=d3.geoPath(pj);land=FEATS.map(f=>{const d=gp(f);return d?`<path class="land" d="${d}"/>`:''}).join('');}catch(e){land='';}}
+ if(!land){land=`<g stroke="var(--edge)" stroke-width=".6" opacity=".6">${Array.from({length:9},(_,i)=>`<path d="M0 ${i*45}H${MW}"/>`).join('')}${Array.from({length:11},(_,i)=>`<path d="M${i*90} 0V${MH}"/>`).join('')}</g>`;}
+ let routes='',seaD='',seaEnd=null;M.segs.forEach(s=>{const d=smooth(s.c.map(P));routes+=`<path class="rcase" d="${d}"/>`;routes+=s.d?`<path class="rt faint" d="${d}"/><path class="rt dash" d="${d}"/>`:`<path class="rt" d="${d}"/>`;if(s.sea){seaD=d;const e=P(s.c[s.c.length-1]);seaEnd={x:e[0],y:e[1]};}});
+ let nodes='',fog='',labels='';const vis=G?G.vis:[0,100,100,100,100];
+ M.nodes.forEach((n,i)=>{const [x,y]=P(n.c);const cl=n.bad?'bad':'';
+  nodes+=`<g class="node ${cl}" data-node="${i}" tabindex="0" role="button" aria-label="${n.name}">`+(n.x?`<path d="M${x-7},${y-7}L${x+7},${y+7}M${x+7},${y-7}L${x-7},${y+7}" stroke="var(--alert)" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="12" fill="transparent" stroke="none"/>`:`<circle cx="${x}" cy="${y}" r="${n.bad?7:5.5}" fill="${n.bad?'var(--alert)':'var(--route)'}"/>`)+`</g>`;
+  const w=n.l.length*7+16,h=22,lx=x+n.dx,ly=y+n.dy;const rx=n.a==='end'?lx-w:n.a==='middle'?lx-w/2:lx;
+  labels+=`<g class="${cl} node" data-node="${i}"><rect class="pill" x="${rx.toFixed(1)}" y="${(ly-h/2).toFixed(1)}" width="${w}" height="${h}" rx="5"/><text class="plt" x="${(rx+w/2).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${n.l}</text></g>`;
+  if(!o.nofog&&vis[n.tier]<50){fog+=`<g class="fog" data-tier="${n.tier}" data-node="${i}"><ellipse class="fogc" cx="${x}" cy="${y}" rx="44" ry="26" opacity=".93"/><ellipse class="fogc" cx="${x-26}" cy="${y+6}" rx="28" ry="18" opacity=".9"/><ellipse class="fogc" cx="${x+28}" cy="${y-4}" rx="30" ry="20" opacity=".9"/><ellipse class="fogc" cx="${(rx+w/2).toFixed(1)}" cy="${ly.toFixed(1)}" rx="${(w/2+14).toFixed(1)}" ry="17" opacity=".96"/><text x="${x}" y="${y+5}" text-anchor="middle">?</text></g>`;}});
+ let extra='';const end=seaD?null:null;
+ el.innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Route map for quarter ${q+1}"><rect class="sea" width="${MW}" height="${MH}"/>${land}${routes}<path id="sp${o.id||'m'}" d="${seaD}" fill="none" stroke="none"/>${nodes}<g class="queue"></g><g class="shipwrap">${shipG}</g>${labels}<g class="stamp"></g>${fog}</svg>`;
+ const svg=el.querySelector('svg'),path=svg.querySelector('#sp'+(o.id||'m')),ship=svg.querySelector('.shipwrap');
+ if(seaD){const last=seaEnd;
+  if(M.end==='anchor'){svg.querySelector('.stamp').innerHTML=`<g transform="translate(${(last.x-70).toFixed(0)},${(last.y-58).toFixed(0)}) rotate(-8)"><rect width="74" height="28" rx="4" fill="none" stroke="var(--alert)" stroke-width="3"/><text x="37" y="19" text-anchor="middle" style="fill:var(--alert);font:700 15px var(--ui);letter-spacing:2px">HELD</text></g>`;}
+  if(M.end==='blocked'){svg.querySelector('.queue').innerHTML=[[-30,-16],[-52,-2],[-36,14]].map(([dx,dy])=>`<g transform="translate(${(last.x+dx).toFixed(0)},${(last.y+dy).toFixed(0)}) scale(.8)" opacity=".85">${shipG}</g>`).join('');}
+  SHIPS.add({path,ship,len:0,stamp:svg.querySelector('.stamp'),end:M.end,t0:null,dur:o.dur||(M.end==='blocked'?4000:9000),speed:o.speed||(G?G.speed||1:1)});}
+ else ship.style.display='none';
+ return svg;}
+function loop(ts){SHIPS.forEach(s=>{if(!s.path.isConnected){SHIPS.delete(s);return;}if(!s.len){try{s.len=s.path.getTotalLength();}catch(e){s.len=0;}if(!s.len)return;}if(s.path.closest('.panel')&&!s.path.closest('.panel').offsetParent)return;if(s.t0==null)s.t0=ts;const dur=s.dur/s.speed;let f;
+ if(reduce)f=s.end?1:.6;else{const e=ts-s.t0;f=s.end?Math.min(e/dur,1):Math.min((e%(dur+1400))/dur,1);}
+ let p;try{p=s.path.getPointAtLength(f*s.len);}catch(e){return;}s.ship.setAttribute('transform',`translate(${p.x.toFixed(1)},${(p.y-6).toFixed(1)})`);if(s.end==='anchor'&&f>=1)s.stamp.style.opacity=1;});requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+/* ---------- ROUTE ---------- */
+function renderRoute(){const M=MAPS[G.q];const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:8px"><span class="hint">Route · about 30 sec</span><button class="pri nextb" data-next="talk">Next: talk to the team <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
+ $('#p-route').innerHTML=`<div class="ph"><h2>Route</h2><span class="hint">Tap any stop to open its file. Fog hides tiers Meridian hasn't verified.</span></div><div class="mapwrap"><div class="mapbox big" id="mapM"></div><div class="pop" id="dossier" hidden></div></div>
+ <div class="vstrip"><span class="hint">Visibility</span><span class="vrow" id="visBars"></span><button id="qBtn" ${G.action?'disabled':''}><i class="ti ti-radar" aria-hidden="true"></i> Run a Nyota query <span class="hint">(uses your action)</span></button></div><p class="hint" style="margin:6px 0 0">${M.cap}</p>${nb}`;
+ drawMap($('#mapM'),G.q);renderVis();$('#qBtn').onclick=()=>doAction('query');}
+function renderVis(){const v=$('#visBars');if(!v)return;v.innerHTML=[1,2,3,4].map(t=>`<span class="vi" title="Tier ${t}: ${['','assembly','parts and partners','materials','raw inputs'][t]}"><span>Tier ${t}</span><span class="vb"><b style="width:${G.vis[t]}%"></b></span><span class="vn">${G.vis[t]}%</span></span>`).join('');}
+document.addEventListener('click',e=>{if(e.target.closest('.pop .x')){const p=e.target.closest('.pop');p.hidden=true;}});
+document.addEventListener('click',e=>{const n=e.target.closest('#mapM [data-node]');if(!n)return;showDossier(+n.dataset.node);});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const n=e.target.closest&&e.target.closest('#mapM [data-node]');if(n)showDossier(+n.dataset.node);}});
+function showDossier(i){const M=MAPS[G.q],n=M.nodes[i];const v=G.vis[n.tier];const d=$('#dossier');if(!d)return;d.hidden=false;
+ const P=projFor([...M.segs.flatMap(s=>s.c),...M.nodes.map(m=>m.c)]);const me=P(n.c);
+ const pts=[...M.segs.flatMap(s=>{const c=s.c.map(P);return c.flatMap((p,j)=>j?[[(p[0]+c[j-1][0])/2,(p[1]+c[j-1][1])/2],p]:[p]);}),...M.nodes.map(m=>P(m.c))];
+ const sc=(L,T)=>{const x0=L?0:MW-350,y0=T?0:MH-200;const inn=p=>p[0]>=x0&&p[0]<=x0+350&&p[1]>=y0&&p[1]<=y0+200;return pts.filter(inn).length+(inn(me)?50:0);};
+ const best=[[1,1],[0,1],[1,0],[0,0]].map(([L,T])=>[L,T,sc(L,T)]).sort((a,b)=>a[2]-b[2])[0];const L=best[0],T=best[1];
+ Object.assign(d.style,{left:L?'10px':'auto',right:L?'auto':'10px',top:T?'10px':'auto',bottom:T?'auto':'10px'});const x='<button class="x" aria-label="Close">×</button>';
+ if(v<50){d.innerHTML=`${x}<b>${n.l.replace(' ?','')}</b><p class="sm mut" style="margin:6px 0 0">Hidden in fog. Tier ${n.tier} visibility is ${v}%. Run a Nyota query to see who is here.</p>`;return;}
+ const ev=G.ev.filter(e=>e.q===G.q);d.innerHTML=`${x}<b>${n.name}</b><div class="sm mut">${n.place}</div><div class="fl" style="margin-top:8px;grid-template-columns:70px minmax(0,1fr)"><span>Role</span><span>${n.role}</span><span>Owner</span><span>${v>=75?n.owner:'Not yet traced (needs 75%)'}</span><span>Verified</span><span>${v>=75?'Yes':'Partly'}</span></div>${n.bad?'<p class="sm" style="color:var(--alert);margin:8px 0 0"><i class="ti ti-alert-triangle"></i> Problem point</p>':''}${ev.length?`<p class="sm" style="margin:8px 0 0">${ev.length} evidence card${ev.length>1?'s':''} on your board.</p>`:''}`;}
+function bumpVis(t,a){const before=G.vis.slice();G.vis[t]=Math.min(100,G.vis[t]+a);renderVis();
+ $$('#mapM .fog').forEach(f=>{if(G.vis[+f.dataset.tier]>=50){f.style.opacity=0;f.style.pointerEvents='none';}});return before;}
+
+/* ---------- evidence ---------- */
+function addEvidence(){const q=G.q;const list=EV[q];if(G.evIdx[q]>=list.length)return null;const e=Object.assign({q},list[G.evIdx[q]++]);G.ev.push(e);G.lastEv=e;bumpVis(e.tier,25);
+ const keys=G.ev.map(x=>x.key);if(!G.linkFound&&keys.includes('h1')&&keys.includes('h2')){G.linkFound=true;setTimeout(()=>toast('Link found: Lumen Trading and Ridgeway Casings share an owner, Halden Holdings.'),900);}
+ renderBoard();return e;}
+function renderBoard(){const b=$('#board');if(!b)return;$('#bcount').textContent=G.ev.length;
+ const cur=G.ev.filter(e=>e.q===G.q||(G.linkFound&&e.key)),old=G.ev.filter(e=>!cur.includes(e));
+ const pin=e=>`<div class="pin ${e.key&&G.linkFound?'key':''} ${e===G.lastEv?'new':''}"><b>Q${e.q+1} · ${e.t}</b>${e.b}</div>`;
+ b.innerHTML=(G.linkFound?'<div class="linkban"><i class="ti ti-link" aria-hidden="true"></i> Link found: Halden Holdings owns parts of Lumen Trading and Ridgeway Casings</div>':'')+(cur.length?cur.map(pin).join(''):'<p class="empty">No evidence this quarter yet. Run a Nyota query, or ask the right person in Talk.</p>')+(old.length?`<details class="older"><summary>+ ${old.length} from earlier quarters</summary>${old.map(pin).join('')}</details>`:'');}
+
+/* ---------- TALK ---------- */
+function others(){return ORDER.filter(r=>r!==G.role);}
+function renderTalkShell(){const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint">Talk · about 2 min</span><button class="pri nextb" data-next="lock">Next: lock in <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
+ $('#p-talk').innerHTML=`<div class="ph"><h2>Talk</h2><span class="hint">Newest first. Pick one of two replies. Replies change trust, and some can leak.</span></div><div class="feed" id="feed"><div class="typing" id="typing">Messages are coming in…</div></div>${nb}`;}
+function renderTeam(){const t=$('#team');if(!t)return;t.innerHTML=others().map(r=>{const nm=r==='supplier'?SUPQ[G.q].split(' ')[0]:ROLES[r].name.split(' ')[0];return `<div class="pt" id="pt-${r}" title="${ROLES[r].name}, ${r==='supplier'?SUPQ[G.q]:rt(r)} · trust ${G.trust[r]}">${face(r,30)}<div class="nm">${nm}</div><div class="tb"><b style="width:${G.trust[r]}%"></b></div></div>`}).join('');}
+function startTalk(){if(G.talkStarted===G.q)return;G.talkStarted=G.q;const list=MSG[G.q].filter(m=>m.f!==G.role&&m.to.includes(G.role)&&!m.mid);
+ list.forEach((m,i)=>G.timers.push(setTimeout(()=>deliver(m),(reduce?200:1200)+i*(reduce?300:5200))));
+ G.timers.push(setTimeout(()=>{const t=$('#typing');if(t)t.remove();},(reduce?400:1400)+list.length*(reduce?300:5200)));}
+function deliverMid(){MSG[3].filter(m=>m.mid&&m.f!==G.role&&m.to.includes(G.role)).forEach(m=>deliver(m));}
+function deliver(m,force){const f=$('#feed');if(!f||(G.locked&&!force))return;const id=G.msgs.length;G.msgs.push({m,ans:null});const R=ROLES[m.f];const nm=m.f==='supplier'?SUPQ[G.q]:R.name+' · '+R.title.split(',')[0].split('(')[0];
+ const el=document.createElement('div');el.className='msg';el.id='m'+id;el.innerHTML=`<div>${face(m.f,40)}</div><div><div class="hint">${nm}</div><div class="tx">${m.t}</div><div class="rp">${m.r.map((r,j)=>`<button data-m="${id}" data-r="${j}">${r.t}${r.leak?' <i class="ti ti-alert-triangle" title="Could leak" aria-label="could leak"></i>':''}</button>`).join('')}</div></div>`;
+ f.insertBefore(el,f.firstChild);const pt=$('#pt-'+m.f);if(pt){pt.classList.add('bump');setTimeout(()=>pt.classList.remove('bump'),400);}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const M=G.msgs[+b.dataset.m];if(!M||M.ans!=null||G.locked)return;const r=M.m.r[+b.dataset.r];M.ans=+b.dataset.r;
+ G.trust[M.m.f]=Math.max(0,Math.min(100,G.trust[M.m.f]+(r.tr||0)));if(r.k){const d=addK(r.k,1,`Your reply to ${nm(M.m.f)}`);renderKPIs(d);}
+ if(r.fl)G.flags[r.fl]=1;if(r.s)G.story+=r.s;let note='';if(r.ev){const ev=addEvidence();note=ev?` <b>New evidence:</b> ${ev.t}.`:'';}
+ collapseMsg(+b.dataset.m,r,note);renderTeam();
+ if(r.leak&&Math.random()<r.leak)leak(b,+b.dataset.m);});
+function collapseMsg(id,r,note){const M=G.msgs[id];const el=$('#m'+id);if(!el)return;el.classList.add('done');const q=M.m.t.length>90?M.m.t.slice(0,88)+'…':M.m.t;el.innerHTML=`<div>${face(M.m.f,26)}</div><div class="sm"><span class="mut">${M.m.f==='supplier'?SUPQ[G.q].split(' (')[0].split(',')[0]:ROLES[M.m.f].name.split(' ')[0]}: ${q}</span><br><i class="ti ti-corner-down-right" aria-hidden="true"></i> You: "${r.t}"${r.tr?` · trust ${r.tr>0?'+':'−'}${Math.abs(r.tr)}`:''}${note||''}${M.leaked?leakLine():''}</div>`;}
+const leakLine=()=>`<div class="leakl"><i class="ti ti-mail-forward" aria-hidden="true"></i> ${G.role==='journalist'?'A source leaked this to you · story strength +6':'This reply leaked to the journalist · Reputation −5'}</div>`;
+function leak(from,id){G.story+=6;const d=addK({r:-5},1,'A leak to the journalist');renderKPIs(d);if(id!=null&&G.msgs[id]){G.msgs[id].leaked=1;const t=$('#m'+id+' .sm');if(t)t.insertAdjacentHTML('beforeend',leakLine());}
+ const tgt=$('#pt-journalist');const src=from&&from.getBoundingClientRect?from.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2};
+ if(tgt&&!reduce){const env=document.createElement('i');env.className='ti ti-mail env';env.style.left=src.left+'px';env.style.top=src.top+'px';document.body.appendChild(env);const t=tgt.getBoundingClientRect();requestAnimationFrame(()=>{env.style.transform=`translate(${t.left-src.left+20}px,${t.top-src.top+10}px) scale(.6)`;env.style.opacity=.2;});setTimeout(()=>env.remove(),1100);}
+ toast(G.role==='journalist'?'A source leaked something to you. Story strength +6.':'Leak: something you said reached the journalist. Reputation −5.');}
+
+/* ---------- LOCK IN ---------- */
+function aiPick(r){const w=PERS[r].slice();const t=G.trust[r];if(t>65)w[2]+=.25;if(t<35)w[0]+=.2;const s=w.reduce((a,b)=>a+b,0);let x=Math.random()*s;for(let i=0;i<3;i++){x-=w[i];if(x<=0)return i;}return 2;}
+function renderLock(){const D=DEC[G.q][G.role];const sup=G.role==='supplier'?`<div class="hint">This quarter you are: ${SUPQ[G.q]}</div>`:'';
+ $('#p-lock').innerHTML=`<div class="ph"><h2>Lock in</h2><span class="hint">Choose 1 of 3 options and use your 1 action</span></div>${sup}<p class="ctx"><b>${ROLES[G.role].title.split(',')[0].split('(')[0].trim()}:</b> ${D.p}</p>
+ <div class="acts" id="acts"><button data-act="query"><i class="ti ti-radar" aria-hidden="true"></i> Run a Nyota query</button><button data-act="advisor"><i class="ti ti-bulb" aria-hidden="true"></i> Ask an advisor</button><button data-act="brief"><i class="ti ti-users" aria-hidden="true"></i> Request a briefing</button><span class="hint" id="actNote">One action per quarter.</span></div>
+ <div id="leanBox"></div><div class="opts" id="opts">${(G.perm||[0,1,2]).map(i=>{const o=D.o[i];return `<button class="opt ${i===2?'way':''}" data-o="${i}"><h4>${dpos(i)} · ${o.t}</h4>${i===2?'<span class="wb" title="Changes course"><i class="ti ti-compass" aria-hidden="true"></i><span class="vh">Changes course</span></span><span class="wbl" aria-hidden="true"><i class="ti ti-compass"></i> Changes course</span>':''}<span class="lbl">Known now</span><div class="chips">${chips(o.k)}${o.s?`<span class="chip up">Story +${o.s}</span>`:''}</div><span class="lbl">Risk</span><div><span class="rk ${o.rk}">${o.rk}</span> <span class="sm">${o.rt}</span></div><span class="lbl">Who's affected</span><div class="sm">${o.who}</div>${G.advice?`<div class="adv"><i class="ti ti-bulb" aria-hidden="true"></i> ${i===2?'<b>A way back:</b> ':''}${o.adv}</div>`:''}</button>`}).join('')}</div>
+ <div class="lockbar"><span class="hint" id="lockHint">${G.sel==null?'Select an option.':'Option '+dpos(G.sel)+' selected.'}</span><button class="pri" id="lockBtn" ${G.sel==null?'disabled':''}><i class="ti ti-lock" aria-hidden="true"></i> Lock in</button></div>`;
+ if(G.sel!=null)$(`.opt[data-o="${G.sel}"]`).classList.add('sel');if(G.action){$$('#acts button').forEach(b=>{b.disabled=true;if(b.dataset.act===G.action){b.classList.add('used');b.insertAdjacentHTML('beforeend',' <span class="ub"><i class="ti ti-check" aria-hidden="true"></i> Used</span>');}});$('#actNote').textContent='You used your one action this quarter.';}if(G.lean)showLean();}
+document.addEventListener('click',e=>{const o=e.target.closest('.opt[data-o]');if(o&&!G.locked){G.sel=+o.dataset.o;$$('.opt').forEach(x=>x.classList.toggle('sel',x===o));$('#lockBtn').disabled=false;$('#lockHint').textContent='Option '+dpos(G.sel)+' selected.';}
+ const a=e.target.closest('[data-act]');if(a)doAction(a.dataset.act);
+ if(e.target.closest('#lockBtn'))lockIn(false);});
+function doAction(a){if(G.action||G.locked)return;G.action=a;
+ if(a==='query'){G.queries++;const e1=addEvidence();let e2=null;if(G.role==='vendor'){G.queries++;e2=addEvidence();}toast(e1?`Nyota query: ${e1.t}${e2?' and '+e2.t:''} added to your evidence board.`:'Nyota found nothing new this quarter.');}
+ if(a==='advisor'){G.advice=true;toast('Your advisor annotated each option.');}
+ if(a==='brief'){const ps=others().filter(r=>r!=='journalist').sort(()=>Math.random()-.5).slice(0,2);G.lean=ps.map(r=>[r,aiPick(r)]);toast('Briefing received: see who is leaning which way.');}
+ renderLock();renderRoute();renderBoard();}
+function showLean(){$('#leanBox').innerHTML=`<div class="card sm" style="margin-bottom:10px"><b>Briefing:</b> ${G.lean.map(([r,i])=>`${nm(r)} (${rl(r)}) is leaning toward "${DEC[G.q][r].o[i].t}".`).join(' ')}</div>`;}
+function lockIn(auto){if(G.locked)return;if(auto&&G.sel==null){G.sel=2;toast('Time ran out. The cautious option was applied for you.');}if(G.sel==null)return;G.locked=true;G.timers.forEach(clearTimeout);
+ G.unlocked[G.q]=1;computeResults();$('#p-results').classList.add('ready');renderSteps();
+ const lb=$('.lockbar');if(lb)lb.innerHTML=`<span class="hint"><i class="ti ti-lock" aria-hidden="true"></i> Locked in. The other roles have decided.</span><button class="pri" data-next="results">Skip to results <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`;
+ $$('.opt').forEach(b=>b.disabled=true);if(G.ov)goStep('results');}
+
+/* ---------- RESULTS ---------- */
+function computeResults(){const q=G.q;const picks={};ORDER.forEach(r=>picks[r]=r===G.role?G.sel:(G.lean&&G.lean.find(x=>x[0]===r)?G.lean.find(x=>x[0]===r)[1]:aiPick(r)));
+ const flags={};const add=(r,o)=>{if(o.f)flags[o.f]=r;if(o.f2)flags[o.f2]=r;};
+ const causes=[...G.pend];const before={...G.kpi};
+ ORDER.forEach(r=>{const o=DEC[q][r].o[picks[r]];add(r,o);const me=r===G.role;const d=addK(o.k,me?1:.5);if(Object.keys(d).length)causes.push([(me?'Your decision':nm(r))+': '+o.t,d]);if(o.s)G.story+=me?o.s:Math.round(o.s/2);if(o.vis)bumpVis(o.vis[0],me?o.vis[1]:Math.round(o.vis[1]/2));});
+ Object.keys(G.flags).forEach(f=>flags[f]=flags[f]||'talk');
+ if(flags.drop)G.drops++;if(flags.jReply)G.flags.jReplyAny=1;if(flags.jLead)G.flags.jLeadN=(G.flags.jLeadN||0)+1;
+ const fired=G.delayed.filter(d=>d.q===q);G.delayed=G.delayed.filter(d=>d.q!==q);fired.forEach(d=>{const dd=addK(d.k,1);causes.push([`Delayed effect from Q${d.from+1} (details above)`,dd]);});
+ const sp=[];const spec=(t,k)=>{const d=addK(k,1);sp.push([t,d]);causes.push([t,d]);};
+ const by=f=>{const r=flags[f];return r==='talk'?'set in motion by one of your replies':r===G.role?'your decision':ROLES[r]?nm(r)+"'s decision":'a team decision';};
+ if(q===0){const risky=flags.q1ship?'q1ship':flags.q1sign?'q1sign':flags.q1conceal?'q1conceal':null;
+  if(risky&&!(flags.q1disclose||flags.q1hold))G.delayed.push({q:2,from:0,t:`Delayed effect of Q1 (${by(risky)}): the Lumen order went ahead without a cleared end-use check. The Commerce Department has now subpoenaed Meridian's sales records for those shipments.`,k:{g:15,r:-5}});
+  if(flags.q1disclose)G.delayed.push({q:2,from:0,t:`Delayed effect of Q1 (${by('q1disclose')}): Meridian disclosed the Lumen shipments to the Commerce Department early. Regulators now signal they will treat the company more leniently.`,k:{g:-5}});
+  G.speed=flags.q1ship?1.5:flags.q1hold?.6:1;}
+ if(q===1){if(flags.q2claim)G.delayed.push({q:3,from:1,t:`Delayed effect of Q2 (${by('q2claim')}): the "conflict-free" label approved for Meridian's packaging is now cited in a consumer lawsuit as misleading, because Meridian cannot verify where its minerals were mined.`,k:{g:10,r:-6}});
+  if(flags.q2remediate)G.delayed.push({q:3,from:1,t:`Delayed effect of Q2 (${by('q2remediate')}): the independent monitors Meridian funded report fewer children and safer pits at the mine sites near Rubaya.`,k:{w:4,r:2}});
+  G.speed=flags.drop?.6:1;}
+ if(q===2){G.speed=flags.q3reexport?1.5:1;
+  if(flags.q3rebut){const ok=(G.vis[3]+G.vis[4])/2>=50&&!flags.q3doctored;
+   if(flags.q3doctored){spec("Meridian's rebuttal relied on mill certificates that don't match the smelter's records. Customs flags the filing for review.",{g:12});G.delayed.push({q:3,from:2,t:`Delayed effect of Q3 (${by('q3doctored')}): customs officers confirmed that the mill certificates filed with Meridian's rebuttal were falsified. The case has been referred for a fraud investigation.`,k:{g:15,r:-8}});}
+   else if(ok)spec("Customs accepted Meridian's rebuttal: tiers 3 and 4 of the supply chain were mapped well enough to prove where the aluminum came from. The laptops are released.",{g:-15,l:10});
+   else spec("Customs rejected Meridian's rebuttal: there wasn't enough tier-3 and tier-4 evidence to prove where the aluminum came from. The laptops stay held.",{g:10,c:-10});}
+  if(flags.q3hide&&flags.jPub3){spec("The board treated the detention as a routine delay, then read about it in the Global Ledger. Investors question the board's oversight.",{r:-6});G.surprise=true;}}
+ if(q===3){if(flags.q4noDisc){spec("The board chose not to disclose, then learned about Kestrel's labor practices from the newspaper. Investors question the board's oversight.",{r:-8});G.surprise=true;}
+  if(flags.q4noAudit||flags.q4premium)spec("Kestrel was hired without an audit. Its agency workers keep paying recruitment fees and working 70-hour weeks to fill Meridian's order.",{w:-6});
+  if((G.linkFound||(G.flags.jLeadN||0)>=2)&&flags.q4brief)spec('The board saw the full Halden Holdings network before launch and acted on it, which limits the damage when the story runs.',{r:4});
+  if(flags.q4reply||G.flags.q4reply)spec("Meridian answered the journalist's right-of-reply request with facts and a fix plan, and the story includes them.",{r:2});
+  G.linkPublished=(G.linkFound||(G.flags.jLeadN||0)>=2)&&!!flags.jPub4;}
+ const delta={};Object.keys(G.kpi).forEach(x=>{const d=Math.round(G.kpi[x]-before[x]+(G.pend.reduce((a,[,dd])=>a+(dd[x]||0),0)));if(d)delta[x]=d;});
+ G.log[q]={pick:G.sel,t:DEC[q][G.role].o[G.sel].t,picks};G.res={picks,causes,sp,delta,fired};renderResults();renderKPIs(delta);}
+function renderResults(){const q=G.q,R=G.res;const whoLines=ORDER.map(r=>DEC[q][r].o[R.picks[r]].who).filter((w,i,a)=>w&&!/No one is affected/.test(w)&&a.indexOf(w)===i);
+ const sealed=G.delayed.filter(d=>d.from===q).map(d=>`<div class="sealed"><i class="ti ti-mail" aria-hidden="true"></i> Sealed: one consequence of this quarter's decisions opens in Q${d.q+1}.</div>`).join('');
+ const last=q===3;
+ $('#p-results').innerHTML=`<div class="ph"><h2>Results · Q${q+1}</h2><span class="hint">Your decision counts fully; each other role's counts half</span></div>
+ <div class="rgrid"><div>${R.fired.map(d=>`<div class="flip"><b><i class="ti ti-mail-opened" aria-hidden="true"></i> Delayed effect opens</b><div style="margin-top:4px">${d.t}</div><div class="chips" style="margin-top:6px">${chips(d.k)}</div></div>`).join('')}
+ <h3>Why the indicators moved</h3>${R.causes.map(([t,d])=>`<div class="cause">${t}<div class="chips" style="margin-top:3px">${chips(d)}</div></div>`).join('')||'<p class="sm mut">No changes.</p>'}
+ <details class="x"><summary>Decisions by all six roles</summary><div class="bd">${ORDER.map(r=>{const o=DEC[q][r].o[R.picks[r]];return `<div class="dec">${face(r,32)}<div><b>${r===G.role?'You':r==='supplier'?SUPQ[q].split(' (')[0]:ROLES[r].name}</b> <span class="hint">${r==='supplier'?SUPQ[q].split(' (')[0]:rt(r)}</span><br>${o.t}</div></div>`}).join('')}</div></details></div>
+ <div><h3>Who's affected</h3><ul class="sm" style="padding-left:18px;margin:4px 0">${whoLines.map(w=>`<li>${w}</li>`).join('')||'<li>No one directly this quarter.</li>'}</ul>
+ ${sealed}<p class="hint" style="margin:8px 0 0"><i class="ti ti-books" aria-hidden="true"></i> The real case behind this quarter is now open in the research library.</p></div></div>
+ <div class="mapbox rmap" id="mapR" style="margin-top:14px"></div><p class="hint" style="margin:4px 0">${G.speed>1?'The ship speeds up: the team pushed for speed.':G.speed<1?'The ship slows: the team chose caution.':'The ship keeps its pace.'}</p>
+ <div class="row" style="justify-content:flex-end;margin-top:10px">${last?'<button class="pri" id="toDebrief">See your debrief <i class="ti ti-arrow-right" aria-hidden="true"></i></button>':`<button class="pri" id="nextQ">Start Q${q+2}: ${QN[q+1]} <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`}</div>`;
+ drawMap($('#mapR'),q,{id:'r',nofog:true,speed:G.speed});
+ const nq=$('#nextQ');if(nq)nq.onclick=()=>startQuarter(q+1);const td=$('#toDebrief');if(td)td.onclick=()=>{G.over=true;$('#timer').hidden=true;$('#hdrSub').textContent='· Debrief';show('debrief');renderDebrief();};}
+
+/* ---------- overview toggle ---------- */
+$('#ovBtn').onclick=()=>{if(!G)return;G.ov=!G.ov;$('#v-game').classList.toggle('ov',G.ov);$('#ovBtn').setAttribute('aria-pressed',G.ov);
+ renderNews();renderRoute();renderTalkShell();renderLock();if(G.ov)startTalk();if(G.res)renderResults();
+ const old=G.msgs.slice();G.msgs=[];if(old.length){const ty=$('#typing');if(ty&&G.talkStarted===G.q)ty.remove();}
+ old.forEach(M=>{deliver(M.m,true);if(M.ans!=null){const id=G.msgs.length-1;G.msgs[id].ans=M.ans;G.msgs[id].leaked=M.leaked;collapseMsg(id,M.m.r[M.ans],'');}});
+ goStep(G.step);};
+
+/* ---------- RESEARCH ---------- */
+let rq=null;
+$('#resBtn').onclick=()=>{rq=null;if(view!=='research')researchFrom=view;show('research');};
+let researchFrom='intro';
+function canOpen(q){return (G&&(G.over||G.unlocked[q]))||window.__unlockAll;}
+function renderResearch(){const el=$('#v-research');const back=(G&&!G.over&&researchFrom==='game')?`<button class="pri" id="rBack"><i class="ti ti-arrow-back-up" aria-hidden="true"></i> Back to the game</button>`:`<button id="rBack"><i class="ti ti-arrow-back-up" aria-hidden="true"></i> Back</button>`;
+ const paused=G&&!G.over&&researchFrom==='game'?`<span class="hint"><i class="ti ti-player-pause" aria-hidden="true"></i> Timer paused at ${Math.floor(G.time/60)}:${String(G.time%60).padStart(2,'0')}</span>`:'';
+ let body='';
+ {body=`<h1>Research library</h1><p class="lead">The real cases behind each quarter. A quarter opens after you lock in its decision, so the real outcome can't hint at an answer. Everything opens after the debrief.</p>
+ <div class="ri">${RS.map((r,q)=>canOpen(q)?`<button data-rq="${q}" class="${rq===q?'on':''}" aria-pressed="${rq===q}"><span class="hint">Q${q+1} · ${QN[q]}</span><b>${r.title}</b><span class="hint">${r.based.replace('Based on ','')}</span></button>`:`<button class="lk" data-lock="${q}"><span class="hint">Q${q+1} · ${QN[q]}</span><b><i class="ti ti-lock" aria-hidden="true"></i> Locked</b><span class="hint">Opens after you lock in Q${q+1}</span></button>`).join('')}</div>
+ ${(G&&G.over)||window.__unlockAll?'':'<button id="unlockAll" style="font-size:13px">Instructor: unlock all</button>'}<p class="asof">Information as of December 6, 2026. Events after this date are not reflected.</p>`;}
+ if(rq!=null)body+=`<div id="rCase">${researchPage(rq)}</div>`;
+ el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:14px"><span></span><div class="row">${paused}${back}</div></div>${body}`;
+ $('#rBack').onclick=()=>show(researchFrom==='research'?'intro':researchFrom);const ri=$('#rIndex');if(ri)ri.onclick=()=>{rq=null;renderResearch();};
+ const ua=$('#unlockAll');if(ua)ua.onclick=()=>{window.__unlockAll=1;renderResearch();};
+ $$('[data-rq]').forEach(b=>b.onclick=()=>{rq=+b.dataset.rq;renderResearch();const c=$('#rCase');if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth'});});}
+document.addEventListener('click',e=>{const j=e.target.closest('[data-sj]');if(!j)return;const t=document.getElementById(j.dataset.sj);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'});});
+function secNav(H){const t=[];let i=0;H=H.replace(/<div class="sec"><h3>([\s\S]*?)<\/h3>/g,(m,ti)=>{t.push(ti.replace(/<[^>]+>/g,'').trim());return `<div class="sec" id="rs${i}"><h3>${ti}<span class="sn">@@${i++}@@</span></h3>`;});
+ const n=t.length;H=H.replace(/@@(\d+)@@/g,(m,k)=>{k=+k;return `<button class="snb" data-sj="rs${k-1}" ${k?'':'disabled'} aria-label="Previous section"><i class="ti ti-arrow-up" aria-hidden="true"></i></button><button class="snb" data-sj="rs${k+1}" ${k<n-1?'':'disabled'} aria-label="Next section"><i class="ti ti-arrow-down" aria-hidden="true"></i></button><button class="snb" data-sj="rCase" aria-label="Back to the top of this case"><i class="ti ti-arrow-bar-to-up" aria-hidden="true"></i> Top</button>`;});
+ return H.replace('<!--jump-->',`<nav class="jump" aria-label="Sections of this case">${t.map((x,k)=>`<button data-sj="rs${k}">${x}</button>`).join('')}</nav>`);}
+function researchPage(q){const S=RS[q];const mine=G&&G.log[q];
+ const H=`<article class="rp-page"><div class="hint">Research library · Q${q+1} ${QN[q]} · real case</div><h2 style="margin:4px 0 6px">${S.title}</h2><div class="sm mut">${S.based}</div>
+ <div class="row" style="margin-top:8px">${tg(S.status[0])}<span class="sm">${S.status[1]}</span></div>
+ <div class="legend">How to read the tags: ${tg('f')}court record or company filing ${tg('ad')}guilty plea ${tg('a')}charged or claimed, not proven ${tg('dn')}disputed ${tg('r')}media report ${tg('ns')}no evidence found</div><!--jump-->
+ <div class="sec"><h3>At a glance</h3><div class="gl">${S.glance.map(([l,v])=>`<div><span class="hint">${l}</span><b>${v}</b></div>`).join('')}</div></div>
+ <div class="sec"><h3>What happened</h3>${S.happened.map(([s,t])=>`<p style="margin:6px 0;font-size:15px">${tg(s)}${t}</p>`).join('')}</div>
+ <div class="sec"><h3>Timeline</h3><div class="tl">${S.timeline.map(([d,s,t])=>`<span>${d}</span><span>${tg(s)}${t}</span>`).join('')}</div></div>
+ <div class="sec"><h3>How the company responded</h3><div class="tl">${S.response.map(([d,t])=>`<span>${d}</span><span>${t}</span>`).join('')}</div><div class="card sm" style="margin-top:10px;background:var(--sf2)"><i class="ti ti-message-question" aria-hidden="true"></i> Think about it: ${S.prompt}</div></div>
+ <div class="sec"><h3>Impact on the company</h3>${S.impact.map((m,i)=>`<details class="x" ${i===0?'open':''}><summary><i class="ti ti-${m.i}" aria-hidden="true"></i> ${m.h}</summary><div class="bd">${m.items.map(([s,t])=>`<div>${tg(s)}${t}</div>`).join('')}</div></details>`).join('')}</div>
+ <div class="sec"><h3>Who was harmed</h3><p class="sm">${S.harmIntro}</p><details class="x" open><summary>People and groups affected</summary><div class="bd">${S.harmed.map(([h,t,s])=>`<div>${tg(s)}<b>${h}.</b> ${t}</div>`).join('')}</div></details></div>
+ <div class="sec"><h3>Media reach</h3><p class="sm">${S.media}</p><div>${S.outlets.map(o=>`<span class="och">${o}</span>`).join('')}</div></div>
+ <div class="sec"><h3>Meridian vs. the real case</h3><div class="vsg"><div class="card" style="border-color:var(--brand)"><div class="hint">Meridian · your decision in Q${q+1}</div><b>${mine?mine.t:'Play this quarter to compare.'}</b>${mine?`<div class="sm mut">As ${ROLES[G.role].title.split(',')[0]}</div>`:''}</div><div class="card"><div class="hint">The real company</div><b>${REAL[q]}</b></div></div></div>
+ <div class="sec"><h3>What could have prevented it</h3>${S.prevent.map(p=>`<div class="sm" style="padding:3px 0"><i class="ti ti-check" style="color:var(--ok)" aria-hidden="true"></i> ${p}</div>`).join('')}</div>
+ <div class="sec"><h3>Laws involved</h3>${S.laws.map(([h,b])=>`<details class="x"><summary><i class="ti ti-gavel" aria-hidden="true"></i> ${h}</summary><div class="bd"><div>${b}</div></div></details>`).join('')}</div>
+ <div class="sec"><h3>Discussion questions</h3><ol class="sm" style="padding-left:20px">${S.qs.map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ol></div>
+ <div class="sec"><h3>Further reading</h3><div class="src">${S.reading.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} <i class="ti ti-external-link" aria-hidden="true"></i></a>`).join('')}</div></div>
+ <div class="sec"><h3>What the game changed</h3><p class="sm">${S.changed}</p></div>
+ <details class="x" style="margin-top:22px"><summary>Sources (${S.sources.reduce((a,g)=>a+g[1].length,0)})</summary><div class="src">${S.sources.map(([g,l])=>`<div class="g">${g}</div>${l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}`).join('')}</div></details>
+ <p class="asof">Information as of December 6, 2026. Events after this date are not reflected.</p></article>`;return secNav(H);}
+const _show=show;show=function(v){if(v==='research'&&view!=='research')researchFrom=view;_show(v);};
+
+/* ---------- DEBRIEF ---------- */
+function goalMet(){const k=G.kpi,r=G.role,avg=others().reduce((a,x)=>a+G.trust[x],0)/5;
+ return {sco:k.l>=70&&k.c>=400,gc:k.g<=33,board:!G.surprise&&k.r>=65,vendor:G.queries>=3&&avg>=55,supplier:G.drops<=1&&!G.linkPublished,journalist:G.story>=60&&!!G.flags.jReplyAny&&k.w>START.w}[r];}
+function viewsHTML(){const k=G.kpi,ev=G.ev.length,avg=Math.round(others().reduce((a,x)=>a+G.trust[x],0)/5);
+ const L=v=>`<b>${v}</b>`;
+ const V={
+  sco:()=>{const ok=k.l>=70&&k.c>=400;return [ok,ok?`Launch readiness ${L(fmtK.l(k.l))} and ${L(fmtK.c(k.c))} in the bank. We shipped, and we can pay for the next one.`:k.l<70?`Launch readiness finished at ${L(fmtK.l(k.l))}. Every hold and review this year came out of my launch window.`:`We launched, but cash is down to ${L(fmtK.c(k.c))}. Next year's budget starts in a hole.`];},
+  gc:()=>{const ok=k.g<=33;return [ok,ok?`Legal exposure ended ${L('Low')}. Nothing we decided this year should come back to us in a courtroom.`:`Legal exposure finished ${L(fmtK.g(k.g))}. I'll be answering regulators and lawyers well into next year.`];},
+  board:()=>{const ok=!G.surprise&&k.r>=65;return [ok,ok?`Reputation held at ${L(Math.round(k.r))}, and the board never learned about a problem from the newspaper first.`:G.surprise?`I read about our own supply chain in the Global Ledger before anyone told me. That can't happen again.`:`Reputation fell to ${L(Math.round(k.r))}. Investors will ask the board how we let that happen.`];},
+  vendor:()=>{const ok=ev>=3||G.linkFound;return [ok,G.linkFound?`We traced Halden Holdings behind two of Meridian's suppliers. That's the kind of finding clients hire Nyota for.`:ok?`${L(ev)} pieces of Nyota evidence were on the table when decisions were made. That's how this is supposed to work.`:`Meridian collected ${L(ev)} piece${ev===1?'':'s'} of evidence all year. Most of what we could have found was never asked for.`];},
+  supplier:()=>{const ok=G.drops<=1&&!G.linkPublished;return [ok,ok?`Meridian kept our contracts${G.drops?' (it dropped us once)':''}, and Halden Holdings stayed out of print.`:G.linkPublished?`Halden Holdings is in the newspaper now. Our owners are not happy, and other buyers are calling.`:`Meridian dropped us ${L(G.drops)} times this year. We'll be looking for steadier customers.`];},
+  journalist:()=>{const ok=G.story>=60&&k.w>START.w;return [ok,ok?`Story strength ${L(G.story)}, and worker impact ended at ${L(Math.round(k.w))}, up from ${START.w}. The reporting changed something.`:G.story<60?`Story strength ${L(G.story)}. I couldn't get enough on the record to publish what I believe happened.`:`The story ran, but worker impact ended at ${L(Math.round(k.w))}. Publishing didn't make life better for the people in it.`];}
+ };
+ const NEAR={sco:()=>k.l>=60&&k.c>=350,gc:()=>k.g<=50,board:()=>G.surprise?k.r>=65:k.r>=55,vendor:()=>ev>=1,supplier:()=>!G.linkPublished&&G.drops<=2,journalist:()=>G.story>=40||k.w>START.w};
+ const tl=t=>t>=60?'You were straight with me, and that mattered.':t<=40?"I'm still not sure you were straight with me.":"You and I kept it professional.";
+ return `<h2 style="margin-top:24px">How the team sees it</h2><p class="sm mut" style="margin:0 0 10px">Each role judges the year by its own private goal. Average trust in you: ${avg}.</p>
+ <div class="views">${others().map(r=>{const [ok,q]=V[r]();const lv=ok?'pos':NEAR[r]()?'mid':'neg';const R=ROLES[r];return `<div class="view-c ${lv}"><div class="who">${face(r,40)}<div><b>${R.name}</b><div class="hint">${rt(r)}</div></div></div><span class="vv">${lv==='pos'?'<i class="ti ti-mood-smile" aria-hidden="true"></i> Satisfied':lv==='mid'?'<i class="ti ti-mood-empty" aria-hidden="true"></i> Mixed feelings':'<i class="ti ti-mood-sad" aria-hidden="true"></i> Disappointed'}</span><p class="vq">"${q}"</p><p class="vt">${tl(G.trust[r])}</p></div>`}).join('')}</div>`;}
+function impactHTML(){const tot={};const who=[];G.log.forEach((l,q)=>{const o=DEC[q][G.role].o[l.pick];Object.entries(o.k||{}).forEach(([x,v])=>tot[x]=(tot[x]||0)+v);if(o.who&&!/No one is affected/.test(o.who))who.push(`<b>Q${q+1}:</b> ${o.who.replace(/\.?$/,'.')}`);});
+ const w=tot.w||0,wl=w>0?`On balance they left workers better off (worker impact +${w}).`:w<0?`On balance they cost workers (worker impact −${Math.abs(w)}).`:'On their own they did not change worker impact.';
+ return `<h2 style="margin-top:24px">Your impact</h2><p class="lead" style="font-size:16px;margin:0 0 6px">Your four decisions, counted on their own, moved Meridian by <span class="chips" style="display:inline-flex;vertical-align:1px">${chips(tot)}</span>. ${wl} Other roles' choices, your Talk replies and delayed effects come on top of this.</p><p class="sm" style="margin:0;max-width:75ch">Who felt your decisions: ${who.join(' ')||'no one directly.'}</p>`;}
+function renderDebrief(){const k=G.kpi,met=goalMet();const el=$('#v-debrief');
+ el.innerHTML=`<h1>Debrief: your launch year</h1><p class="lead">You played <b>${ROLES[G.role].name}</b>, ${ROLES[G.role].title}. Here's how Meridian finished, and how you did against your private goal.</p>
+ <div class="score">${['c','l','g','w','r'].map(x=>{const st=RAG[x](k[x]),d=Math.round(k[x]-START[x]),gd=d*good[x]>0;return `<div class="kpi sc st-${st}" style="border-top-color:${RC[st]}"><div class="l">${KN[x]}</div><div class="v" style="color:${RC[st]}">${fmtK[x](k[x])}</div><div class="dd ${d?(gd?'up':'dn'):''}">${d?`<i class="ti ti-arrow-${d>0?'up':'down'}" aria-hidden="true"></i>${fmtD(x,d)}`:'No change'}<span class="hint"> · start ${fmtK[x](START[x])}</span></div></div>`}).join('')}</div>
+ <div class="goal ${met?'met':'miss'}" style="margin-top:12px"><b>${met?'<i class="ti ti-circle-check" style="color:var(--ok)"></i> Private goal met':'<i class="ti ti-circle-x" style="color:var(--alert)"></i> Private goal missed'}</b><div class="sm" style="margin-top:4px">${ROLES[G.role].goal}</div>
+ <div class="sm mut" style="margin-top:6px">Evidence found: ${G.ev.length} · Nyota queries: ${G.queries} · Hidden owner found: ${G.linkFound?'yes':'no'} · Story strength: ${G.story} · Average trust: ${Math.round(others().reduce((a,x)=>a+G.trust[x],0)/5)}</div></div>
+ ${impactHTML()}
+ ${viewsHTML()}
+ <h2 style="margin-top:24px">Replay your year</h2><div class="mapbox" id="mapD"></div><p class="sm" id="replayCap" style="min-height:44px;margin:8px 0"></p><button id="replay"><i class="ti ti-player-play" aria-hidden="true"></i> Replay</button>
+ <h2 style="margin-top:24px">Your choices vs. the real cases</h2><div class="recap">${G.log.map((l,q)=>`<div class="card"><div><b>Q${q+1}</b><br><span class="hint">${QN[q]}</span></div><div><span class="hint">You chose</span><br>${l.t}</div><div><span class="hint">In real life</span><br>${REAL[q]}<div><button class="ib" data-open="${q}" style="margin-top:8px;font-size:12px"><i class="ti ti-books" aria-hidden="true"></i> Open case</button></div></div></div>`).join('')}</div>
+ <h2 style="margin-top:24px">Reflect</h2><ol class="lead" style="font-size:16px;padding-left:22px"><li>Which decision would you change, and what would it have cost?</li><li>When did your role's private goal pull against Meridian's results, or against workers?</li><li>What information would have changed your choices, and who had it?</li></ol>
+ <div class="row" style="margin-top:14px"><button class="pri" id="copySum"><i class="ti ti-copy" aria-hidden="true"></i> Copy scorecard for your memo</button><button id="again"><i class="ti ti-refresh" aria-hidden="true"></i> Play another role</button></div><textarea id="sumTxt" hidden style="width:100%;height:160px;margin-top:10px;font:13px var(--num)"></textarea>`;
+ const runReplay=()=>{let i=0;const step=()=>{if(i>3||view!=='debrief')return;drawMap($('#mapD'),i,{id:'d',nofog:true,dur:3000});const l=G.log[i];$('#replayCap').innerHTML=`<b>Q${i+1} · ${QN[i]}:</b> ${l?l.t:''}`;i++;setTimeout(step,reduce?1200:3600);};step();};
+ runReplay();$('#replay').onclick=runReplay;
+ $$('[data-open]').forEach(b=>b.onclick=()=>{rq=+b.dataset.open;researchFrom='debrief';_show('research');const c=$('#rCase');if(c)c.scrollIntoView();});
+ $('#again').onclick=()=>{G=null;$('#hdrSub').textContent='· The launch year';renderRoles();_show('role');};
+ $('#copySum').onclick=()=>{const t=`Meridian: The Launch Year — scorecard\nRole: ${ROLES[G.role].name}, ${ROLES[G.role].title}\nPrivate goal: ${met?'met':'missed'} (${ROLES[G.role].goal})\nCash ${fmtK.c(k.c)} · Launch ${fmtK.l(k.l)} · Legal ${fmtK.g(k.g)} (${Math.round(k.g)}) · Workers ${Math.round(k.w)} · Reputation ${Math.round(k.r)}\n`+G.log.map((l,q)=>`Q${q+1} ${QN[q]}: ${l.t} | Real case: ${REAL[q]}`).join('\n');
+  const ta=$('#sumTxt');ta.value=t;try{navigator.clipboard.writeText(t).then(()=>toast('Scorecard copied.'),()=>{ta.hidden=false;ta.select();toast('Copy the text below.');});}catch(e){ta.hidden=false;ta.select();}};}
+
+renderRoles();
+}
+</script>
+</body>
+</html>
