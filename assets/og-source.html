@@ -6,34 +6,34 @@
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
 body{font-family:'Inter',sans-serif;background:#DCEBE4;position:relative;color:#13231F}
 svg.bg{position:absolute;inset:0}
-.txt{position:absolute;left:64px;top:56px;width:640px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:24px;color:#0F6E56}
-.kick{margin-top:30px;font-size:20px;font-weight:600;letter-spacing:.2px;color:#B4540A}
-h1{font:800 92px/0.98 'Inter',sans-serif;letter-spacing:-2.5px;margin:10px 0 0;color:#13231F}
-p{font-size:25px;line-height:1.38;margin:22px 0 0;color:#26403A;max-width:560px}
-.chips{display:flex;gap:10px;margin-top:26px}
-.chip{font-size:17px;font-weight:600;padding:8px 14px;border-radius:999px;background:#0F6E56;color:#fff}
+.txt{position:absolute;left:300px;width:600px;top:46px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:23px;color:#0F6E56}
+.kick{margin-top:18px;font-size:19px;font-weight:600;color:#B4540A}
+h1{font:800 92px/0.95 'Inter',sans-serif;letter-spacing:-2.5px;margin:10px 0 0;color:#13231F}
+p{font-size:24px;line-height:1.35;margin:18px 0 0;color:#26403A;max-width:520px}
+.chips{display:flex;gap:10px;margin-top:20px}
+.chip{font-size:16px;font-weight:600;padding:8px 14px;border-radius:999px;background:#0F6E56;color:#fff;white-space:nowrap}
 .chip.l{background:#fff;color:#0F6E56;border:2px solid #0F6E56}
-.paper{position:absolute;right:58px;top:52px;width:330px;background:#F4EFE3;border:1px solid #CFC6B0;transform:rotate(2.5deg);padding:14px 18px 16px;box-shadow:0 18px 30px -14px rgba(0,0,0,.35);font-family:'Playfair Display',serif;color:#161410}
-.paper .m{font-size:27px;text-align:center}
-.paper .r{border-top:3px double #161410;margin-top:4px}
-.paper .d{font:600 10px 'Inter',sans-serif;letter-spacing:1px;display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #161410;color:#3A362E}
-.paper .h{font-size:23px;line-height:1.12;margin-top:9px}
-.paper .tag{display:inline-block;margin-top:10px;background:#C0392B;color:#fff;font:700 11px 'Inter',sans-serif;letter-spacing:1.5px;padding:4px 8px}
+.paper{position:absolute;right:34px;top:118px;width:230px;background:#F4EFE3;border:1px solid #CFC6B0;transform:rotate(4deg);padding:11px 14px 13px;box-shadow:0 18px 30px -14px rgba(0,0,0,.35);font-family:'Playfair Display',serif;color:#161410}
+.paper .m{font-size:20px;text-align:center}
+.paper .r{border-top:3px double #161410;margin-top:3px}
+.paper .d{font:600 8px 'Inter',sans-serif;letter-spacing:1px;display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #161410;color:#3A362E}
+.paper .h{font-size:18px;line-height:1.12;margin-top:7px}
+.paper .tag{display:inline-block;margin-top:8px;background:#C0392B;color:#fff;font:700 10px 'Inter',sans-serif;letter-spacing:1.5px;padding:3px 7px}
 </style></head><body>
 <svg class="bg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#DCEBE4"/>
-  <circle cx="1085" cy="330" r="40" fill="#FAC775"/>
-  <!-- route -->
-  <polyline points="700,402 790,402 840,352 960,352 1010,412 1200,412" fill="none" stroke="#B26A12" stroke-width="4" stroke-linejoin="round"/>
-  <g fill="#fff" stroke="#B26A12" stroke-width="4"><circle cx="790" cy="402" r="8"/><circle cx="840" cy="352" r="8"/><circle cx="960" cy="352" r="8"/><circle cx="1010" cy="412" r="8"/></g>
-  <!-- cranes -->
-  <g stroke="#2E4A44" stroke-width="4" fill="none" opacity=".8"><path d="M1110 520V400h14v120M1060 412h130M1124 412l50 34M1160 520v-80"/></g>
+  <circle cx="1110" cy="440" r="34" fill="#FAC775"/>
+  <!-- route on the left, heading off-page -->
+  <polyline points="0,300 70,300 110,260 200,260 240,320 300,320" fill="none" stroke="#B26A12" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#B26A12" stroke-width="4"><circle cx="70" cy="300" r="7"/><circle cx="110" cy="260" r="7"/><circle cx="200" cy="260" r="7"/><circle cx="240" cy="320" r="7"/></g>
+  <!-- cranes, right -->
+  <g stroke="#2E4A44" stroke-width="4" fill="none" opacity=".8"><path d="M960 540V420h14v120M910 432h130M974 432l50 34M1010 540v-80"/></g>
   <!-- sea -->
-  <rect y="520" width="1200" height="110" fill="#A9D6C8"/>
-  <g stroke="#fff" stroke-width="3" opacity=".7"><path d="M80 586h90M330 604h130M980 590h110M620 612h80"/></g>
-  <!-- ship -->
-  <g transform="translate(560,452)">
+  <rect y="540" width="1200" height="90" fill="#A9D6C8"/>
+  <g stroke="#fff" stroke-width="3" opacity=".7"><path d="M440 596h90M640 610h130M1020 592h110M80 614h80"/></g>
+  <!-- ship, left -->
+  <g transform="translate(20,420) scale(.62)">
     <path d="M0 68h470l-30 40H34z" fill="#0C447C" stroke="#fff" stroke-width="2"/>
     <path d="M8 94h458l-12 14H34z" fill="#E24B4A"/>
     <g stroke="#fff" stroke-width="1.5">
@@ -44,9 +44,9 @@ p{font-size:25px;line-height:1.38;margin:22px 0 0;color:#26403A;max-width:560px}
   </g>
 </svg>
 <div class="txt">
-  <div class="brand"><svg viewBox="0 0 64 64" width="40" height="40"><rect x="6" y="6" width="52" height="52" rx="10" fill="#0F6E56"/><polyline points="18,46 18,20 32,36 46,20 46,46" fill="none" stroke="#FAC775" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>Meridian</div>
+  <div class="brand"><svg viewBox="0 0 64 64" width="36" height="36"><rect x="6" y="6" width="52" height="52" rx="10" fill="#0F6E56"/><polyline points="18,46 18,20 32,36 46,20 46,46" fill="none" stroke="#FAC775" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>Meridian</div>
   <div class="kick">A supply-chain ethics simulation</div>
-  <h1>The Launch Year</h1>
+  <h1>The Launch<br>Year</h1>
   <p>Six roles. Four quarters. One launch. What will you trade to ship on time?</p>
   <div class="chips"><span class="chip">Based on real cases, 2024–2026</span><span class="chip l">Play in your browser</span></div>
 </div>

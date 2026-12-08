@@ -10,14 +10,14 @@
 <meta property="og:title" content="Meridian: The Launch Year">
 <meta property="og:description" content="A supply-chain ethics simulation. Six roles, four quarters, one launch: what will you trade to ship on time? Based on real cases, 2024–2026.">
 <meta property="og:url" content="https://isislcn.github.io/meridian-launch-year/">
-<meta property="og:image" content="https://isislcn.github.io/meridian-launch-year/assets/og-image.png">
+<meta property="og:image" content="https://isislcn.github.io/meridian-launch-year/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Meridian: The Launch Year. A cargo ship on a trade route beside a Global Ledger newspaper headline.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meridian: The Launch Year">
 <meta name="twitter:description" content="A supply-chain ethics simulation. Six roles, four quarters, one launch: what will you trade to ship on time? Based on real cases, 2024–2026.">
-<meta name="twitter:image" content="https://isislcn.github.io/meridian-launch-year/assets/og-image.png">
+<meta name="twitter:image" content="https://isislcn.github.io/meridian-launch-year/assets/og-image.png?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%230F6E56'/%3E%3Cpolyline points='18,46 18,20 32,36 46,20 46,46' fill='none' stroke='%23FAC775' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:wght@700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
@@ -1055,8 +1055,8 @@ function renderTalkShell(){const nb=G.ov?'':`<div class="row" style="justify-con
 function renderTeam(){const t=$('#team');if(!t)return;t.innerHTML=others().map(r=>{const v=G.trust[r],st=v>=60?'ok':v>40?'mid':'bad',col=RC[st],lab=v>=60?'Trusts you':v>40?'Neutral':'Wary';
  return `<div class="pt" id="pt-${r}" title="${ROLES[r].name}, ${r==='supplier'?SUPQ[G.q]:rt(r)} · trust ${v} of 100">${face(r,28)}<div class="pn"><b>${nm(r)}</b></div><span class="tv" style="color:${col};background:color-mix(in srgb,${col} 14%,transparent)">${lab} · ${v}</span><div class="tb"><b style="width:${v}%;background:${col}"></b></div></div>`}).join('');}
 function startTalk(){if(G.talkStarted===G.q)return;G.talkStarted=G.q;const list=MSG[G.q].filter(m=>m.f!==G.role&&m.to.includes(G.role)&&!m.mid);
- list.forEach((m,i)=>G.timers.push(setTimeout(()=>deliver(m),(reduce?200:900)+i*(reduce?300:2200))));
- G.timers.push(setTimeout(()=>{const t=$('#typing');if(t)t.remove();},(reduce?400:1100)+list.length*(reduce?300:2200)));}
+ list.forEach((m,i)=>G.timers.push(setTimeout(()=>deliver(m),(reduce?200:900)+i*(reduce?300:1800))));
+ G.timers.push(setTimeout(()=>{const t=$('#typing');if(t)t.remove();},(reduce?400:1100)+list.length*(reduce?300:1800)));}
 function deliverMid(){MSG[3].filter(m=>m.mid&&m.f!==G.role&&m.to.includes(G.role)).forEach(m=>deliver(m));}
 function deliver(m,force){const f=$('#feed');if(!f||(G.locked&&!force))return;const id=G.msgs.length;G.msgs.push({m,ans:null});const R=ROLES[m.f];const nm=m.f==='supplier'?SUPQ[G.q]:R.name+' · '+R.title.split(',')[0].split('(')[0];
  const el=document.createElement('div');el.className='msg';el.id='m'+id;el.innerHTML=`<div>${face(m.f,40)}</div><div><div class="hint">${nm}</div><div class="tx">${m.t}</div><div class="rp">${m.r.map((r,j)=>`<button data-m="${id}" data-r="${j}">${r.t}${r.leak?' <i class="ti ti-alert-triangle" title="Could leak" aria-label="could leak"></i>':''}</button>`).join('')}</div></div>`;
