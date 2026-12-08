@@ -42,7 +42,7 @@ Everything is in `index.html`, in clearly labeled data blocks inside the main sc
 - `DEC`: decision cards (three options per role per quarter) and their effects
 - `RS`: the research library pages, with sources
 
-Indicator keys in effects: `c` cash ($M), `l` launch readiness, `g` legal exposure, `w` worker impact, `r` reputation.
+Indicator keys in effects: `c` cash ($M), `l` launch readiness, `g` legal exposure, `w` worker wellbeing, `r` reputation.
 
 ## Adding photos
 

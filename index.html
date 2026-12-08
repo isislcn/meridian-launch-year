@@ -107,10 +107,9 @@ h3{font-size:17px;margin:0 0 6px}
       <h1>Meridian: The launch year</h1>
       <p class="lead">You work at <b>Meridian Systems</b>, a US technology company that makes <b>Atlas</b> laptops and <b>Forge</b> AI servers. Meridian designs its products, but other companies build them in factories across Asia from materials mined around the world.</p>
       <p class="lead">This year Meridian launches its biggest products in five years. You have four quarters to get there. Each quarter brings news, pressure and one choice. The question isn't only whether Meridian launches on time, but what it's willing to trade to get there.</p>
-      <p class="note"><b>Content note.</b> This game includes forced labor, child labor in mining, and a fictional testimony from a worker who describes coercion. There is no graphic violence. You can skip the testimony at any time.</p>
       <div class="row cta"><button data-go="howto">How to play</button><button class="pri" data-go="role">Choose your role <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
     </div>
-    <div class="card">
+    <div><div class="card">
       <h3>Everything here is based on real events, 2024–2026</h3>
       <p class="sm mut">The company and people are fictional. The pressures are real. After you lock in each quarter's decision, the research library opens the real case behind it.</p>
       <div class="sm" style="display:grid;gap:8px;margin-top:10px">
@@ -120,6 +119,7 @@ h3{font-size:17px;margin:0 0 6px}
         <div><b>Q4 · Launch window</b><br><span class="mut">The final push before launch.</span></div>
       </div>
     </div>
+    <p class="note"><b>Content note.</b> This game includes forced labor, child labor in mining, and a fictional testimony from a worker who describes coercion. There is no graphic violence. You can skip the testimony at any time.</p></div>
   </div>
 </section>
 
@@ -156,7 +156,7 @@ td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
     <h3 style="margin-top:14px">4. Your one action each quarter</h3>
     <p class="sm">Run a query with <b>Nyota Risk Intelligence</b> (clears fog and adds evidence), ask an advisor (explains each option's risk), or request a briefing (see how two other roles are leaning).</p>
     <h3 style="margin-top:14px">5. The five indicators everyone sees</h3>
-    <p class="sm">Cash · Launch readiness · Legal exposure · Worker impact · Reputation. At the end you get a debrief scorecard: how Meridian did, whether you met your role's private goal, and what really happened. There's no single winner. Be ready to defend your choices.</p>
+    <p class="sm">Cash · Launch readiness · Legal exposure · Worker wellbeing · Reputation. At the end you get a debrief scorecard: how Meridian did, whether you met your role's private goal, and what really happened. There's no single winner. Be ready to defend your choices.</p>
   </div>
   <div class="row cta"><button class="pri" data-go="role">Choose your role <i class="ti ti-arrow-right" aria-hidden="true"></i></button><button data-go="intro">Back</button></div>
 </section>
@@ -198,7 +198,8 @@ td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 .game.ov .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .game.ov .panel{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--sf2)}
 .game.ov .panel.p-results{grid-column:1/-1}.game.ov .panel.p-results:not(.ready){display:none}
-.game.ov .nextb{display:none}
+.game.ov .nextb,.game.ov .backrow{display:none}
+#p-news:has(.backrow)>.row:last-child{display:none}
 .game.ov .mapgrid,.game.ov .cols{grid-template-columns:1fr}.game.ov .cols .c{border:0;padding:0}
 .game.ov #p-news,.game.ov #p-route{grid-column:1/-1}
 .game.ov #p-news{padding:0;border:0;background:none}
@@ -332,7 +333,19 @@ td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 <style>
 .rgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
 .dec{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.cause{font-size:13.5px;padding:4px 0}
+.cause{font-size:13.5px;padding:3px 0;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center}
+.ph.rh{justify-content:flex-start;gap:4px 12px}
+.h3r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px}.h3r h3{margin:0}
+.mini{min-height:30px;padding:2px 10px;font-size:12px;border-radius:999px;display:inline-flex;gap:4px;align-items:center}
+.mini[aria-expanded=true] .ti-chevron-down{transform:rotate(180deg)}
+.decs{border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin:4px 0 8px;font-size:13.5px}
+#railNext:empty{display:none}#railNext .pri{width:100%;min-height:50px;font-size:15px;box-shadow:0 6px 16px -8px var(--brand)}
+.wlist{list-style:none;padding:0;margin:4px 0;display:grid;gap:5px}
+.wl{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px}
+.wi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);color:var(--mut);font-size:15px}
+.wl.wk .wi{background:color-mix(in srgb,var(--route) 18%,transparent);color:var(--route)}
+.wlab{font-size:11px;font-weight:600;color:var(--mut);display:block;line-height:1.2}
+.wl.wk .wlab{color:var(--route)}
 .flip{background:var(--sf2);border:1px dashed var(--route);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13.5px;animation:flip .7s ease-out}
 @keyframes flip{from{transform:rotateX(80deg);opacity:0}to{transform:none;opacity:1}}
 .sealed{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut);margin-top:6px}
@@ -341,6 +354,7 @@ td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
     <div class="panel p-results" id="p-results" data-p="results"></div>
   </div>
   <aside class="rail" aria-label="Team and evidence">
+    <div id="railNext"></div>
     <div class="card"><b class="sm">How much the team trusts you</b><div class="team" id="team"></div></div>
     <div class="cork" id="boardWrap"><div class="bh"><i class="ti ti-pin" aria-hidden="true"></i> Evidence board · <span id="bcount">0</span></div><div id="board"></div></div>
   </aside></div>
@@ -515,6 +529,9 @@ details.doc>summary{cursor:pointer;font-weight:600;font-size:14px}
  body.ingame .panels{min-height:0;overflow:auto;padding-right:4px}
  body.ingame .rail{position:static;min-height:0}
  body.ingame .cork{flex:0 1 auto;min-height:0;overflow:auto}
+ body.ingame:not(:has(.game.ov)) #p-results.on{display:flex;flex-direction:column;min-height:100%;height:100%}
+ body.ingame #p-results .rmap{flex:1;min-height:210px;display:flex}
+ body.ingame #p-results .rmap svg{height:100%;width:100%}
  body.ingame .game.ov .panels{overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1.15fr);gap:10px;padding-right:0}
  body.ingame .game.ov .panel{min-height:0;overflow:auto}
  body.ingame .game.ov #p-news{overflow:visible}
@@ -550,7 +567,7 @@ const ROLES={
  board:{name:'Walter Okafor',title:'Independent board director',org:'Meridian board',job:'Oversee management and protect the company long-term',goal:'No surprises: the board never learns of a problem from the press, and reputation stays at 65 or more.',bg:'#FAC775',shirt:'#444441',skin:'#6E4A35',hair:'#B4B2A9',hs:'gray'},
  vendor:{name:'Lena Sato',title:'Risk analyst, Nyota Risk Intelligence',org:'Nyota',job:'Find hidden risks and keep your client',goal:'Stay credible: at least 3 Nyota queries run, and average trust of 55 or more.',bg:'#CECBF6',shirt:'#534AB7',skin:'#E8C4A0',hair:'#2C2C2A',hs:'short'},
  supplier:{name:'Victor Lim',title:'Key supplier network (the supplier in focus each quarter)',org:'Suppliers',job:'Keep Meridian\'s business and protect your secrets',goal:'Keep Meridian\'s business (dropped no more than once) and keep Halden Holdings out of the news.',bg:'#F5C4B3',shirt:'#993C1D',skin:'#D9A77E',hair:'#2C1B12',hs:'short'},
- journalist:{name:'Sam Ortega',title:'Investigative reporter, The Global Ledger',org:'The Global Ledger',job:'Find the truth and publish it responsibly',goal:'Publish a well-sourced story (strength 60+), give Meridian a right of reply, and see worker impact rise.',bg:'#F4C0D1',shirt:'#72243E',skin:'#B07A57',hair:'#3A2A1E',hs:'curly'}
+ journalist:{name:'Sam Ortega',title:'Investigative reporter, The Global Ledger',org:'The Global Ledger',job:'Find the truth and publish it responsibly',goal:'Publish a well-sourced story (strength 60+), give Meridian a right of reply, and see worker wellbeing rise.',bg:'#F4C0D1',shirt:'#72243E',skin:'#B07A57',hair:'#3A2A1E',hs:'curly'}
 };
 const ORDER=['sco','gc','board','vendor','supplier','journalist'];
 const SG={sco:'launch 70%+, cash above $400M',gc:'legal exposure Low',board:'no surprises, reputation 65+',vendor:'3+ queries, trust 55+',supplier:'keep the business, keep Halden quiet',journalist:'story 60+, right of reply, workers up'};
@@ -905,7 +922,7 @@ function renderKPIs(delta){const k=G.kpi;const RR=ROLES[G.role];$('#me').innerHT
   if(x==='w'){const n=Math.round(k.w/10);extra=`<div class="ppl" aria-hidden="true" style="--pc:${col}">${Array.from({length:10},(_,i)=>`<i class="ti ti-user${i<n?' f':''}"></i>`).join('')}</div>`;}
   else extra=`<div class="bar"><b style="width:${x==='c'?Math.min(100,k.c/6.5):k[x]}%;background:${col}"></b></div>`;
   const d=delta&&delta[x],gd=d>0;
-  return `<div class="kpi st-${st}${d?(gd?' fl-up':' fl-dn'):''}" data-k="${x}"><div class="l">${KN[x]}${x==='l'?' readiness':x==='g'?' exposure':x==='w'?' impact':''}</div><div class="v" style="color:${col}">${fmtK[x](k[x])}</div>${extra}${d?`<span class="d show ${gd?'up':'dn'}"><i class="ti ti-arrow-${d>0?'up':'down'}" aria-hidden="true"></i>${fmtD(x,d)}</span>`:''}</div>`}).join('');
+  return `<div class="kpi st-${st}${d?(gd?' fl-up':' fl-dn'):''}" data-k="${x}"><div class="l">${KN[x]}${x==='l'?' readiness':x==='g'?' exposure':x==='w'?' wellbeing':''}</div><div class="v" style="color:${col}">${fmtK[x](k[x])}</div>${extra}${d?`<span class="d show ${gd?'up':'dn'}"><i class="ti ti-arrow-${d>0?'up':'down'}" aria-hidden="true"></i>${fmtD(x,d)}</span>`:''}</div>`}).join('');
  if(delta&&!reduce)Object.entries(delta).forEach(([x,d])=>{if(x==='g'||!d)return;const el=$(`.kpi[data-k="${x}"] .v`);if(!el)return;const a=k[x]-d,b=k[x],t0=performance.now();const step=t=>{const f=Math.min((t-t0)/900,1),e=1-Math.pow(1-f,3);el.textContent=fmtK[x](a+(b-a)*e);if(f<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}
 
 /* ---------- steps ---------- */
@@ -918,7 +935,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-next]');if
 /* ---------- quarter flow ---------- */
 function startQuarter(q){G.q=q;G.step='news';G.time=ROUND;G.locked=false;G.action=null;G.advice=false;G.lean=null;G.sel=null;G.msgs=[];G.mid=false;G.midSeen=0;if($("#shockBar"))$("#shockBar").hidden=true;G.pend=[];G.res=null;G.timers.forEach(clearTimeout);G.timers=[];G.perm=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.perm[i],G.perm[j]]=[G.perm[j],G.perm[i]];}
  $('#hdrSub').textContent=`· Q${q+1} of 4 · ${QN[q]}`;$('#tval').textContent='5:00';$('#timer').classList.remove('low');
- renderKPIs();renderNews();renderRoute();renderTalkShell();renderTeam();renderBoard();renderLock();$('#p-results').innerHTML='';$('#p-results').classList.remove('ready');goStep('news');
+ renderKPIs();renderNews();renderRoute();renderTalkShell();renderTeam();renderBoard();renderLock();$('#p-results').innerHTML='';$('#railNext').innerHTML='';$('#p-results').classList.remove('ready');goStep('news');
  if(G.ov)startTalk();
  spinIn(q);}
 function spinIn(q){const o=$('#overlay');G.paused=true;o.innerHTML=`<div class="spin"><div class="mast">The Global Ledger</div><div class="rule"></div><div class="dl"><span>QUARTER ${q+1} EDITION</span><span>${NEWS[q].sec}</span><span>FICTIONAL NEWSPAPER</span></div><p class="hl" style="font-size:24px">${NEWS[q].hl}</p><p style="font-family:'Inter',sans-serif;font-size:13px;margin:14px 0 0;color:#3A362E">Quarter ${q+1}: ${QN[q]} · the clock starts when you continue</p><button class="pri" id="spinGo" style="margin-top:12px;background:#0F6E56;border-color:#0F6E56;color:#fff">Read the news</button></div>`;o.classList.add('on');
@@ -950,7 +967,7 @@ function caseHTML(){return `<div class="case" id="caseFile"><div class="row" sty
  <div class="tm" id="testimony"><div class="row" style="justify-content:space-between"><span style="font-size:12px;color:#854F0B"><i class="ti ti-quote" aria-hidden="true"></i> Worker testimony</span><span style="font-size:12px;color:#854F0B">Fictional composite · content note: describes coercion</span></div>
  <div id="tmBody" style="font-family:'Source Serif 4',serif;font-style:italic;font-size:15.5px;margin-top:6px">"They kept our passports in the office. I paid the agency four months of wages to get this job. During the rush we worked until the order was finished, even past midnight. If you complained, your name went on a list."</div>
  <div style="font-size:12px;color:#5F5E5A;margin-top:6px">Based on documented patterns, not a real person's words. <button id="skipTm" style="min-height:30px;padding:2px 8px;font-size:12px;background:#fff;color:#2C2C2A;border-color:#B4B2A9">Skip testimony</button></div></div></div>`;}
-function renderMidNews(){const m=$('#midNews');if(!m)return;m.innerHTML=`<div style="max-width:860px;margin:14px auto 0;color:var(--alert);font-weight:700;font-size:13px"><i class="ti ti-bolt" aria-hidden="true"></i> Just arrived, mid-round</div>${caseHTML()}`;const s=$('#skipTm');if(s)s.onclick=()=>{$('#tmBody').textContent='Testimony skipped.';};}
+function renderMidNews(){const m=$('#midNews');if(!m)return;m.innerHTML=`<div style="max-width:860px;margin:14px auto 0;color:var(--alert);font-weight:700;font-size:13px"><i class="ti ti-bolt" aria-hidden="true"></i> Just arrived, mid-round</div>${caseHTML()}<div class="row backrow" style="justify-content:flex-end;margin-top:10px"><button class="pri" data-next="lock"><i class="ti ti-arrow-back-up" aria-hidden="true"></i> Back to your decision</button></div>`;const s=$('#skipTm');if(s)s.onclick=()=>{$('#tmBody').textContent='Testimony skipped.';};}
 function midRound(){G.mid=true;renderMidNews();const op=$('#ovp');if(G.ov&&op)op.open=true;const sb=$('#shockBar');sb.hidden=false;sb.classList.remove('hit');void sb.offsetWidth;sb.classList.add('hit');deliverMid();renderSteps();}
 document.addEventListener('click',e=>{if(!e.target.closest('#shockGo'))return;$('#shockBar').hidden=true;if(G.ov){const op=$('#ovp');if(op)op.open=true;}else goStep('news');G.midSeen=1;renderSteps();setTimeout(()=>{const c=$('#caseFile');if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},60);});
 
@@ -1024,8 +1041,8 @@ function renderTalkShell(){const nb=G.ov?'':`<div class="row" style="justify-con
 function renderTeam(){const t=$('#team');if(!t)return;t.innerHTML=others().map(r=>{const v=G.trust[r],st=v>=60?'ok':v>40?'mid':'bad',col=RC[st],lab=v>=60?'Trusts you':v>40?'Neutral':'Wary';
  return `<div class="pt" id="pt-${r}" title="${ROLES[r].name}, ${r==='supplier'?SUPQ[G.q]:rt(r)} · trust ${v} of 100">${face(r,28)}<div class="pn"><b>${nm(r)}</b></div><span class="tv" style="color:${col};background:color-mix(in srgb,${col} 14%,transparent)">${lab} · ${v}</span><div class="tb"><b style="width:${v}%;background:${col}"></b></div></div>`}).join('');}
 function startTalk(){if(G.talkStarted===G.q)return;G.talkStarted=G.q;const list=MSG[G.q].filter(m=>m.f!==G.role&&m.to.includes(G.role)&&!m.mid);
- list.forEach((m,i)=>G.timers.push(setTimeout(()=>deliver(m),(reduce?200:900)+i*(reduce?300:3600))));
- G.timers.push(setTimeout(()=>{const t=$('#typing');if(t)t.remove();},(reduce?400:1100)+list.length*(reduce?300:3600)));}
+ list.forEach((m,i)=>G.timers.push(setTimeout(()=>deliver(m),(reduce?200:900)+i*(reduce?300:2200))));
+ G.timers.push(setTimeout(()=>{const t=$('#typing');if(t)t.remove();},(reduce?400:1100)+list.length*(reduce?300:2200)));}
 function deliverMid(){MSG[3].filter(m=>m.mid&&m.f!==G.role&&m.to.includes(G.role)).forEach(m=>deliver(m));}
 function deliver(m,force){const f=$('#feed');if(!f||(G.locked&&!force))return;const id=G.msgs.length;G.msgs.push({m,ans:null});const R=ROLES[m.f];const nm=m.f==='supplier'?SUPQ[G.q]:R.name+' · '+R.title.split(',')[0].split('(')[0];
  const el=document.createElement('div');el.className='msg';el.id='m'+id;el.innerHTML=`<div>${face(m.f,40)}</div><div><div class="hint">${nm}</div><div class="tx">${m.t}</div><div class="rp">${m.r.map((r,j)=>`<button data-m="${id}" data-r="${j}">${r.t}${r.leak?' <i class="ti ti-alert-triangle" title="Could leak" aria-label="could leak"></i>':''}</button>`).join('')}</div></div>`;
@@ -1097,15 +1114,17 @@ function computeResults(){const q=G.q;const picks={};ORDER.forEach(r=>picks[r]=r
 function renderResults(){const q=G.q,R=G.res;const whoLines=ORDER.map(r=>DEC[q][r].o[R.picks[r]].who).filter((w,i,a)=>w&&!/No one is affected/.test(w)&&a.indexOf(w)===i);
  const sealed=G.delayed.filter(d=>d.from===q).map(d=>`<div class="sealed"><i class="ti ti-mail" aria-hidden="true"></i> Sealed: one consequence of this quarter's decisions opens in Q${d.q+1}.</div>`).join('');
  const last=q===3;
- $('#p-results').innerHTML=`<div class="ph"><div><h2>Results · Q${q+1}</h2><span class="hint">Your decision counts fully; each other role's counts half</span></div>${last?'<button class="pri" id="toDebrief">See your debrief <i class="ti ti-arrow-right" aria-hidden="true"></i></button>':`<button class="pri" id="nextQ">Start Q${q+2}: ${QN[q+1]} <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`}</div>
+ $('#p-results').innerHTML=`<div class="ph rh"><h2>Results · Q${q+1}</h2><span class="hint">Your decision counts fully; each other role's counts half</span></div>
  <div class="rgrid"><div>${R.fired.map(d=>`<div class="flip"><b><i class="ti ti-mail-opened" aria-hidden="true"></i> Delayed effect opens</b><div style="margin-top:4px">${d.t}</div><div class="chips" style="margin-top:6px">${chips(d.k)}</div></div>`).join('')}
- <h3>Why the indicators moved</h3>${R.causes.map(([t,d])=>`<div class="cause">${t}<div class="chips" style="margin-top:3px">${chips(d)}</div></div>`).join('')||'<p class="sm mut">No changes.</p>'}
- <details class="x"><summary>Decisions by all six roles</summary><div class="bd">${ORDER.map(r=>{const o=DEC[q][r].o[R.picks[r]];return `<div class="dec">${face(r,32)}<div><b>${r===G.role?'You':r==='supplier'?SUPQ[q].split(' (')[0]:ROLES[r].name}</b> <span class="hint">${r==='supplier'?SUPQ[q].split(' (')[0]:rt(r)}</span><br>${o.t}</div></div>`}).join('')}</div></details></div>
- <div><h3>Who's affected</h3><ul class="sm" style="padding-left:18px;margin:4px 0">${whoLines.map(w=>`<li>${w}</li>`).join('')||'<li>No one directly this quarter.</li>'}</ul>
+ <div class="h3r"><h3>Why the indicators moved</h3><button class="mini" id="decBtn" aria-expanded="false" aria-controls="decList"><i class="ti ti-users" aria-hidden="true"></i> Decisions by all six roles <i class="ti ti-chevron-down" aria-hidden="true"></i></button></div>
+ <div class="bd decs" id="decList" hidden>${ORDER.map(r=>{const o=DEC[q][r].o[R.picks[r]];return `<div class="dec">${face(r,32)}<div><b>${r===G.role?'You':r==='supplier'?SUPQ[q].split(' (')[0]:ROLES[r].name}</b> <span class="hint">${r==='supplier'?SUPQ[q].split(' (')[0]:rt(r)}</span><br>${o.t}</div></div>`}).join('')}</div>${R.causes.map(([t,d])=>`<div class="cause"><span>${t}</span><span class="chips">${chips(d)}</span></div>`).join('')||'<p class="sm mut">No changes.</p>'}</div>
+ <div><h3>Who's affected</h3><ul class="wlist">${whoLines.map(whoLi).join('')||'<li class="wl">No one directly this quarter.</li>'}</ul>
  ${sealed}<p class="hint" style="margin:8px 0 0"><i class="ti ti-books" aria-hidden="true"></i> The real case behind this quarter is now open in the research library.</p></div></div>
  <div class="mapbox rmap" id="mapR" style="margin-top:14px"></div><p class="hint" style="margin:4px 0">${G.speed>1?'The ship speeds up: the team pushed for speed.':G.speed<1?'The ship slows: the team chose caution.':'The ship keeps its pace.'}</p>
  `;
  drawMap($('#mapR'),q,{id:'r',nofog:true,speed:G.speed});
+ $('#railNext').innerHTML=last?'<button class="pri" id="toDebrief">See your debrief <i class="ti ti-arrow-right" aria-hidden="true"></i></button>':`<button class="pri" id="nextQ">Start Q${q+2}: ${QN[q+1]} <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`;
+ $('#decBtn').onclick=()=>{const l=$('#decList'),o=l.hidden;l.hidden=!o;$('#decBtn').setAttribute('aria-expanded',o);};
  const nq=$('#nextQ');if(nq)nq.onclick=()=>startQuarter(q+1);const td=$('#toDebrief');if(td)td.onclick=()=>{G.over=true;$('#timer').hidden=true;$('#hdrSub').textContent='· Debrief';show('debrief');renderDebrief();};}
 
 /* ---------- overview toggle ---------- */
@@ -1167,15 +1186,17 @@ function viewsHTML(){const k=G.kpi,ev=G.ev.length,avg=Math.round(others().reduce
   board:()=>{const ok=!G.surprise&&k.r>=65;return [ok,ok?`Reputation held at ${L(Math.round(k.r))}, and the board never learned about a problem from the newspaper first.`:G.surprise?`I read about our own supply chain in the Global Ledger before anyone told me. That can't happen again.`:`Reputation fell to ${L(Math.round(k.r))}. Investors will ask the board how we let that happen.`];},
   vendor:()=>{const ok=ev>=3||G.linkFound;return [ok,G.linkFound?`We traced Halden Holdings behind two of Meridian's suppliers. That's the kind of finding clients hire Nyota for.`:ok?`${L(ev)} pieces of Nyota evidence were on the table when decisions were made. That's how this is supposed to work.`:`Meridian collected ${L(ev)} piece${ev===1?'':'s'} of evidence all year. Most of what we could have found was never asked for.`];},
   supplier:()=>{const ok=G.drops<=1&&!G.linkPublished;return [ok,ok?`Meridian kept our contracts${G.drops?' (it dropped us once)':''}, and Halden Holdings stayed out of print.`:G.linkPublished?`Halden Holdings is in the newspaper now. Our owners are not happy, and other buyers are calling.`:`Meridian dropped us ${L(G.drops)} times this year. We'll be looking for steadier customers.`];},
-  journalist:()=>{const ok=G.story>=60&&k.w>START.w;return [ok,ok?`Story strength ${L(G.story)}, and worker impact ended at ${L(Math.round(k.w))}, up from ${START.w}. The reporting changed something.`:G.story<60?`Story strength ${L(G.story)}. I couldn't get enough on the record to publish what I believe happened.`:`The story ran, but worker impact ended at ${L(Math.round(k.w))}. Publishing didn't make life better for the people in it.`];}
+  journalist:()=>{const ok=G.story>=60&&k.w>START.w;return [ok,ok?`Story strength ${L(G.story)}, and worker wellbeing ended at ${L(Math.round(k.w))}, up from ${START.w}. The reporting changed something.`:G.story<60?`Story strength ${L(G.story)}. I couldn't get enough on the record to publish what I believe happened.`:`The story ran, but worker wellbeing ended at ${L(Math.round(k.w))}. Publishing didn't make life better for the people in it.`];}
  };
  const NEAR={sco:()=>k.l>=60&&k.c>=350,gc:()=>k.g<=50,board:()=>G.surprise?k.r>=65:k.r>=55,vendor:()=>ev>=1,supplier:()=>!G.linkPublished&&G.drops<=2,journalist:()=>G.story>=40||k.w>START.w};
  const tl=t=>t>=60?'You were straight with me, and that mattered.':t<=40?"I'm still not sure you were straight with me.":"You and I kept it professional.";
  return `<h2 class="dh">How the team sees it</h2><p class="sm mut" style="margin:0 0 10px">Each role judges the year by its own private goal. Average trust in you: ${avg}.</p>
  <div class="views">${others().map(r=>{const [ok,q]=V[r]();const lv=ok?'pos':NEAR[r]()?'mid':'neg';const R=ROLES[r];return `<div class="view-c ${lv}"><div class="who">${face(r,40)}<div><b>${R.name}</b><div class="hint">${rt(r)}</div></div></div><span class="vv">${lv==='pos'?'<i class="ti ti-mood-smile" aria-hidden="true"></i> Satisfied':lv==='mid'?'<i class="ti ti-mood-empty" aria-hidden="true"></i> Mixed feelings':'<i class="ti ti-mood-sad" aria-hidden="true"></i> Disappointed'}</span><p class="vq">"${q}"</p><p class="vt">${tl(G.trust[r])}</p></div>`}).join('')}</div>`;}
-function impactHTML(){const tot={};const who=[];G.log.forEach((l,q)=>{const o=DEC[q][G.role].o[l.pick];Object.entries(o.k||{}).forEach(([x,v])=>tot[x]=(tot[x]||0)+v);if(o.who&&!/No one is affected/.test(o.who))who.push(`<b>Q${q+1}:</b> ${o.who.replace(/\.?$/,'.')}`);});
- const w=tot.w||0,wl=w>0?`On balance they left workers better off (worker impact +${w}).`:w<0?`On balance they cost workers (worker impact −${Math.abs(w)}).`:'On their own they did not change worker impact.';
- return `<h2 class="dh">Your impact</h2><div class="imp"><div><div class="hint" style="margin-bottom:6px">Your four decisions, counted on their own, moved Meridian by</div><div class="chips">${chips(tot)}</div><p class="sm" style="margin:10px 0 0">${wl} Other roles' choices, your Talk replies and delayed effects come on top of this.</p></div><div><div class="hint" style="margin-bottom:4px">Who felt your decisions</div><ul class="sm">${who.map(w=>`<li>${w}</li>`).join('')||'<li>No one directly.</li>'}</ul></div></div>`;}
+const WHO=[[/miner|mine/i,'pick','Miners',1],[/worker|line |shifts|Your line|workers/i,'tool','Workers',1],[/Readers/i,'news','The public'],[/Customers|Retail/i,'shopping-cart','Customers'],[/board|Investors/i,'building-bank','Board and investors'],[/Researchers|Auditors/i,'search','Watchdogs'],[/sales|Management|Compliance|staff|Incentives/i,'briefcase','Meridian staff'],[/Lumen|Kestrel|supplier/i,'building-factory-2','Business partners'],[/Meridian/i,'building','Meridian']];
+const whoLi=w=>{const m=WHO.find(x=>x[0].test(w))||[0,'users','People'];return `<li class="wl${m[3]?' wk':''}"><span class="wi"><i class="ti ti-${m[1]}" aria-hidden="true"></i></span><span><span class="wlab">${m[2]}</span>${w}</span></li>`;};
+function impactHTML(){const tot={};const who=[];G.log.forEach((l,q)=>{const o=DEC[q][G.role].o[l.pick];Object.entries(o.k||{}).forEach(([x,v])=>tot[x]=(tot[x]||0)+v);if(o.who&&!/No one is affected/.test(o.who))who.push([q,o.who.replace(/\.?$/,'.')]);});
+ const w=tot.w||0,wl=w>0?`On balance they left workers better off (worker wellbeing +${w}).`:w<0?`On balance they cost workers (worker wellbeing −${Math.abs(w)}).`:'On their own they did not change worker wellbeing.';
+ return `<h2 class="dh">Your impact</h2><div class="imp"><div><div class="hint" style="margin-bottom:6px">Your four decisions, counted on their own, moved Meridian by</div><div class="chips">${chips(tot)}</div><p class="sm" style="margin:10px 0 0">${wl} Other roles' choices, your Talk replies and delayed effects come on top of this.</p></div><div><div class="hint" style="margin-bottom:4px">Who felt your decisions</div><ul class="wlist">${who.map(([q,w])=>whoLi(`<b>Q${q+1}:</b> ${w}`)).join('')||'<li class="wl">No one directly.</li>'}</ul></div></div>`;}
 function renderDebrief(){const k=G.kpi,met=goalMet();const el=$('#v-debrief');
  el.innerHTML=`<div class="dhead"><div><h1>Debrief: your launch year</h1><p class="lead">You played <b>${ROLES[G.role].name}</b>, ${ROLES[G.role].title}. Here's how Meridian finished, and how you did against your private goal.</p></div><button class="pri" id="again"><i class="ti ti-refresh" aria-hidden="true"></i> Play another role</button></div>
  <div class="score">${['c','l','g','w','r'].map(x=>{const st=RAG[x](k[x]),d=Math.round(k[x]-START[x]),gd=d>0;return `<div class="kpi sc st-${st}" style="border-top-color:${RC[st]}"><div class="l">${KN[x]}</div><div class="v" style="color:${RC[st]}">${fmtK[x](k[x])}</div><div class="dd ${d?(gd?'up':'dn'):''}">${d?`<i class="ti ti-arrow-${d>0?'up':'down'}" aria-hidden="true"></i>${fmtD(x,d)}`:'No change'}<span class="hint"> · start ${fmtK[x](START[x])}</span></div></div>`}).join('')}</div>
