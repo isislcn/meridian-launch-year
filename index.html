@@ -56,8 +56,8 @@ a{color:var(--brand)}
 @media(max-width:440px){.ib span{display:none}}
 </style>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="#1D9E75"><rect x="3" y="17" width="7" height="3" rx="1"/><rect x="3" y="26" width="7" height="3" rx="1"/><rect x="3" y="35" width="7" height="3" rx="1"/><rect x="3" y="44" width="7" height="3" rx="1"/><rect x="54" y="17" width="7" height="3" rx="1"/><rect x="54" y="26" width="7" height="3" rx="1"/><rect x="54" y="35" width="7" height="3" rx="1"/><rect x="54" y="44" width="7" height="3" rx="1"/></g><rect x="10" y="10" width="44" height="44" rx="8" fill="#0F6E56"/><polyline points="19,44 19,22 32,35 45,22 45,44" fill="none" stroke="#FAC775" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#E1F5EE" stroke="#FAC775" stroke-width="1.5"><circle cx="19" cy="44" r="3.2"/><circle cx="19" cy="22" r="3.2"/><circle cx="32" cy="35" r="3.2"/><circle cx="45" cy="22" r="3.2"/><circle cx="45" cy="44" r="3.2"/></g></svg>
-  <span>Meridian <small id="hdrSub">· The launch year</small></span></div>
+  <a class="brand" href="./" id="homeLink" title="Back to the start"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="#1D9E75"><rect x="3" y="17" width="7" height="3" rx="1"/><rect x="3" y="26" width="7" height="3" rx="1"/><rect x="3" y="35" width="7" height="3" rx="1"/><rect x="3" y="44" width="7" height="3" rx="1"/><rect x="54" y="17" width="7" height="3" rx="1"/><rect x="54" y="26" width="7" height="3" rx="1"/><rect x="54" y="35" width="7" height="3" rx="1"/><rect x="54" y="44" width="7" height="3" rx="1"/></g><rect x="10" y="10" width="44" height="44" rx="8" fill="#0F6E56"/><polyline points="19,44 19,22 32,35 45,22 45,44" fill="none" stroke="#FAC775" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#E1F5EE" stroke="#FAC775" stroke-width="1.5"><circle cx="19" cy="44" r="3.2"/><circle cx="19" cy="22" r="3.2"/><circle cx="32" cy="35" r="3.2"/><circle cx="45" cy="22" r="3.2"/><circle cx="45" cy="44" r="3.2"/></g></svg>
+  <span>Meridian <small id="hdrSub">· The launch year</small></span></a>
   <div class="tools">
     <span class="timer" id="timer" hidden><i class="ti ti-hourglass-high" aria-hidden="true"></i> <span id="tval">4:00</span><span class="tl-l"> left</span></span>
     <button class="ib" id="ovBtn" hidden aria-pressed="false"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span>Overview</span></button>
@@ -108,7 +108,7 @@ h3{font-size:17px;margin:0 0 6px}
     <g fill="#2E4A44" opacity=".85"><path d="M960 400V250h12v150M905 262h160M972 262l64 44M935 400V300h8v100"/><rect x="1040" y="352" width="120" height="48"/><rect x="1060" y="330" width="80" height="22"/></g>
     <g stroke="#2E4A44" stroke-width="5" fill="none" opacity=".85"><path d="M966 400V250M905 262h160M972 262l64 44M940 400V300M1110 400V280M1080 290h80"/></g>
     <g class="wv1"><path d="M0 0q25 -7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V200H0z" transform="translate(0,392)" fill="var(--seaH)" opacity=".7"/></g>
-    <g class="ship"><g class="shipg" transform="translate(640,336) scale(.8)"><g class="bob">
+    <g class="ship"><g class="shipg" transform="translate(585,318) scale(.98)"><g class="bob">
       <path d="M0 64h560l-34 44H40z" fill="#0C447C" stroke="#fff" stroke-width="2"/>
       <path d="M8 90h548l-14 18H40z" fill="#E24B4A"/>
       <g class="cargo" font-family="Archivo,sans-serif" font-weight="800" font-size="10.5" letter-spacing=".6" fill="#fff"><rect x="40" y="32" width="92" height="32" fill="#378ADD" stroke="#fff" stroke-width="1.5"/><g transform="translate(50,38)" fill="none" stroke="#fff" stroke-width="1.6"><rect width="14" height="20" rx="1.2"/><path d="M0 6.7h14M0 13.3h14"/></g><g fill="#fff"><circle cx="53" cy="41.4" r="1"/><circle cx="53" cy="48" r="1"/><circle cx="53" cy="54.7" r="1"/></g><text x="72" y="53">FORGE</text><rect x="132" y="32" width="36" height="32" fill="#EF9F27" stroke="#fff" stroke-width="1.5"/><g stroke="rgba(0,0,0,.18)" stroke-width="1"><path d="M138 35v26"/><path d="M144 35v26"/><path d="M150 35v26"/><path d="M156 35v26"/><path d="M162 35v26"/></g><rect x="168" y="32" width="90" height="32" fill="#1D9E75" stroke="#fff" stroke-width="1.5"/><g transform="translate(177,41)" fill="none" stroke="#fff" stroke-width="1.7"><rect width="17" height="11" rx="1.2"/><path d="M-3 14h23" stroke-width="2.2" stroke-linecap="round"/></g><text x="204" y="53">ATLAS</text><rect x="258" y="32" width="30" height="32" fill="#D85A30" stroke="#fff" stroke-width="1.5"/><g stroke="rgba(0,0,0,.18)" stroke-width="1"><path d="M264 35v26"/><path d="M270 35v26"/><path d="M276 35v26"/><path d="M282 35v26"/></g><rect x="288" y="32" width="88" height="32" fill="#D85A30" stroke="#fff" stroke-width="1.5"/><g transform="translate(298,38)" fill="none" stroke="#fff" stroke-width="1.6"><rect width="14" height="20" rx="1.2"/><path d="M0 6.7h14M0 13.3h14"/></g><g fill="#fff"><circle cx="301" cy="41.4" r="1"/><circle cx="301" cy="48" r="1"/><circle cx="301" cy="54.7" r="1"/></g><text x="320" y="53">FORGE</text><rect x="64" y="0" width="90" height="32" fill="#D85A30" stroke="#fff" stroke-width="1.5"/><g transform="translate(73,9)" fill="none" stroke="#fff" stroke-width="1.7"><rect width="17" height="11" rx="1.2"/><path d="M-3 14h23" stroke-width="2.2" stroke-linecap="round"/></g><text x="100" y="21">ATLAS</text><rect x="154" y="0" width="44" height="32" fill="#1D9E75" stroke="#fff" stroke-width="1.5"/><g stroke="rgba(0,0,0,.18)" stroke-width="1"><path d="M160 3v26"/><path d="M166 3v26"/><path d="M172 3v26"/><path d="M178 3v26"/><path d="M184 3v26"/><path d="M190 3v26"/></g><rect x="198" y="0" width="92" height="32" fill="#EF9F27" stroke="#fff" stroke-width="1.5"/><g transform="translate(208,6)" fill="none" stroke="#fff" stroke-width="1.6"><rect width="14" height="20" rx="1.2"/><path d="M0 6.7h14M0 13.3h14"/></g><g fill="#fff"><circle cx="211" cy="9.4" r="1"/><circle cx="211" cy="16" r="1"/><circle cx="211" cy="22.7" r="1"/></g><text x="230" y="21">FORGE</text><rect x="290" y="0" width="58" height="32" fill="#378ADD" stroke="#fff" stroke-width="1.5"/><g stroke="rgba(0,0,0,.18)" stroke-width="1"><path d="M296 3v26"/><path d="M302 3v26"/><path d="M308 3v26"/><path d="M314 3v26"/><path d="M320 3v26"/><path d="M326 3v26"/><path d="M332 3v26"/><path d="M338 3v26"/><path d="M344 3v26"/></g></g><g transform="translate(176,72)"><rect width="16" height="16" rx="3" fill="#FAC775"/><polyline points="4,12.5 4,4.5 8,9 12,4.5 12,12.5" fill="none" stroke="#0C447C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><text x="198" y="86" font-family="Archivo,sans-serif" font-weight="900" font-size="15.5" letter-spacing="4" fill="#fff">MERIDIAN</text>
@@ -1042,7 +1042,7 @@ body.crit::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8
 </style>
 <style id="tabletop7">
 /* realistic fog */
-.fogc{fill:var(--fog);opacity:.96}.fogk ellipse{fill:var(--fog);opacity:.97}
+.fogc{fill:var(--fog);opacity:.74}.fogk ellipse{fill:var(--fog);opacity:.72}
 .fogb .f1{animation:fg1 11s ease-in-out infinite alternate}
 .fogb .f2{animation:fg2 13s ease-in-out infinite alternate}
 .fogb .f3{animation:fg3 9s ease-in-out infinite alternate}
@@ -1142,14 +1142,13 @@ body.untimed #timer{display:none!important}
  #p-lock .ctx{margin:2px 0 6px;font-size:13.5px;line-height:1.35}
  #p-lock .acts{gap:6px;margin:0 0 4px}
  #p-lock .acts button{padding:5px 11px;font-size:13px}
- #p-lock .ntab{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:12px;border-radius:999px;padding:9px 26px;margin:6px 0 8px}
- #p-lock .nseats{padding:0;gap:4px}
- #p-lock .seat{flex-direction:row;justify-content:center;gap:5px}
- #p-lock .seat b{margin:0;font-size:12px}
+ #p-lock .ntab{border-radius:50%/46%;padding:12px 8% 14px;margin:6px 0 8px}
+ #p-lock .nseats{padding:0 2%;gap:4px}
+ #p-lock .seat b{margin-top:2px;font-size:12px}
  #p-lock .seat .sst{display:none}
- #p-lock .seat>svg{width:28px;height:28px}
- #p-lock .scard{width:14px;height:20px;margin:0;border-width:1.5px;border-radius:3px}
- #p-lock .ntab .mine{margin:0;padding:8px 10px;font-size:12px;min-height:0}
+ #p-lock .seat>svg{width:32px;height:32px}
+ #p-lock .scard{width:16px;height:22px;margin-top:3px;border-width:1.5px;border-radius:3px}
+ #p-lock .ntab .mine{width:min(64%,440px);margin:8px auto 0;padding:6px 14px;font-size:12px;min-height:0}
  #p-lock .opts{gap:10px}
  #p-lock .opt{padding:9px 11px}
  #p-lock .opt h4{font-size:14px;margin:0 0 2px;line-height:1.25}
@@ -1175,8 +1174,6 @@ body.untimed #timer{display:none!important}
  #p-results .mseat>svg{width:26px;height:26px}
  #p-results .mseat .mt{margin:0 0 3px}
  body.ingame #p-results .rmap{min-height:110px}
- #p-talk .feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
- #p-talk .feed>:not(.msg),#p-talk .feed>.msg.done{grid-column:1/-1}
  /* Q4: once the case file lands, the paper folds to its headline */
  #p-news:has(#caseFile) .paper .lead2,#p-news:has(#caseFile) .paper .dk{display:none}
  #p-news:has(#caseFile) .paper{padding-bottom:10px}
@@ -1207,6 +1204,54 @@ body.untimed #timer{display:none!important}
 }
 @media(min-width:1000px){body:has(#v-howto.on) .wrap{padding-bottom:12px}}
 @media(min-width:1000px) and (max-height:760px){#v-howto .rhead{margin-bottom:4px}#v-howto .rhead h1{font-size:42px}.hgrid .sm{font-size:12.5px;line-height:1.36}.hgrid #roleTable td{padding:2px 6px}}
+</style>
+<style id="tabletop14">
+/* cover */
+@media(min-width:761px){
+ .clabel{max-width:min(440px,52%)!important}
+ .cstamp{right:-92px!important;top:-20px!important}
+}
+/* talk: two columns, each new message goes to the shorter one */
+.tcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.tcol{display:grid;gap:8px;align-content:start;min-width:0}
+#p-lock .acts{align-items:center}
+#actNote{font-style:italic;align-self:center}
+/* lock table */
+.srole{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:#CFE6DC;opacity:.9}
+.srole .ti{font-size:12px}
+.ntab .mine{display:flex;align-items:center;justify-content:center;gap:14px}
+.myf{display:inline-flex;align-items:center;gap:6px;color:#FFE7B0}
+.myf b{font-size:12.5px}
+.myf svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+/* results: compact impact list, map below at a steady size */
+body.ingame:not(:has(.game.ov)) #p-results.on{height:auto}
+body.ingame #p-results .rmap{flex:none!important;height:240px;min-height:0!important}
+#p-results .wlist{gap:3px}
+#p-results .wlist li{font-size:13px;line-height:1.3}
+#p-results h3{margin:4px 0 4px}
+/* shorter laptops: you and the play area sit at the head of the oval */
+@media(min-width:761px) and (max-height:860px){
+ #p-lock .ntab{display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:center;gap:10px;padding:8px 5% 9px}
+ #p-lock .seat>svg{width:26px;height:26px}
+ #p-lock .scard{width:13px;height:18px;margin-top:2px}
+ #p-lock .ntab .mine{width:auto;margin:0;flex-direction:column;gap:3px;padding:6px 8px;text-align:center}
+ #p-lock .myf svg{width:28px;height:28px}
+}
+/* breaking news pop-up */
+#brk{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(4,22,17,.66);backdrop-filter:blur(2px)}
+#brk[hidden]{display:none}
+.brkbox{width:min(820px,100%);max-height:calc(100dvh - 40px);overflow:auto;animation:brkIn .55s cubic-bezier(.2,1.1,.4,1)}
+.brkbox .case{margin:0}
+.brkhd{color:#FFB9AE;font-weight:700;font-size:13px;margin:0 0 6px;letter-spacing:.02em}
+@keyframes brkIn{from{transform:scale(.86) rotate(-2deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.brkbox{animation:none}}
+.brkline{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:860px;margin:12px auto 0;padding:8px 12px;border-radius:8px;background:#FFF3D6;border:1px solid #E7C77A;color:#6B2A1A;font-size:13px}
+/* theme toggle: square, icon centred */
+#themeBtn{width:40px;height:40px;padding:0;justify-content:center;align-items:center;gap:0}
+#themeBtn i{font-size:16px;line-height:1;margin:0}
+/* brand link */
+a.brand{color:inherit;text-decoration:none}
+a.brand:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 </style>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="New quarter"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1291,16 +1336,16 @@ const MAPS=[
   {c:[30.06,-1.95],l:'Rwanda',dx:0,dy:20,a:'middle',tier:4,name:'Ore trader',place:'Kigali, Rwanda',role:'Exports coltan to Asia',owner:'Private trading house'},
   {c:[39.29,-6.82],l:'Dar es Salaam',dx:0,dy:22,a:'middle',tier:3,name:'Port of Dar es Salaam',place:'Tanzania',role:'Export port',owner:'Port authority'},
   {c:[116,29.7],l:'Smelter · Jiangxi',dx:-10,dy:-14,a:'end',tier:3,name:'Jiangxi Tantal Works',place:'Jiujiang, Jiangxi, China',role:'Tantalum smelter (tier 3)',owner:'Private; named in lawsuit'}]},
-{zones:[{c:[87.6,43.8],rx:46,ry:30,k:'ctrl',l:'Forced-labor import ban region',ly:44},{c:[-118.2,33.7],rx:30,ry:22,k:'bar',l:''}],cap:'Aluminum moves from an unverified smelter to the casing plant, to assembly in Vietnam, then across the Pacific. Customs holds it in Los Angeles.',end:'anchor',
+{zones:[{c:[87.6,43.8],rx:46,ry:30,k:'ctrl',l:'Forced-labor import ban region',ly:-48},{c:[-118.2,33.7],rx:30,ry:22,k:'bar',l:''}],cap:'Aluminum moves from an unverified smelter to the casing plant, to assembly in Vietnam, then across the Pacific. Customs holds it in Los Angeles.',end:'anchor',
  segs:[{c:[[87.6,43.8],[113.3,23.1]],d:1},{c:[[113.3,23.1],[106.7,20.9]]},{c:[[106.7,20.9],[107.5,19],[109.5,17.3],[113,18.8],[118,20.3],[122,21.2],[130,25],[145,30],[180,33],[-140,34],[-118.2,33.7]],sea:1}],
  nodes:[{c:[87.6,43.8],l:'Smelter ?',dx:0,dy:-16,a:'middle',tier:4,name:'Aluminum smelter',place:'Western China',role:'Primary aluminum (tier 4)',owner:'Appears on the UFLPA Entity List'},
   {c:[113.3,23.1],l:'Ridgeway Casings',dx:10,dy:-14,a:'start',tier:3,name:'Ridgeway Casings',place:'Guangdong, China',role:'Aluminum laptop casings (tier 3)',owner:'Halden Holdings, 70%'},
   {c:[106.7,20.9],l:'Assembly · Vietnam',dx:-10,dy:20,a:'end',tier:1,name:'Meridian assembly partner',place:'Haiphong, Vietnam',role:'Final assembly (tier 1)',owner:'Listed contract manufacturer'},
-  {c:[-118.2,33.7],l:'Port of LA · held',dx:0,dy:26,a:'middle',tier:1,bad:1,name:'Port of Los Angeles',place:'California',role:'40,000 laptops detained by CBP',owner:'—'}]},
+  {c:[-118.2,33.7],l:'Port of LA · held',dx:0,dy:40,a:'middle',tier:1,bad:1,name:'Port of Los Angeles',place:'California',role:'40,000 laptops detained by CBP',owner:'—'}]},
 {zones:[{c:[56.4,26.4],rx:42,ry:30,k:'storm',l:'Storm and shipping disruption',ly:52,lx:30}],cap:'Helium for the Taiwan foundry leaves Qatar, but the Strait of Hormuz is disrupted. The planned route east is on hold.',end:'blocked',
  segs:[{c:[[51.55,25.9],[54,26.6],[56.4,26.4]],sea:1},{c:[[56.4,26.4],[58.5,24.5],[61,22],[66,18],[73,10],[80,3.5],[92,5.8],[96.5,6.3],[99.5,3.8],[103.6,1.3],[108,5],[112,13],[117,21],[119.5,23.2],[120.97,24.8]],d:1},{c:[[103.7,1.5],[120.97,24.8]],d:1}],
- nodes:[{c:[51.55,25.9],l:'Helium · Qatar',dx:0,dy:24,a:'middle',tier:4,name:'Helium plant',place:'Ras Laffan, Qatar',role:'About a third of world helium supply',owner:'State-owned'},
-  {c:[56.4,26.4],l:'Hormuz · disrupted',dx:14,dy:-18,a:'start',tier:4,bad:1,x:1,name:'Strait of Hormuz',place:'Between Iran and Oman',role:'Shipping lane disrupted',owner:'—'},
+ nodes:[{c:[51.55,25.9],l:'Helium · Qatar',dx:0,dy:24,a:'middle',tier:4,pub:1,name:'Helium plant',place:'Ras Laffan, Qatar',role:'About a third of world helium supply',owner:'State-owned'},
+  {c:[56.4,26.4],l:'Hormuz · disrupted',dx:36,dy:-18,a:'start',tier:4,bad:1,x:1,name:'Strait of Hormuz',place:'Between Iran and Oman',role:'Shipping lane disrupted',owner:'—'},
   {c:[120.97,24.8],l:'Foundry · Taiwan',dx:-10,dy:-14,a:'end',tier:2,name:'Foundry partner',place:'Hsinchu, Taiwan',role:'Makes Meridian chips (tier 2)',owner:'Listed foundry'},
   {c:[103.7,1.5],l:'Kestrel Semi · Johor',dx:12,dy:18,a:'start',tier:2,name:'Kestrel Semi',place:'Johor, Malaysia',role:'Backup chip supplier',owner:'Private; uses a labor agency'}]}
 ];
@@ -1673,8 +1718,18 @@ function caseHTML(){return `<div class="case" id="caseFile"><div class="row" sty
  <div class="tm" id="testimony"><div class="row" style="justify-content:space-between"><span style="font-size:12px;color:#854F0B"><i class="ti ti-quote" aria-hidden="true"></i> Worker testimony</span><span style="font-size:12px;color:#854F0B">Fictional composite · content note: describes coercion</span></div>
  <div id="tmBody" style="font-family:'Source Serif 4',serif;font-style:italic;font-size:15.5px;margin-top:6px">"They kept our passports in the office. I paid the agency four months of wages to get this job. During the rush we worked until the order was finished, even past midnight. If you complained, your name went on a list."</div>
  <div style="font-size:12px;color:#5F5E5A;margin-top:6px">Based on documented patterns, not a real person's words. <button id="skipTm" style="min-height:30px;padding:2px 8px;font-size:12px;background:#fff;color:#2C2C2A;border-color:#B4B2A9">Skip testimony</button></div></div></div>`;}
-function renderMidNews(){const m=$('#midNews');if(!m)return;m.innerHTML=`<div style="max-width:860px;margin:14px auto 0;color:var(--alert);font-weight:700;font-size:13px"><i class="ti ti-bolt" aria-hidden="true"></i> Just arrived, mid-round</div>${caseHTML()}<div class="row backrow" style="justify-content:flex-end;margin-top:10px"><button class="pri" data-next="lock"><i class="ti ti-arrow-back-up" aria-hidden="true"></i> Back to your decision</button></div>`;const s=$('#skipTm');if(s)s.onclick=()=>{$('#tmBody').textContent='Testimony skipped.';};}
-function midRound(){G.mid=true;renderMidNews();const op=$('#ovp');if(G.ov&&op)op.open=true;const sb=$('#shockBar');sb.hidden=false;sb.classList.remove('hit');void sb.offsetWidth;sb.classList.add('hit');deliverMid();renderSteps();}
+function renderMidNews(){const m=$('#midNews');if(!m)return;m.innerHTML=`<div class="brkline"><span><i class="ti ti-bolt" aria-hidden="true"></i> <b>Breaking, mid-round:</b> the Global Ledger's case file on Kestrel Semi.</span><button class="ib" id="brkRe">Read the case file</button></div>`;}
+function openBrk(){let b=$('#brk');if(!b){b=document.createElement('div');b.id='brk';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label','Breaking news');document.body.appendChild(b);}
+ b.innerHTML=`<div class="brkbox"><div class="brkhd"><i class="ti ti-bolt" aria-hidden="true"></i> Just arrived, mid-round</div>${caseHTML()}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pri" id="brkClose"><i class="ti ti-arrow-back-up" aria-hidden="true"></i> Back to your decision</button></div></div>`;
+ b.hidden=false;if(G)G.paused=true;const s=$('#skipTm');if(s)s.onclick=()=>{$('#tmBody').textContent='Testimony skipped.';};setTimeout(()=>{const c=$('#brkClose');if(c)c.focus({preventScroll:true});},60);}
+function closeBrk(){const b=$('#brk');if(!b||b.hidden)return;b.hidden=true;b.innerHTML='';if(G){G.paused=false;G.midSeen=1;renderSteps();}}
+document.addEventListener('click',e=>{if(!e.target.closest('#homeLink'))return;e.preventDefault();
+ if(G&&!G.over&&view==='game'&&!confirm('Leave this game and go back to the start? Your progress will be lost.'))return;
+ if(G){(G.timers||[]).forEach(clearTimeout);G.over=true;}G=null;closeBrk();const ov=$('#overlay');ov.classList.remove('on');ov.innerHTML='';
+ document.body.classList.remove('crit');$('#hdrSub').textContent='· The launch year';$$('.lifting').forEach(x=>x.classList.remove('lifting'));const l=$('#lid');if(l)l.style.cssText='';show('intro');});
+document.addEventListener('click',e=>{if(e.target.closest('#brkRe'))openBrk();else if(e.target.closest('#brkClose'))closeBrk();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBrk();});
+function midRound(){G.mid=true;renderMidNews();deliverMid();renderSteps();openBrk();}
 document.addEventListener('click',e=>{if(!e.target.closest('#shockGo'))return;$('#shockBar').hidden=true;if(G.ov){const op=$('#ovp');if(op)op.open=true;}else goStep('news');G.midSeen=1;renderSteps();setTimeout(()=>{const c=$('#caseFile');if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},60);});
 
 /* ---------- MAP ---------- */
@@ -1702,9 +1757,9 @@ function drawMap(el,q,o={}){const M=MAPS[q];const all=[...M.segs.flatMap(s=>s.c)
   nodes+=`<g class="node ${cl}" data-node="${i}" tabindex="0" role="button" aria-label="${n.name}">`+(n.x?`<path d="M${x-7},${y-7}L${x+7},${y+7}M${x+7},${y-7}L${x-7},${y+7}" stroke="var(--alert)" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="12" fill="transparent" stroke="none"/>`:`<circle cx="${x}" cy="${y}" r="${n.bad?7:5.5}" fill="${n.bad?'var(--alert)':'var(--route)'}"/>`)+`</g>`;
   const w=n.l.length*7+16,h=22,lx=x+n.dx,ly=y+n.dy;const rx=n.a==='end'?lx-w:n.a==='middle'?lx-w/2:lx;
   labels+=`<g class="${cl} node" data-node="${i}"><rect class="pill" x="${rx.toFixed(1)}" y="${(ly-h/2).toFixed(1)}" width="${w}" height="${h}" rx="5"/><text class="plt" x="${(rx+w/2).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${n.l}</text></g>`;
-  if(!o.nofog&&vis[n.tier]<50){fog+=`<g class="fog" data-tier="${n.tier}" data-node="${i}"><g class="fogk"><ellipse cx="${x}" cy="${y}" rx="40" ry="22"/><ellipse cx="${(rx+w/2).toFixed(1)}" cy="${ly.toFixed(1)}" rx="${(w/2+16).toFixed(1)}" ry="15"/></g><g class="fogb" filter="url(#ff${o.id||'m'}${q})"><ellipse class="fogc f1" cx="${x}" cy="${y}" rx="50" ry="30"/><ellipse class="fogc f2" cx="${x-30}" cy="${y+8}" rx="32" ry="21"/><ellipse class="fogc f3" cx="${x+32}" cy="${y-5}" rx="34" ry="22"/><ellipse class="fogc f4" cx="${(rx+w/2).toFixed(1)}" cy="${ly.toFixed(1)}" rx="${(w/2+18).toFixed(1)}" ry="19"/><ellipse class="fogc f5" cx="${x+6}" cy="${y-16}" rx="26" ry="14"/></g><text x="${x}" y="${y+5}" text-anchor="middle">?</text></g>`;}});
+  if(!o.nofog&&!n.x&&!n.pub&&vis[n.tier]<50){fog+=`<g class="fog" data-tier="${n.tier}" data-node="${i}"><g class="fogk"><ellipse cx="${x}" cy="${y}" rx="30" ry="17"/></g><g class="fogb" filter="url(#ff${o.id||'m'}${q})"><ellipse class="fogc f1" cx="${x}" cy="${y}" rx="40" ry="24"/><ellipse class="fogc f2" cx="${x-24}" cy="${y+7}" rx="25" ry="16"/><ellipse class="fogc f3" cx="${x+26}" cy="${y-4}" rx="27" ry="17"/><ellipse class="fogc f5" cx="${x+6}" cy="${y-16}" rx="26" ry="14"/></g><text x="${x}" y="${y+5}" text-anchor="middle">?</text></g>`;}});
  let extra='';const end=seaD?null:null;
- el.innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Route map for quarter ${q+1}"><rect class="sea" width="${MW}" height="${MH}"/>${land}<defs><filter id="ff${o.id||'m'}${q}" x="-40%" y="-60%" width="180%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${q+3}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="24" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5.5"/></filter></defs>${zn}${routes}<path id="sp${o.id||'m'}" d="${seaD}" fill="none" stroke="none"/>${nodes}<g class="queue"></g><g class="shipsh"><ellipse rx="17" ry="4.5" fill="rgba(0,0,0,.22)"/></g><g class="shipwrap"><ellipse cx="0" cy="9" rx="15" ry="3.6" fill="#C99A62" stroke="#8A5F31" stroke-width="1.2"/>${shipG}</g>${labels}<g class="stamp"></g>${fog}${zt}${pinM}</svg>`;
+ el.innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Route map for quarter ${q+1}"><rect class="sea" width="${MW}" height="${MH}"/>${land}<defs><filter id="ff${o.id||'m'}${q}" x="-40%" y="-60%" width="180%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${q+3}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="24" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5.5"/></filter></defs>${zn}${routes}<path id="sp${o.id||'m'}" d="${seaD}" fill="none" stroke="none"/>${nodes}<g class="queue"></g><g class="shipsh"><ellipse rx="17" ry="4.5" fill="rgba(0,0,0,.22)"/></g><g class="shipwrap"><ellipse cx="0" cy="9" rx="15" ry="3.6" fill="#C99A62" stroke="#8A5F31" stroke-width="1.2"/>${shipG}</g><g class="stamp"></g>${fog}${labels}${zt}${pinM}</svg>`;
  const svg=el.querySelector('svg'),path=svg.querySelector('#sp'+(o.id||'m')),ship=svg.querySelector('.shipwrap');
  if(seaD){const last=seaEnd;
   if(M.end==='anchor'){svg.querySelector('.stamp').innerHTML=`<g transform="translate(${(last.x-70).toFixed(0)},${(last.y-58).toFixed(0)}) rotate(-8)"><rect width="74" height="28" rx="4" fill="none" stroke="var(--alert)" stroke-width="3"/><text x="37" y="19" text-anchor="middle" style="fill:var(--alert);font:700 15px var(--ui);letter-spacing:2px">HELD</text></g>`;}
@@ -1770,7 +1825,7 @@ function tierStrings(){const b=$('#board');if(!b)return;const old=b.querySelecto
 /* ---------- TALK ---------- */
 function others(){return ORDER.filter(r=>r!==G.role);}
 function renderTalkShell(){const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint">Talk · about 2 min</span><button class="pri nextb" data-next="lock">Next: lock in <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
- $('#p-talk').innerHTML=`<div class="ph"><h2>Talk</h2><span class="hint">Newest first. Pick one of two replies. Replies change trust, and some can leak.</span></div><div class="feed" id="feed"><div class="typing" id="typing">Messages are coming in…</div></div>${nb}`;}
+ $('#p-talk').innerHTML=`<div class="ph"><h2>Talk</h2><span class="hint">Pick one of two replies. Replies change trust, and some can leak.</span></div><div class="feed" id="feed"><div class="typing" id="typing">Messages are coming in…</div></div>${nb}`;}
 function renderTeam(){const t=$('#team');if(!t)return;G.pch=G.pch||{};t.innerHTML=others().map(r=>{const v=G.trust[r],st=v>=60?'ok':v>40?'mid':'bad',col=RC[st],lab=v>=60?'Trusts you':v>40?'Neutral':'Wary';
  return `<div class="pt" id="pt-${r}" title="${ROLES[r].name}, ${r==='supplier'?SUPQ[G.q]:rt(r)} · trust ${v} of 100">${face(r,28,moodOf(r))}<div class="pn"><b>${nm(r)}</b></div><span class="tv" style="color:${col};background:color-mix(in srgb,${col} 14%,transparent)">${lab} · ${v}</span>${chipStack(r,v,st)}</div>`}).join('');}
 const CHC={ok:'#1D9E75',mid:'#D88A1E',bad:'#C8452E'};
@@ -1788,7 +1843,7 @@ function deliver(m,force){const f=$('#feed');if(!f||(G.locked&&!force))return;co
  const chl=CHN[m.f]||['chat'],chi=G.msgs.filter(x=>x.m.f===m.f).length-1,ch=m.ch||chl[chi%chl.length],tm=`${9+Math.floor((id*23+G.q*7)/60)}:${String((id*23+G.q*7+4)%60).padStart(2,'0')} AM`,sj=m.t.split(/(?<=[.?!])\s/)[0].replace(/[.?!]$/,''),sub=sj.length>52?sj.slice(0,50)+'…':sj;
  const SUBJ={gc:'Legal check',board:'Question from the board',sco:'Supply update',vendor:'Risk note',supplier:'Order update',journalist:'Request for comment'};const hd=ch==='email'?`<div class="mh"><span class="chn"><i class="ti ti-mail" aria-hidden="true"></i> Email</span><span class="hint">${tm}</span></div><div class="ef"><b>${nm}</b> <span class="hint">to you</span></div><div class="subj">${SUBJ[m.f]||'Update'} · ${QN[G.q]}</div>`:ch==='call'?`<div class="mh"><span class="chn"><i class="ti ti-phone-call" aria-hidden="true"></i> <span class="cst">Incoming call</span></span><span class="hint ctm">${tm}</span></div><div class="ef"><b>${nm}</b></div><div class="ring"><span></span><span></span><span></span> Ringing… <button class="ansb">Answer</button></div>`:`<div class="mh"><span class="chn"><i class="ti ti-message-circle" aria-hidden="true"></i> Chat</span><span class="hint">${tm}</span></div><div class="ef"><b>${nm}</b> <span class="on" title="Online"></span></div>`;
  const el=document.createElement('div');el.className='msg ch-'+ch;el.id='m'+id;el.innerHTML=`<div class="mav">${face(m.f,40,moodOf(m.f))}</div><div>${hd}<div class="tx">${ch==='call'?'“'+m.t+'”':m.t}</div><div class="rp">${m.r.map((r,j)=>`<button data-m="${id}" data-r="${j}">${r.t}${r.leak?' <i class="ti ti-alert-triangle" title="Could leak" aria-label="could leak"></i>':''}</button>`).join('')}</div></div>`;
- f.insertBefore(el,f.firstChild);if(ch==='call'){const an=()=>{if(el.classList.contains('ans'))return;el.classList.add('ans');const c=el.querySelector('.cst');if(c)c.textContent='On call';};el.querySelector('.ansb').onclick=an;G.timers.push(setTimeout(an,reduce?0:2200));}const pt=$('#pt-'+m.f);if(pt){pt.classList.add('bump');setTimeout(()=>pt.classList.remove('bump'),400);}}
+ if(matchMedia('(min-width:761px)').matches){let cs=f.querySelector('.tcols');if(!cs){cs=document.createElement('div');cs.className='tcols';cs.innerHTML='<div class="tcol"></div><div class="tcol"></div>';f.appendChild(cs);}const [a,b]=cs.children;(b.offsetHeight<a.offsetHeight?b:a).appendChild(el);}else f.insertBefore(el,f.firstChild);if(ch==='call'){const an=()=>{if(el.classList.contains('ans'))return;el.classList.add('ans');const c=el.querySelector('.cst');if(c)c.textContent='On call';};el.querySelector('.ansb').onclick=an;G.timers.push(setTimeout(an,reduce?0:2200));}const pt=$('#pt-'+m.f);if(pt){pt.classList.add('bump');setTimeout(()=>pt.classList.remove('bump'),400);}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const M=G.msgs[+b.dataset.m];if(!M||M.ans!=null||G.locked)return;const r=M.m.r[+b.dataset.r];M.ans=+b.dataset.r;
  G.trust[M.m.f]=Math.max(0,Math.min(100,G.trust[M.m.f]+(r.tr||0)));if(r.k){const d=addK(r.k,1,`Your reply to ${nm(M.m.f)}`);renderKPIs(d);}
  if(r.fl)G.flags[r.fl]=1;if(r.s)G.story+=r.s;let note='';if(r.ev){const ev=addEvidence();note=ev?` <b>New evidence:</b> ${ev.t}.`:'';}
@@ -1803,11 +1858,11 @@ function leak(from,id){G.story+=6;const d=addK({r:-5},1,'A leak to the journalis
 
 /* ---------- LOCK IN ---------- */
 function aiPick(r){const w=PERS[r].slice();const t=G.trust[r];if(t>65)w[2]+=.25;if(t<35)w[0]+=.2;const s=w.reduce((a,b)=>a+b,0);let x=Math.random()*s;for(let i=0;i<3;i++){x-=w[i];if(x<=0)return i;}return 2;}
-function ntabHTML(){const rd=G.ready||{};return `<div class="ntab" id="ntab"><div class="nseats">${others().map((r,i)=>{const ok=G.locked||rd[r];return `<div class="seat${ok?' rdy':''}" id="seat-${r}" style="--r:${[-8,5,-3,7,-6][i]}deg">${face(r,40,moodOf(r))}<b>${nm(r)}</b><span class="sst">${ok?'Card down':'Thinking…'}</span><span class="scard" aria-hidden="true"></span></div>`}).join('')}</div><div class="mine${G.locked?' rdy':''}"><span>${G.locked?'Your card is down':'Swipe a card up to play it here'}</span></div></div>`;}
+function ntabHTML(){const rd=G.ready||{};return `<div class="ntab" id="ntab"><div class="nseats">${others().map((r,i)=>{const ok=G.locked||rd[r];return `<div class="seat${ok?' rdy':''}" id="seat-${r}" style="--r:${[-8,5,-3,7,-6][i]}deg">${face(r,40,moodOf(r))}<b>${nm(r)}</b><span class="srole"><i class="ti ti-${RTY[r][1]}" aria-hidden="true"></i> ${RTY[r][0]}</span><span class="sst">${ok?'Card down':'Thinking…'}</span><span class="scard" aria-hidden="true"></span></div>`}).join('')}</div><div class="mine${G.locked?' rdy':''}"><span class="myf">${face(G.role,34,'n')}<b>You</b></span><span>${G.locked?'Your card is down':'Swipe a card up to play it here'}</span></div></div>`;}
 function seatTimers(){G.ready=G.ready||{};if(G.locked||G.seatT===G.q)return;G.seatT=G.q;others().forEach(r=>{if(G.ready[r])return;G.timers.push(setTimeout(()=>{if(G.locked)return;G.ready[r]=1;const s=$('#seat-'+r);if(s){s.classList.add('rdy');s.querySelector('.sst').textContent='Card down';}},(reduce?400:3000)+Math.random()*(reduce?400:15000)));});}
 function seatsAllDown(){others().forEach(r=>{G.ready[r]=1;const s=$('#seat-'+r);if(s){s.classList.add('rdy');s.querySelector('.sst').textContent='Card down';}});const m=$('#ntab .mine');if(m){m.classList.add('rdy');m.querySelector('span').textContent='Your card is down';}}
 function renderLock(){const D=DEC[G.q][G.role];const sup=G.role==='supplier'?`<div class="hint">This quarter you are: ${SUPQ[G.q]}</div>`:'';
- $('#p-lock').innerHTML=`<div class="ph"><h2>Lock in</h2><span class="hint">Choose 1 of 3 options and use your 1 action</span></div>${sup}<p class="ctx"><b>${ROLES[G.role].title.split(',')[0].split('(')[0].trim()}:</b> ${D.p}</p>
+ $('#p-lock').innerHTML=`<div class="ph"><h2>Lock in</h2><span class="hint">Pick one card and play it on the table</span></div>${sup}<p class="ctx"><b>${ROLES[G.role].title.split(',')[0].split('(')[0].trim()}:</b> ${D.p}</p>
  <div class="acts" id="acts"><button data-act="query"><i class="ti ti-radar" aria-hidden="true"></i> <span class="lf">Run a Nyota query</span><span class="ls">Nyota query</span></button><button data-act="advisor"><i class="ti ti-bulb" aria-hidden="true"></i> <span class="lf">Ask an advisor</span><span class="ls">Advice</span></button><button data-act="brief"><i class="ti ti-users" aria-hidden="true"></i> <span class="lf">Request a briefing</span><span class="ls">Briefing</span></button><span class="hint" id="actNote">One action per quarter.</span></div>
  <div id="leanBox"></div>${ntabHTML()}<div class="opts${G.locked?' locked':''}" id="opts">${(G.perm||[0,1,2]).map(i=>{const o=D.o[i];return `<button class="opt ${i===2?'way':''}${G.locked&&i===G.sel?' thrown':''}" data-o="${i}"><h4>${dpos(i)} · ${o.t}</h4>${i===2?'<span class="wb" title="Changes course"><i class="ti ti-compass" aria-hidden="true"></i><span class="vh">Changes course</span></span><span class="wbl" aria-hidden="true"><i class="ti ti-compass"></i> Changes course</span>':''}<span class="lbl">Known now</span><div class="chips">${chips(o.k)}${o.s?`<span class="chip up">Story +${o.s}</span>`:''}</div><span class="lbl">Risk</span><div><span class="rk ${o.rk}">${o.rk}</span> <span class="sm">${o.rt}</span></div><span class="lbl">Who's affected</span><div class="sm">${o.who}</div>${G.advice?`<div class="adv"><i class="ti ti-bulb" aria-hidden="true"></i> ${i===2?'<b>A way back:</b> ':''}${o.adv}</div>`:''}</button>`}).join('')}</div>
  <div class="lockbar"><span class="hint" id="lockHint">${G.sel==null?'Select an option.':'Option '+dpos(G.sel)+' selected.'}</span><button class="pri" id="lockBtn" ${G.sel==null?'disabled':''}><i class="ti ti-lock" aria-hidden="true"></i> Lock in</button></div>`;
@@ -1976,7 +2031,7 @@ function renderDebrief(){const k=G.kpi,met=goalMet();const el=$('#v-debrief');
 /* fit the active step inside its panel, so laptops never scroll */
 (function(){
  function fit(){const ps=$('.panels'),g=$('#v-game');if(!ps||!g)return;const all=[...ps.children].filter(x=>x.classList.contains('panel')),p=all.find(x=>x.classList.contains('on'));
-  const off=!document.body.classList.contains('ingame')||g.classList.contains('ov')||innerWidth<761||!p;
+  const off=!document.body.classList.contains('ingame')||g.classList.contains('ov')||innerWidth<761||!p||p.id==='p-results';
   all.forEach(x=>{if((x!==p||off)&&x.style.zoom)x.style.zoom='';});if(off)return;
   let z=1;p.style.zoom='';
   for(let i=0;i<3;i++){const av=ps.clientHeight,nd=ps.scrollHeight;if(nd<=av+1||z<=.6)break;z=Math.max(.6,z*(av-2)/nd);p.style.zoom=z.toFixed(3);}}
