@@ -1269,6 +1269,17 @@ a.brand:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-ra
 /* map: pinned stop */
 .node.pinned .pill{stroke:#D63A2B;stroke-width:2.2}
 </style>
+<style id="tabletop16">
+/* soft pace bars on the step tabs */
+.steps button{position:relative}
+.pace{position:absolute;left:24%;right:24%;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;pointer-events:none}
+.pace i{display:block;height:100%;width:0;background:#A6E6C8;border-radius:inherit;transition:width .95s linear,background .4s}
+.pace.over i{background:#F2A93B}
+.steps button.on .pace i{background:#FFD98A}
+.steps button.on .pace.over i{background:#F2A93B;animation:paceP 1.2s ease-in-out infinite}
+@keyframes paceP{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.steps button.on .pace.over i{animation:none}}
+</style>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="New quarter"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1681,7 +1692,11 @@ function renderKPIs(delta){const k=G.kpi;const RR=ROLES[G.role];$('#me').innerHT
 
 /* ---------- steps ---------- */
 const STEPS=[['news','News','0:45'],['route','Route','0:30'],['talk','Talk','2:00'],['lock','Lock in','1:00'],['results','Results','0:45']];
-function renderSteps(){const i=STEPS.findIndex(s=>s[0]===G.step);$('#steps').innerHTML=STEPS.map(([id,l],j)=>`<button role="tab" data-step="${id}" class="${id===G.step?'on':j<i?'done':''}" ${id==='results'&&!G.locked?'disabled':''}>${j<i?'<i class="ti ti-check" aria-hidden="true"></i> ':''}${l}${id==='news'&&G.mid&&!G.midSeen?' <span class="nbadge">New</span>':''}</button>`).join('');}
+const PACE={news:.17,route:.12,talk:.46,lock:.25};
+const paceB=s=>Math.round(RT(G.q)*(PACE[s]||0));
+const paceTxt=s=>{const b=paceB(s);return b>=90?'about '+(Math.round(b/30)/2)+' min':'about '+(Math.round(b/5)*5)+' sec';};
+function updPace(){if(!G)return;const st=G.st||{};$$('#steps [data-step]').forEach(b=>{const p=b.querySelector('.pace i');if(!p)return;const s=b.dataset.step,f=Math.min(1,(st[s]||0)/Math.max(1,paceB(s)));p.style.width=(f*100).toFixed(1)+'%';b.querySelector('.pace').classList.toggle('over',(st[s]||0)>=paceB(s));});}
+function renderSteps(){const i=STEPS.findIndex(s=>s[0]===G.step);$('#steps').innerHTML=STEPS.map(([id,l],j)=>`<button role="tab" data-step="${id}" class="${id===G.step?'on':j<i?'done':''}" ${id==='results'&&!G.locked?'disabled':''}>${j<i?'<i class="ti ti-check" aria-hidden="true"></i> ':''}${l}${id==='news'&&G.mid&&!G.midSeen?' <span class="nbadge">New</span>':''}${!UNTIMED&&PACE[id]?`<span class="pace" title="Suggested: ${paceTxt(id)}" aria-hidden="true"><i></i></span>`:''}</button>`).join('');updPace();}
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b&&!b.disabled)goStep(b.dataset.step);});
 function renderTrack(){document.body.dataset.q=G.q;const t=$('#qtrack');if(!t)return;const q=G.q,p=G.trackQ==null||G.trackQ>q?q:G.trackQ;G.trackQ=q;
  t.innerHTML=`<div class="qline"></div>${QN.map((n,i)=>`<div class="qs ${i<q?'done':i===q?'on':''}" style="--x:${i}"><b>Q${i+1}</b><span>${n}</span>${i<q?'<i class="ti ti-check" aria-hidden="true"></i>':''}</div>`).join('')}<div class="qpawn" style="--x:${p}"><svg viewBox="0 0 24 30" width="22" height="28" aria-hidden="true"><ellipse cx="12" cy="27.2" rx="8.5" ry="2.4" fill="#7A5418"/><path d="M5 27q1-9 5-12a5.5 5.5 0 1 1 4 0q4 3 5 12z" fill="#FAC775" stroke="#7A5418" stroke-width="1.2"/><ellipse cx="10" cy="8" rx="1.8" ry="1.2" fill="#fff" opacity=".6"/></svg></div>`;
@@ -1695,7 +1710,7 @@ function drawStrand(){let s=document.getElementById('strand');const a=$('#mapM .
 addEventListener('scroll',()=>{if(document.getElementById('strand'))drawStrand();},{passive:true});addEventListener('resize',()=>{if(document.getElementById('strand'))drawStrand();});
 
 /* ---------- quarter flow ---------- */
-function startQuarter(q){G.q=q;G.step='news';G.time=RT(q);G.locked=false;G.action=null;G.advice=false;G.lean=null;G.sel=null;G.msgs=[];G.ready={};G.seatT=-1;G.mid=false;G.midSeen=0;if($("#shockBar"))$("#shockBar").hidden=true;G.pend=[];G.res=null;G.timers.forEach(clearTimeout);G.timers=[];G.perm=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.perm[i],G.perm[j]]=[G.perm[j],G.perm[i]];}
+function startQuarter(q){G.q=q;G.step='news';G.time=RT(q);G.st={};G.lockCd=null;G.locked=false;G.action=null;G.advice=false;G.lean=null;G.sel=null;G.msgs=[];G.ready={};G.seatT=-1;G.mid=false;G.midSeen=0;if($("#shockBar"))$("#shockBar").hidden=true;G.pend=[];G.res=null;G.timers.forEach(clearTimeout);G.timers=[];G.perm=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.perm[i],G.perm[j]]=[G.perm[j],G.perm[i]];}
  $('#hdrSub').textContent=`· Q${q+1} of 4 · ${QN[q]}`;renderTrack();$('#tval').textContent=fmtT(RT(q));$('#timer').classList.remove('low');
  renderKPIs();renderNews();renderRoute();renderTalkShell();renderTeam();renderBoard();renderLock();$('#p-results').innerHTML='';$('#railNext').innerHTML='';$('#p-results').classList.remove('ready');goStep('news');
  if(G.ov)startTalk();
@@ -1706,13 +1721,16 @@ function spinIn(q){const o=$('#overlay');G.paused=true;o.innerHTML=`<div class="
 /* ---------- timer ---------- */
 let UNTIMED=false;try{UNTIMED=localStorage.getItem('mer-untimed')==='1';}catch(e){}
 document.body.classList.toggle('untimed',UNTIMED);{const u=$('#untimed');if(u){u.checked=UNTIMED;u.onchange=()=>{UNTIMED=u.checked;document.body.classList.toggle('untimed',UNTIMED);try{localStorage.setItem('mer-untimed',UNTIMED?'1':'0')}catch(e){}};}}
-setInterval(()=>{if(UNTIMED||!G||G.over||view!=='game'||G.paused||G.locked||$('#overlay').classList.contains('on'))return;G.time--;
+setInterval(()=>{if(UNTIMED||!G||G.over||view!=='game'||G.paused||G.locked||$('#overlay').classList.contains('on'))return;G.time--;G.st=G.st||{};G.st[G.step]=(G.st[G.step]||0)+1;updPace();
  if(G.q===3&&!G.mid&&G.time<=RT(3)/2)midRound();
- if(G.time<=0){G.time=0;lockIn(true);}
- const t=$('#timer');$('#tval').textContent=Math.floor(G.time/60)+':'+String(G.time%60).padStart(2,'0');t.classList.toggle('warn',G.time<=60&&G.time>10);const cr=G.time<=10&&G.time>0;t.classList.toggle('low',cr);document.body.classList.toggle('crit',cr);
- if(cr){t.classList.remove('tk');void t.offsetWidth;t.classList.add('tk');let n=$('#cdn');if(!n){n=document.createElement('div');n.id='cdn';n.setAttribute('aria-hidden','true');document.body.appendChild(n);}n.textContent=G.time;n.classList.remove('go');void n.offsetWidth;n.classList.add('go');if(G.time<=3&&navigator.vibrate){try{navigator.vibrate(60)}catch(e){}}if(G.time===10)toast('10 seconds left. Pick a card or the cautious option is played for you.');}
+ if(G.lockCd==null&&G.step==='lock'&&G.st.lock>=paceB('lock')&&G.time>11){G.lockCd=11;toast('Time to decide: 10 seconds to play a card, or the cautious option is played for you.');}
+ if(G.lockCd!=null)G.lockCd--;
+ const cdv=Math.max(0,Math.min(G.time,G.lockCd==null?1e9:G.lockCd));
+ const t=$('#timer');$('#tval').textContent=Math.floor(G.time/60)+':'+String(G.time%60).padStart(2,'0');t.classList.toggle('warn',G.time<=60&&cdv>10);const cr=cdv<=10&&cdv>0;t.classList.toggle('low',cr);document.body.classList.toggle('crit',cr);
+ if(cr){t.classList.remove('tk');void t.offsetWidth;t.classList.add('tk');let n=$('#cdn');if(!n){n=document.createElement('div');n.id='cdn';n.setAttribute('aria-hidden','true');document.body.appendChild(n);}n.textContent=cdv;n.classList.remove('go');void n.offsetWidth;n.classList.add('go');if(cdv<=3&&navigator.vibrate){try{navigator.vibrate(60)}catch(e){}}if(G.time===10&&G.lockCd==null)toast('10 seconds left. Pick a card or the cautious option is played for you.');}
  else{const n=$('#cdn');if(n)n.remove();}
- if(G.time===0){document.body.classList.remove('crit');const n=$('#cdn');if(n)n.remove();const st=document.createElement('div');st.id='tup';st.setAttribute('aria-hidden','true');st.textContent="Time's up";document.body.appendChild(st);setTimeout(()=>st.remove(),1600);}},1000);
+ if(cdv<=0){G.time=Math.max(0,G.time);lockIn(true);}
+ if(cdv===0){document.body.classList.remove('crit');const n=$('#cdn');if(n)n.remove();const st=document.createElement('div');st.id='tup';st.setAttribute('aria-hidden','true');st.textContent="Time's up";document.body.appendChild(st);setTimeout(()=>st.remove(),1600);}},1000);
 
 /* ---------- illustrations for the paper ---------- */
 function ill(type,id){const ht=`<defs><pattern id="ht${id}" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#000" opacity=".13"/></pattern></defs>`;let s='';
@@ -1724,7 +1742,7 @@ function ill(type,id){const ht=`<defs><pattern id="ht${id}" width="4" height="4"
 
 /* ---------- NEWS ---------- */
 function renderNews(){const n=NEWS[G.q];const m=n.doc.match(/^<h4>([\s\S]*?)<\/h4>([\s\S]*)$/);
- if(G.ov){$('#p-news').innerHTML=`<details class="ovp" id="ovp"><summary><span class="om">The Global Ledger</span><span class="oh">${n.hl}</span><span class="ot"><span class="c">Read <i class="ti ti-chevron-down" aria-hidden="true"></i></span><span class="o">Close <i class="ti ti-chevron-up" aria-hidden="true"></i></span></span></summary><div class="ob"><p class="dk">${n.dk}</p><div class="oi">${ill(n.ill,G.q)}<div class="cap">${n.cap}</div></div><p class="body">${n.c1}</p><p class="body">${n.c2}</p><details class="doc"><summary>${m?m[1]:'Document'}</summary><div style="margin-top:8px">${m?m[2]:n.doc}</div></details><div id="midNews"></div></div></details>`;if(G.mid)renderMidNews();return;}const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint">News · about 45 sec</span><button class="pri nextb" data-next="route">Next: check the route <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
+ if(G.ov){$('#p-news').innerHTML=`<details class="ovp" id="ovp"><summary><span class="om">The Global Ledger</span><span class="oh">${n.hl}</span><span class="ot"><span class="c">Read <i class="ti ti-chevron-down" aria-hidden="true"></i></span><span class="o">Close <i class="ti ti-chevron-up" aria-hidden="true"></i></span></span></summary><div class="ob"><p class="dk">${n.dk}</p><div class="oi">${ill(n.ill,G.q)}<div class="cap">${n.cap}</div></div><p class="body">${n.c1}</p><p class="body">${n.c2}</p><details class="doc"><summary>${m?m[1]:'Document'}</summary><div style="margin-top:8px">${m?m[2]:n.doc}</div></details><div id="midNews"></div></div></details>`;if(G.mid)renderMidNews();return;}const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint">News · ${paceTxt('news')}</span><button class="pri nextb" data-next="route">Next: check the route <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
  $('#p-news').innerHTML=`<article class="paper cp"><div class="mast">The Global Ledger</div><div class="rule"></div><div class="dl"><span>VOL. III · QUARTER ${G.q+1} EDITION</span><span>${n.sec}</span><span>FICTIONAL NEWSPAPER</span></div><p class="hl">${n.hl}</p><p class="dk">${n.dk}</p><div class="lead2"><div><p>${n.c1}</p><details class="more"><summary>Read full story</summary><p>${n.c2}</p></details></div><div>${ill(n.ill,G.q)}<div class="cap">${n.cap}</div></div></div></article>
  <details class="doc"><summary>${m?m[1]:'Document'}</summary><div style="margin-top:8px">${m?m[2]:n.doc}</div></details><div id="midNews"></div>${nb}`;
  if(G.mid)renderMidNews();}
@@ -1809,7 +1827,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-d
 document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const dy=e.clientY-d.y;d.o.classList.remove('dragging');d.o.style.transform='';if(d.on&&dy<-90&&!G.locked){G.sel=+d.o.dataset.o;lockIn(false);}});
 
 /* ---------- ROUTE ---------- */
-function renderRoute(){const M=MAPS[G.q];const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:8px"><span class="hint">Route · about 30 sec</span><button class="pri nextb" data-next="talk">Next: talk to the team <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
+function renderRoute(){const M=MAPS[G.q];const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:8px"><span class="hint">Route · ${paceTxt('route')}</span><button class="pri nextb" data-next="talk">Next: talk to the team <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
  $('#p-route').innerHTML=`<div class="ph"><h2>Route</h2><span class="hint">Tap any stop to open its file. Fog hides tiers Meridian hasn't verified.</span></div><div class="mapwrap"><div class="mapbox big" id="mapM"></div><div class="pop" id="dossier" hidden></div></div>
  <div class="vstrip"><span class="hint">Visibility</span><span class="vrow" id="visBars"></span>${G.action||G.ov?'':'<span class="tokwrap"><span class="tok mag pinTok" id="qTok" aria-hidden="true"><svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><ellipse cx="36" cy="59" rx="8" ry="2.6" fill="rgba(0,0,0,.25)"/><path d="M31 34l4 24" stroke="#8E959B" stroke-width="3" stroke-linecap="round"/><path d="M19 30q13 10 26 0l-3-7H22z" fill="#A82518"/><circle cx="32" cy="19" r="14" fill="#D63A2B"/><ellipse cx="27" cy="13" rx="5" ry="3.3" fill="#fff" opacity=".55"/></svg><span>Nyota</span></span><span class="hint">Pin a stop to query it, or</span></span>'}<button id="qBtn" ${G.action?'disabled':''}><svg class="qpin" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M31 34l4 24" stroke="#8E959B" stroke-width="4" stroke-linecap="round"/><path d="M19 30q13 10 26 0l-3-7H22z" fill="#A82518"/><circle cx="32" cy="19" r="14" fill="#D63A2B"/><ellipse cx="27" cy="13" rx="5" ry="3.3" fill="#fff" opacity=".55"/></svg> <span class="qtx">Run a Nyota query<em>uses your token</em></span></button></div><div class="rbrief"><span class="rbl"><i class="ti ti-route" aria-hidden="true"></i> Route brief</span><p>${M.cap}</p></div><div class="act1 ${G.action?'used':''}"><i class="ti ti-${G.action?'circle-check':'hand-finger'}" aria-hidden="true"></i> ${G.action?`<span><b>Action used this quarter:</b> ${{query:'Nyota query',advisor:'advisor',brief:'briefing'}[G.action]}. No more actions until next quarter.</span>`:`<span><b>You get one action per quarter.</b> Spend it on a Nyota query here, or save it for an advisor or a briefing.</span>`}</div>${nb}`;
  drawMap($('#mapM'),G.q);renderVis();$('#qBtn').onclick=()=>doAction('query');}
@@ -1840,7 +1858,7 @@ function tierStrings(){const b=$('#board');if(!b)return;const old=b.querySelecto
 
 /* ---------- TALK ---------- */
 function others(){return ORDER.filter(r=>r!==G.role);}
-function renderTalkShell(){const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint">Talk · about 2 min</span><button class="pri nextb" data-next="lock">Next: lock in <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
+function renderTalkShell(){const nb=G.ov?'':`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="hint">Talk · ${paceTxt('talk')}</span><button class="pri nextb" data-next="lock">Next: lock in <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>`;
  $('#p-talk').innerHTML=`<div class="ph"><h2>Talk</h2><span class="hint">Pick one of two replies. Replies change trust, and some can leak.</span></div><div class="feed" id="feed"><div class="typing" id="typing">Messages are coming in…</div></div>${nb}`;}
 function renderTeam(){const t=$('#team');if(!t)return;G.pch=G.pch||{};t.innerHTML=others().map(r=>{const v=G.trust[r],st=v>=60?'ok':v>40?'mid':'bad',col=RC[st],lab=v>=60?'Trusts you':v>40?'Neutral':'Wary';
  return `<div class="pt" id="pt-${r}" title="${ROLES[r].name}, ${r==='supplier'?SUPQ[G.q]:rt(r)} · trust ${v} of 100">${face(r,28,moodOf(r))}<div class="pn"><b>${nm(r)}</b></div><span class="tv" style="color:${col};background:color-mix(in srgb,${col} 14%,transparent)">${lab} · ${v}</span>${chipStack(r,v,st)}</div>`}).join('');}
