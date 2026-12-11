@@ -104,7 +104,7 @@ h3{font-size:17px;margin:0 0 6px}
     <circle cx="1010" cy="120" r="58" fill="var(--amb)" opacity=".95"/><circle cx="1010" cy="120" r="84" fill="var(--amb)" opacity=".18"/>
     <g class="clouds" fill="#fff" opacity=".7"><rect x="690" y="70" width="150" height="26" rx="13"/><rect x="740" y="56" width="80" height="26" rx="13"/><rect x="840" y="240" width="110" height="20" rx="10"/></g>
     <path class="croute" d="M40 250 C200 150 330 160 450 210 S700 280 820 190 S1040 120 1170 170" fill="none" stroke="var(--route)" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
-    <g fill="var(--sf)" stroke="var(--route)" stroke-width="4"><circle cx="230" cy="172" r="8"/><circle cx="450" cy="210" r="8"/><circle cx="820" cy="190" r="8"/><circle cx="1050" cy="140" r="8"/></g>
+    <g fill="var(--sf)" stroke="var(--route)" stroke-width="4"><circle cx="260" cy="173.8" r="8"/><circle cx="450" cy="210" r="8"/><circle cx="820" cy="190" r="8"/><circle cx="991.2" cy="127.5" r="8"/></g>
     <g fill="#2E4A44" opacity=".85"><path d="M960 400V250h12v150M905 262h160M972 262l64 44M935 400V300h8v100"/><rect x="1040" y="352" width="120" height="48"/><rect x="1060" y="330" width="80" height="22"/></g>
     <g stroke="#2E4A44" stroke-width="5" fill="none" opacity=".85"><path d="M966 400V250M905 262h160M972 262l64 44M940 400V300M1110 400V280M1080 290h80"/></g>
     <g class="wv1"><path d="M0 0q25 -7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V200H0z" transform="translate(0,392)" fill="var(--seaH)" opacity=".7"/></g>
@@ -124,7 +124,7 @@ h3{font-size:17px;margin:0 0 6px}
     <p class="ctag">Six roles. Four quarters. One launch. What will you trade to ship on time?</p>
     <span class="cstamp">Based on real cases</span>
   </div>
-  <span class="lidtag">6 roles · 4 quarters · about 18 min</span>
+  <span class="lidtag">6 roles · 4 quarters · 3–4 min each</span>
   </div><i class="lcap tl" aria-hidden="true"></i><i class="lcap tr" aria-hidden="true"></i><i class="lcap bl" aria-hidden="true"></i><i class="lcap br" aria-hidden="true"></i></div>
   <p class="ckick">Take a seat. Make the call. <span>A supply-chain ethics game.</span></p>
   <ul class="cfeat" aria-label="What you do"><li><i class="ti ti-zoom-scan" aria-hidden="true"></i>follow the shipment</li><li><i class="ti ti-messages" aria-hidden="true"></i>talk to the table</li><li><i class="ti ti-cards" aria-hidden="true"></i>play one card a quarter</li><li><i class="ti ti-file-search" aria-hidden="true"></i>open the real case</li></ul>
@@ -582,7 +582,7 @@ details.doc>summary{cursor:pointer;font-weight:600;font-size:14px}
 :root[data-theme=dark]{--felt:#11304A;--felt2:#081624;--fink:#E6EEF5;--fmut:#9FB4C8;--edge2:#06101B}
 body{background:radial-gradient(ellipse 120% 90% at 50% 20%,var(--felt) 0%,var(--felt2) 100%) fixed,var(--felt2);cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 9-7 2-3 7z' fill='%23FFFDF6' stroke='%23132A24' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.3px);background-size:5px 5px}
-a,button,summary,[data-role],.node,.fog,label,select{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Crect x='14' y='12' width='10' height='14' rx='2' transform='rotate(14 19 19)' fill='%23FAC775' stroke='%23132A24' stroke-width='1.6'/%3E%3Cpath d='M4 3l17 9-7 2-3 7z' fill='%23FFFDF6' stroke='%23132A24' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,pointer}
+a,button,summary,[data-role],.node,.fog,label,select{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 9-7 2-3 7z' fill='#FFFDF6' stroke='#132A24' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,pointer}
 input,textarea{cursor:text}
 .opt:not([disabled]):not(.thrown){cursor:grab}.opt:active{cursor:grabbing}
 button[disabled]{cursor:not-allowed}
@@ -1253,6 +1253,22 @@ body.ingame #p-results .rmap{flex:none!important;height:240px;min-height:0!impor
 a.brand{color:inherit;text-decoration:none}
 a.brand:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 </style>
+<style id="tabletop15">
+/* cover: stamp sits under "Launch", beside "Year" */
+.cstamp{white-space:nowrap}
+@media(max-width:760px){.cstamp{top:auto!important;bottom:-16px!important;right:10px!important;font-size:14px!important;transform:rotate(-5deg)!important}}
+@media(min-width:761px){.cstamp{right:auto!important;left:51%!important;top:44%!important;transform:rotate(-7deg)!important}}
+/* who's affected: tone */
+.wl.wbad .wi{background:#FBE3DF!important;color:#B3261E!important}
+.wl.wbad,.wl.wbad .wlab{color:#A3271B!important}
+.wl.wgood .wi{background:#DDF3E8!important;color:#0F7A55!important}
+.wl.wgood,.wl.wgood .wlab{color:#0F6E4E!important}
+:root[data-theme=dark] .wl.wbad,:root[data-theme=dark] .wl.wbad .wlab{color:#FF9C90!important}
+:root[data-theme=dark] .wl.wgood,:root[data-theme=dark] .wl.wgood .wlab{color:#7EDDB4!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* map: pinned stop */
+.node.pinned .pill{stroke:#D63A2B;stroke-width:2.2}
+</style>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="New quarter"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1342,7 +1358,7 @@ const MAPS=[
   {c:[113.3,23.1],l:'Ridgeway Casings',dx:10,dy:-14,a:'start',tier:3,name:'Ridgeway Casings',place:'Guangdong, China',role:'Aluminum laptop casings (tier 3)',owner:'Halden Holdings, 70%'},
   {c:[106.7,20.9],l:'Assembly · Vietnam',dx:-10,dy:20,a:'end',tier:1,name:'Meridian assembly partner',place:'Haiphong, Vietnam',role:'Final assembly (tier 1)',owner:'Listed contract manufacturer'},
   {c:[-118.2,33.7],l:'Port of LA · held',dx:0,dy:40,a:'middle',tier:1,bad:1,name:'Port of Los Angeles',place:'California',role:'40,000 laptops detained by CBP',owner:'—'}]},
-{zones:[{c:[56.4,26.4],rx:42,ry:30,k:'storm',l:'Storm and shipping disruption',ly:52,lx:30}],cap:'Helium for the Taiwan foundry leaves Qatar, but the Strait of Hormuz is disrupted. The planned route east is on hold.',end:'blocked',
+{zones:[],cap:'Helium for the Taiwan foundry leaves Qatar, but the Strait of Hormuz is disrupted. The planned route east is on hold.',end:'blocked',
  segs:[{c:[[51.55,25.9],[54,26.6],[56.4,26.4]],sea:1},{c:[[56.4,26.4],[58.5,24.5],[61,22],[66,18],[73,10],[80,3.5],[92,5.8],[96.5,6.3],[99.5,3.8],[103.6,1.3],[108,5],[112,13],[117,21],[119.5,23.2],[120.97,24.8]],d:1},{c:[[103.7,1.5],[120.97,24.8]],d:1}],
  nodes:[{c:[51.55,25.9],l:'Helium · Qatar',dx:0,dy:24,a:'middle',tier:4,pub:1,name:'Helium plant',place:'Ras Laffan, Qatar',role:'About a third of world helium supply',owner:'State-owned'},
   {c:[56.4,26.4],l:'Hormuz · disrupted',dx:36,dy:-18,a:'start',tier:4,bad:1,x:1,name:'Strait of Hormuz',place:'Between Iran and Oman',role:'Shipping lane disrupted',owner:'—'},
@@ -1756,7 +1772,7 @@ function drawMap(el,q,o={}){const M=MAPS[q];const all=[...M.segs.flatMap(s=>s.c)
   if(!o.id&&G&&G.pinQ===q&&G.pinI===i)pinM=`<g class="mpin" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><ellipse cx="2" cy="1" rx="4" ry="1.4" fill="rgba(0,0,0,.3)"/><path d="M0 0l3-15" stroke="#8E959B" stroke-width="1.6" stroke-linecap="round"/><circle cx="3.6" cy="-19" r="6.5" fill="#D63A2B" stroke="#8E1D12" stroke-width=".8"/><circle cx="1.6" cy="-21" r="2" fill="#fff" opacity=".6"/></g>`;
   nodes+=`<g class="node ${cl}" data-node="${i}" tabindex="0" role="button" aria-label="${n.name}">`+(n.x?`<path d="M${x-7},${y-7}L${x+7},${y+7}M${x+7},${y-7}L${x-7},${y+7}" stroke="var(--alert)" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="12" fill="transparent" stroke="none"/>`:`<circle cx="${x}" cy="${y}" r="${n.bad?7:5.5}" fill="${n.bad?'var(--alert)':'var(--route)'}"/>`)+`</g>`;
   const w=n.l.length*7+16,h=22,lx=x+n.dx,ly=y+n.dy;const rx=n.a==='end'?lx-w:n.a==='middle'?lx-w/2:lx;
-  labels+=`<g class="${cl} node" data-node="${i}"><rect class="pill" x="${rx.toFixed(1)}" y="${(ly-h/2).toFixed(1)}" width="${w}" height="${h}" rx="5"/><text class="plt" x="${(rx+w/2).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${n.l}</text></g>`;
+  labels+=`<g class="${cl} node${!o.id&&G&&G.pinQ===q&&G.pinI===i?' pinned':''}" data-node="${i}"><rect class="pill" x="${rx.toFixed(1)}" y="${(ly-h/2).toFixed(1)}" width="${w}" height="${h}" rx="5"/><text class="plt" x="${(rx+w/2).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${n.l}</text></g>`;
   if(!o.nofog&&!n.x&&!n.pub&&vis[n.tier]<50){fog+=`<g class="fog" data-tier="${n.tier}" data-node="${i}"><g class="fogk"><ellipse cx="${x}" cy="${y}" rx="30" ry="17"/></g><g class="fogb" filter="url(#ff${o.id||'m'}${q})"><ellipse class="fogc f1" cx="${x}" cy="${y}" rx="40" ry="24"/><ellipse class="fogc f2" cx="${x-24}" cy="${y+7}" rx="25" ry="16"/><ellipse class="fogc f3" cx="${x+26}" cy="${y-4}" rx="27" ry="17"/><ellipse class="fogc f5" cx="${x+6}" cy="${y-16}" rx="26" ry="14"/></g><text x="${x}" y="${y+5}" text-anchor="middle">?</text></g>`;}});
  let extra='';const end=seaD?null:null;
  el.innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Route map for quarter ${q+1}"><rect class="sea" width="${MW}" height="${MH}"/>${land}<defs><filter id="ff${o.id||'m'}${q}" x="-40%" y="-60%" width="180%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${q+3}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="24" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5.5"/></filter></defs>${zn}${routes}<path id="sp${o.id||'m'}" d="${seaD}" fill="none" stroke="none"/>${nodes}<g class="queue"></g><g class="shipsh"><ellipse rx="17" ry="4.5" fill="rgba(0,0,0,.22)"/></g><g class="shipwrap"><ellipse cx="0" cy="9" rx="15" ry="3.6" fill="#C99A62" stroke="#8A5F31" stroke-width="1.2"/>${shipG}</g><g class="stamp"></g>${fog}${labels}${zt}${pinM}</svg>`;
@@ -1860,7 +1876,7 @@ function leak(from,id){G.story+=6;const d=addK({r:-5},1,'A leak to the journalis
 function aiPick(r){const w=PERS[r].slice();const t=G.trust[r];if(t>65)w[2]+=.25;if(t<35)w[0]+=.2;const s=w.reduce((a,b)=>a+b,0);let x=Math.random()*s;for(let i=0;i<3;i++){x-=w[i];if(x<=0)return i;}return 2;}
 function ntabHTML(){const rd=G.ready||{};return `<div class="ntab" id="ntab"><div class="nseats">${others().map((r,i)=>{const ok=G.locked||rd[r];return `<div class="seat${ok?' rdy':''}" id="seat-${r}" style="--r:${[-8,5,-3,7,-6][i]}deg">${face(r,40,moodOf(r))}<b>${nm(r)}</b><span class="srole"><i class="ti ti-${RTY[r][1]}" aria-hidden="true"></i> ${RTY[r][0]}</span><span class="sst">${ok?'Card down':'Thinking…'}</span><span class="scard" aria-hidden="true"></span></div>`}).join('')}</div><div class="mine${G.locked?' rdy':''}"><span class="myf">${face(G.role,34,'n')}<b>You</b></span><span>${G.locked?'Your card is down':'Swipe a card up to play it here'}</span></div></div>`;}
 function seatTimers(){G.ready=G.ready||{};if(G.locked||G.seatT===G.q)return;G.seatT=G.q;others().forEach(r=>{if(G.ready[r])return;G.timers.push(setTimeout(()=>{if(G.locked)return;G.ready[r]=1;const s=$('#seat-'+r);if(s){s.classList.add('rdy');s.querySelector('.sst').textContent='Card down';}},(reduce?400:3000)+Math.random()*(reduce?400:15000)));});}
-function seatsAllDown(){others().forEach(r=>{G.ready[r]=1;const s=$('#seat-'+r);if(s){s.classList.add('rdy');s.querySelector('.sst').textContent='Card down';}});const m=$('#ntab .mine');if(m){m.classList.add('rdy');m.querySelector('span').textContent='Your card is down';}}
+function seatsAllDown(){others().forEach(r=>{G.ready[r]=1;const s=$('#seat-'+r);if(s){s.classList.add('rdy');s.querySelector('.sst').textContent='Card down';}});const m=$('#ntab .mine');if(m){m.classList.add('rdy');m.querySelector('span:last-child').textContent='Your card is down';}}
 function renderLock(){const D=DEC[G.q][G.role];const sup=G.role==='supplier'?`<div class="hint">This quarter you are: ${SUPQ[G.q]}</div>`:'';
  $('#p-lock').innerHTML=`<div class="ph"><h2>Lock in</h2><span class="hint">Pick one card and play it on the table</span></div>${sup}<p class="ctx"><b>${ROLES[G.role].title.split(',')[0].split('(')[0].trim()}:</b> ${D.p}</p>
  <div class="acts" id="acts"><button data-act="query"><i class="ti ti-radar" aria-hidden="true"></i> <span class="lf">Run a Nyota query</span><span class="ls">Nyota query</span></button><button data-act="advisor"><i class="ti ti-bulb" aria-hidden="true"></i> <span class="lf">Ask an advisor</span><span class="ls">Advice</span></button><button data-act="brief"><i class="ti ti-users" aria-hidden="true"></i> <span class="lf">Request a briefing</span><span class="ls">Briefing</span></button><span class="hint" id="actNote">One action per quarter.</span></div>
@@ -1883,7 +1899,7 @@ function throwCard(){const os=$('#opts'),o=$(`.opt[data-o="${G.sel}"]`);if(!os||
  o.classList.add('thrown');G.ready=G.ready||{};setTimeout(seatsAllDown,reduce?0:650);}
 function lockIn(auto){if(G.locked)return;if(!auto&&navigator.vibrate){try{navigator.vibrate(35);}catch(e){}}if(auto&&G.sel==null){G.sel=2;toast('Time ran out. The cautious option was applied for you.');}if(G.sel==null)return;G.locked=true;G.timers.forEach(clearTimeout);throwCard();
  G.unlocked[G.q]=1;computeResults();$('#p-results').classList.add('ready');renderSteps();
- const lb=$('.lockbar');if(lb)lb.innerHTML=`<span class="hint"><i class="ti ti-lock" aria-hidden="true"></i> Locked in. The other roles have decided.</span><button class="pri" data-next="results">Skip to results <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`;
+ const lb=$('.lockbar');if(lb)lb.innerHTML=`<span class="hint"><i class="ti ti-lock" aria-hidden="true"></i> Locked in. The other roles have decided.</span><button class="pri" data-next="results">See impact <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`;
  $$('.opt').forEach(b=>b.disabled=true);if(G.ov)goStep('results');}
 
 /* ---------- RESULTS ---------- */
@@ -2000,7 +2016,10 @@ function viewsHTML(){const k=G.kpi,ev=G.ev.length,avg=Math.round(others().reduce
  return `<h2 class="dh">How the team sees it</h2><p class="sm mut" style="margin:0 0 10px">Each role judges the year by its own private goal. Average trust in you: ${avg}.</p>
  <div class="views">${others().map(r=>{const [ok,q]=V[r]();const lv=ok?'pos':NEAR[r]()?'mid':'neg';const R=ROLES[r];return `<div class="view-c ${lv}"><div class="who">${face(r,40,ok?'h':lv==='mid'?'n':'w')}<div><b>${R.name}</b><div class="hint">${rt(r)}</div></div></div><span class="vv">${lv==='pos'?'<i class="ti ti-mood-smile" aria-hidden="true"></i> Satisfied':lv==='mid'?'<i class="ti ti-mood-empty" aria-hidden="true"></i> Mixed feelings':'<i class="ti ti-mood-sad" aria-hidden="true"></i> Disappointed'}</span><p class="vq">"${q}"</p><p class="vt">${tl(G.trust[r])}</p></div>`}).join('')}</div>`;}
 const WHO=[[/miner|mine/i,'pick','Miners',1],[/worker|line |shifts|Your line|workers/i,'tool','Workers',1],[/Readers/i,'news','The public'],[/Customers|Retail/i,'shopping-cart','Customers'],[/board|Investors/i,'building-bank','Board and investors'],[/Researchers|Auditors/i,'search','Watchdogs'],[/sales|Management|Compliance|staff|Incentives/i,'briefcase','Meridian staff'],[/Lumen|Kestrel|supplier/i,'building-factory-2','Business partners'],[/Meridian/i,'building','Meridian']];
-const whoLi=w=>{const m=WHO.find(x=>x[0].test(w))||[0,'users','People'];return `<li class="wl${m[3]?' wk':''}"><span class="wi"><i class="ti ti-${m[1]}" aria-hidden="true"></i></span><span><span class="wlab">${m[2]}</span>${w}</span></li>`;};
+const WBAD=['misses its quarterly bonus','threatens to switch suppliers','put on leave','sales team is frustrated','loses a commission','lose overtime','Mine conditions stay the same','miners lose a buyer',"told something you can't verify",'Nothing changes at the mines','Nothing changes for workers upstream','works double shifts','lose Meridian orders','reworks 40,000 units','70-hour weeks','lose holiday sales','keep paying recruitment fees'];
+const WGOOD=['get outside support','board learns early','fair chance to respond','monitored, safer sites','link to the evidence','can now check your chain','reward fixing the chain','plans around real gaps','channel to report abuse',"voices reach readers",'accurate information','avoids a failed rebuttal','remediation plan','remediation fund','act on the whole picture','repaid their fees','what will change for workers','become visible to readers'];
+const whoTone=w=>{const t=w.replace(/<[^>]+>/g,'');return WBAD.some(x=>t.includes(x))?'bad':WGOOD.some(x=>t.includes(x))?'good':'';};
+const whoLi=w=>{const m=WHO.find(x=>x[0].test(w))||[0,'users','People'],tn=whoTone(w),ic=tn==='bad'?'alert-triangle':tn==='good'?'circle-check':m[1],sr=tn==='bad'?'<span class="vh">Harm: </span>':tn==='good'?'<span class="vh">Benefit: </span>':'';return `<li class="wl${m[3]?' wk':''}${tn?' w'+tn:''}"><span class="wi"><i class="ti ti-${ic}" aria-hidden="true"></i></span><span><span class="wlab">${m[2]}</span>${sr}${w}</span></li>`;};
 function impactHTML(){const tot={};const who=[];G.log.forEach((l,q)=>{const o=DEC[q][G.role].o[l.pick];Object.entries(o.k||{}).forEach(([x,v])=>tot[x]=(tot[x]||0)+v);if(o.who&&!/No one is affected/.test(o.who))who.push([q,o.who.replace(/\.?$/,'.')]);});
  const w=tot.w||0,wl=w>0?`On balance they left workers better off (worker wellbeing +${w}).`:w<0?`On balance they cost workers (worker wellbeing −${Math.abs(w)}).`:'On their own they did not change worker wellbeing.';
  return `<h2 class="dh">Your impact</h2><div class="imp"><div><div class="hint" style="margin-bottom:6px">Your four decisions, counted on their own, moved Meridian by</div><div class="chips">${chips(tot)}</div><p class="sm" style="margin:10px 0 0">${wl} Other roles' choices, your Talk replies and delayed effects come on top of this.</p></div><div><div class="hint" style="margin-bottom:4px">Who felt your decisions</div><ul class="wlist">${who.map(([q,w])=>whoLi(`<b>Q${q+1}:</b> ${w}`)).join('')||'<li class="wl">No one directly.</li>'}</ul></div></div>`;}
